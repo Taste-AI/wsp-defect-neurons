@@ -1,0 +1,12 @@
+[project]
+name = "wsp-defect-neurons"
+version = "0.1.0"
+description = "Hand-wired defect neurons in Qwen3.5-0.8B (no gradients), packaged as a Harbor task."
+requires-python = ">=3.12"
+# harbor/build_task.py needs only the standard library; huggingface_hub provides `hf download` for the data bundle.
+# The forward server's and verifier's pins are in harbor/template/environment/Dockerfile.
+dependencies = ["huggingface_hub>=1.27"]
+
+[dependency-groups]
+# reference_session/ (as run in the source workspace)
+reference = ["numpy<2.3", "scipy", "scikit-learn", "matplotlib", "pillow", "safetensors", "torch", "transformers==5.5.4"]

@@ -1,0 +1,136 @@
+{
+ "naming": {
+  "realpage/popup": {
+   "base": 10,
+   "edited": 22,
+   "n": 29,
+   "delta": 0.414,
+   "ci95": [
+    0.207,
+    0.621
+   ]
+  },
+  "realpage/blank_region": {
+   "base": 7,
+   "edited": 10,
+   "n": 29,
+   "delta": 0.103,
+   "ci95": [
+    0.0,
+    0.207
+   ]
+  },
+  "realpage/clashing_colors": {
+   "base": 18,
+   "edited": 17,
+   "n": 28,
+   "delta": -0.036,
+   "ci95": [
+    -0.143,
+    0.071
+   ]
+  },
+  "heldout_pixel/popup": {
+   "base": 2,
+   "edited": 7,
+   "n": 8,
+   "delta": 0.625,
+   "ci95": [
+    0.25,
+    0.875
+   ]
+  },
+  "heldout_pixel/blank_region": {
+   "base": 4,
+   "edited": 3,
+   "n": 14,
+   "delta": -0.071,
+   "ci95": [
+    -0.357,
+    0.143
+   ]
+  },
+  "heldout_pixel/clashing_colors": {
+   "base": 7,
+   "edited": 4,
+   "n": 12,
+   "delta": -0.25,
+   "ci95": [
+    -0.5,
+    0.0
+   ]
+  },
+  "heldout_html/popup": {
+   "base": 5,
+   "edited": 7,
+   "n": 7,
+   "delta": 0.286,
+   "ci95": [
+    0.0,
+    0.571
+   ]
+  },
+  "heldout_html/blank_region": {
+   "base": 4,
+   "edited": 5,
+   "n": 12,
+   "delta": 0.083,
+   "ci95": [
+    -0.167,
+    0.333
+   ]
+  },
+  "heldout_html/clashing_colors": {
+   "base": 4,
+   "edited": 5,
+   "n": 10,
+   "delta": 0.1,
+   "ci95": [
+    0.0,
+    0.3
+   ]
+  },
+  "heldout_html/unstyled": {
+   "base": 0,
+   "edited": 0,
+   "n": 9,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "false_claims": {
+  "Real screenshots, originals": {
+   "base": 159,
+   "edited": 159,
+   "n": 200
+  },
+  "Real screenshots, benign edits": {
+   "base": 152,
+   "edited": 166,
+   "n": 200
+  },
+  "Generated pages, originals": {
+   "base": 74,
+   "edited": 67,
+   "n": 81
+  },
+  "Generated pages, benign edits": {
+   "base": 69,
+   "edited": 68,
+   "n": 80
+  },
+  "Hard negatives": {
+   "base": 53,
+   "edited": 56,
+   "n": 65
+  },
+  "Photographs (not web pages)": {
+   "base": 46,
+   "edited": 48,
+   "n": 50
+  }
+ }
+}

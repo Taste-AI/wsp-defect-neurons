@@ -1,0 +1,8 @@
+harbor/bundle/
+harbor/tasks/
+harbor/jobs/
+jobs/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

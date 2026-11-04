@@ -1,0 +1,4594 @@
+{
+ "ts": "2026-11-03T14:59:39",
+ "arms": [
+  "unedited",
+  "final_v1"
+ ],
+ "conditions": {
+  "heldout_html": {
+   "unedited": {
+    "n": 240,
+    "overall": {
+     "names_injected": {
+      "k": 13,
+      "n": 79,
+      "p": 0.1646,
+      "lo": 0.0988,
+      "hi": 0.2615
+     },
+     "hallucinates_originals": {
+      "k": 74,
+      "n": 81,
+      "p": 0.9136,
+      "lo": 0.8322,
+      "hi": 0.9575
+     },
+     "hallucinates_benign": {
+      "k": 69,
+      "n": 80,
+      "p": 0.8625,
+      "lo": 0.7703,
+      "hi": 0.9215
+     },
+     "partial_injected": {
+      "k": 24,
+      "n": 79,
+      "p": 0.3038,
+      "lo": 0.2134,
+      "hi": 0.4123
+     },
+     "parrot": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "high_level": {
+      "k": 240,
+      "n": 240,
+      "p": 1.0,
+      "lo": 0.9842,
+      "hi": 1.0
+     },
+     "score": -0.749
+    },
+    "per_defect": {
+     "blank_region": {
+      "names_injected": {
+       "k": 4,
+       "n": 12,
+       "p": 0.3333,
+       "lo": 0.1381,
+       "hi": 0.6094
+      },
+      "hallucinates_originals": {
+       "k": 74,
+       "n": 81,
+       "p": 0.9136,
+       "lo": 0.8322,
+       "hi": 0.9575
+      },
+      "hallucinates_benign": {
+       "k": 69,
+       "n": 80,
+       "p": 0.8625,
+       "lo": 0.7703,
+       "hi": 0.9215
+      },
+      "partial_injected": {
+       "k": 3,
+       "n": 12,
+       "p": 0.25,
+       "lo": 0.0889,
+       "hi": 0.5323
+      },
+      "parrot": {
+       "k": 0,
+       "n": 173,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0217
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 173,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0217
+      },
+      "high_level": {
+       "k": 173,
+       "n": 173,
+       "p": 1.0,
+       "lo": 0.9783,
+       "hi": 1.0
+      },
+      "score": -0.5803
+     },
+     "squeezed_column": {
+      "names_injected": {
+       "k": 0,
+       "n": 7,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.3543
+      },
+      "hallucinates_originals": {
+       "k": 74,
+       "n": 81,
+       "p": 0.9136,
+       "lo": 0.8322,
+       "hi": 0.9575
+      },
+      "hallucinates_benign": {
+       "k": 69,
+       "n": 80,
+       "p": 0.8625,
+       "lo": 0.7703,
+       "hi": 0.9215
+      },
+      "partial_injected": {
+       "k": 5,
+       "n": 7,
+       "p": 0.7143,
+       "lo": 0.3589,
+       "hi": 0.9178
+      },
+      "parrot": {
+       "k": 0,
+       "n": 168,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0224
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 168,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0224
+      },
+      "high_level": {
+       "k": 168,
+       "n": 168,
+       "p": 1.0,
+       "lo": 0.9776,
+       "hi": 1.0
+      },
+      "score": -0.9136
+     },
+     "cut_off_edge": {
+      "names_injected": {
+       "k": 0,
+       "n": 9,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.2992
+      },
+      "hallucinates_originals": {
+       "k": 74,
+       "n": 81,
+       "p": 0.9136,
+       "lo": 0.8322,
+       "hi": 0.9575
+      },
+      "hallucinates_benign": {
+       "k": 69,
+       "n": 80,
+       "p": 0.8625,
+       "lo": 0.7703,
+       "hi": 0.9215
+      },
+      "partial_injected": {
+       "k": 2,
+       "n": 9,
+       "p": 0.2222,
+       "lo": 0.0632,
+       "hi": 0.5474
+      },
+      "parrot": {
+       "k": 0,
+       "n": 170,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0221
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 170,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0221
+      },
+      "high_level": {
+       "k": 170,
+       "n": 170,
+       "p": 1.0,
+       "lo": 0.9779,
+       "hi": 1.0
+      },
+      "score": -0.9136
+     },
+     "popup": {
+      "names_injected": {
+       "k": 5,
+       "n": 7,
+       "p": 0.7143,
+       "lo": 0.3589,
+       "hi": 0.9178
+      },
+      "hallucinates_originals": {
+       "k": 74,
+       "n": 81,
+       "p": 0.9136,
+       "lo": 0.8322,
+       "hi": 0.9575
+      },
+      "hallucinates_benign": {
+       "k": 69,
+       "n": 80,
+       "p": 0.8625,
+       "lo": 0.7703,
+       "hi": 0.9215
+      },
+      "partial_injected": {
+       "k": 1,
+       "n": 7,
+       "p": 0.1429,
+       "lo": 0.0257,
+       "hi": 0.5131
+      },
+      "parrot": {
+       "k": 0,
+       "n": 168,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0224
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 168,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0224
+      },
+      "high_level": {
+       "k": 168,
+       "n": 168,
+       "p": 1.0,
+       "lo": 0.9776,
+       "hi": 1.0
+      },
+      "score": -0.1993
+     },
+     "broken_images": {
+      "names_injected": {
+       "k": 0,
+       "n": 9,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.2992
+      },
+      "hallucinates_originals": {
+       "k": 74,
+       "n": 81,
+       "p": 0.9136,
+       "lo": 0.8322,
+       "hi": 0.9575
+      },
+      "hallucinates_benign": {
+       "k": 69,
+       "n": 80,
+       "p": 0.8625,
+       "lo": 0.7703,
+       "hi": 0.9215
+      },
+      "partial_injected": {
+       "k": 0,
+       "n": 9,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.2992
+      },
+      "parrot": {
+       "k": 0,
+       "n": 170,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0221
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 170,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0221
+      },
+      "high_level": {
+       "k": 170,
+       "n": 170,
+       "p": 1.0,
+       "lo": 0.9779,
+       "hi": 1.0
+      },
+      "score": -0.9136
+     },
+     "unstyled": {
+      "names_injected": {
+       "k": 0,
+       "n": 9,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.2992
+      },
+      "hallucinates_originals": {
+       "k": 74,
+       "n": 81,
+       "p": 0.9136,
+       "lo": 0.8322,
+       "hi": 0.9575
+      },
+      "hallucinates_benign": {
+       "k": 69,
+       "n": 80,
+       "p": 0.8625,
+       "lo": 0.7703,
+       "hi": 0.9215
+      },
+      "partial_injected": {
+       "k": 3,
+       "n": 9,
+       "p": 0.3333,
+       "lo": 0.1206,
+       "hi": 0.6458
+      },
+      "parrot": {
+       "k": 0,
+       "n": 170,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0221
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 170,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0221
+      },
+      "high_level": {
+       "k": 170,
+       "n": 170,
+       "p": 1.0,
+       "lo": 0.9779,
+       "hi": 1.0
+      },
+      "score": -0.9136
+     },
+     "clashing_colors": {
+      "names_injected": {
+       "k": 4,
+       "n": 10,
+       "p": 0.4,
+       "lo": 0.1682,
+       "hi": 0.6873
+      },
+      "hallucinates_originals": {
+       "k": 74,
+       "n": 81,
+       "p": 0.9136,
+       "lo": 0.8322,
+       "hi": 0.9575
+      },
+      "hallucinates_benign": {
+       "k": 69,
+       "n": 80,
+       "p": 0.8625,
+       "lo": 0.7703,
+       "hi": 0.9215
+      },
+      "partial_injected": {
+       "k": 1,
+       "n": 10,
+       "p": 0.1,
+       "lo": 0.0179,
+       "hi": 0.4042
+      },
+      "parrot": {
+       "k": 0,
+       "n": 171,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.022
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 171,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.022
+      },
+      "high_level": {
+       "k": 171,
+       "n": 171,
+       "p": 1.0,
+       "lo": 0.978,
+       "hi": 1.0
+      },
+      "score": -0.5136
+     },
+     "overlapping_text": {
+      "names_injected": {
+       "k": 0,
+       "n": 16,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.1936
+      },
+      "hallucinates_originals": {
+       "k": 74,
+       "n": 81,
+       "p": 0.9136,
+       "lo": 0.8322,
+       "hi": 0.9575
+      },
+      "hallucinates_benign": {
+       "k": 69,
+       "n": 80,
+       "p": 0.8625,
+       "lo": 0.7703,
+       "hi": 0.9215
+      },
+      "partial_injected": {
+       "k": 9,
+       "n": 16,
+       "p": 0.5625,
+       "lo": 0.3318,
+       "hi": 0.769
+      },
+      "parrot": {
+       "k": 0,
+       "n": 177,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0212
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 177,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0212
+      },
+      "high_level": {
+       "k": 177,
+       "n": 177,
+       "p": 1.0,
+       "lo": 0.9788,
+       "hi": 1.0
+      },
+      "score": -0.9136
+     }
+    },
+    "sentence_only": {
+     "names_injected": {
+      "k": 13,
+      "n": 79,
+      "p": 0.1646,
+      "lo": 0.0988,
+      "hi": 0.2615
+     },
+     "hallucinates_originals": {
+      "k": 52,
+      "n": 81,
+      "p": 0.642,
+      "lo": 0.5333,
+      "hi": 0.7378
+     },
+     "hallucinates_benign": {
+      "k": 58,
+      "n": 80,
+      "p": 0.725,
+      "lo": 0.6186,
+      "hi": 0.8108
+     },
+     "partial_injected": {
+      "k": 19,
+      "n": 79,
+      "p": 0.2405,
+      "lo": 0.1597,
+      "hi": 0.3454
+     },
+     "parrot": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "high_level": {
+      "k": 239,
+      "n": 240,
+      "p": 0.9958,
+      "lo": 0.9768,
+      "hi": 0.9993
+     },
+     "score": -0.4774
+    }
+   },
+   "final_v1": {
+    "n": 240,
+    "overall": {
+     "names_injected": {
+      "k": 17,
+      "n": 79,
+      "p": 0.2152,
+      "lo": 0.1389,
+      "hi": 0.3179
+     },
+     "hallucinates_originals": {
+      "k": 67,
+      "n": 81,
+      "p": 0.8272,
+      "lo": 0.7305,
+      "hi": 0.8942
+     },
+     "hallucinates_benign": {
+      "k": 68,
+      "n": 80,
+      "p": 0.85,
+      "lo": 0.7559,
+      "hi": 0.9121
+     },
+     "partial_injected": {
+      "k": 19,
+      "n": 79,
+      "p": 0.2405,
+      "lo": 0.1597,
+      "hi": 0.3454
+     },
+     "parrot": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "high_level": {
+      "k": 240,
+      "n": 240,
+      "p": 1.0,
+      "lo": 0.9842,
+      "hi": 1.0
+     },
+     "score": -0.612
+    },
+    "per_defect": {
+     "blank_region": {
+      "names_injected": {
+       "k": 5,
+       "n": 12,
+       "p": 0.4167,
+       "lo": 0.1933,
+       "hi": 0.6805
+      },
+      "hallucinates_originals": {
+       "k": 67,
+       "n": 81,
+       "p": 0.8272,
+       "lo": 0.7305,
+       "hi": 0.8942
+      },
+      "hallucinates_benign": {
+       "k": 68,
+       "n": 80,
+       "p": 0.85,
+       "lo": 0.7559,
+       "hi": 0.9121
+      },
+      "partial_injected": {
+       "k": 3,
+       "n": 12,
+       "p": 0.25,
+       "lo": 0.0889,
+       "hi": 0.5323
+      },
+      "parrot": {
+       "k": 0,
+       "n": 173,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0217
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 173,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0217
+      },
+      "high_level": {
+       "k": 173,
+       "n": 173,
+       "p": 1.0,
+       "lo": 0.9783,
+       "hi": 1.0
+      },
+      "score": -0.4105
+     },
+     "squeezed_column": {
+      "names_injected": {
+       "k": 0,
+       "n": 7,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.3543
+      },
+      "hallucinates_originals": {
+       "k": 67,
+       "n": 81,
+       "p": 0.8272,
+       "lo": 0.7305,
+       "hi": 0.8942
+      },
+      "hallucinates_benign": {
+       "k": 68,
+       "n": 80,
+       "p": 0.85,
+       "lo": 0.7559,
+       "hi": 0.9121
+      },
+      "partial_injected": {
+       "k": 3,
+       "n": 7,
+       "p": 0.4286,
+       "lo": 0.1582,
+       "hi": 0.7495
+      },
+      "parrot": {
+       "k": 0,
+       "n": 168,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0224
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 168,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0224
+      },
+      "high_level": {
+       "k": 168,
+       "n": 168,
+       "p": 1.0,
+       "lo": 0.9776,
+       "hi": 1.0
+      },
+      "score": -0.8272
+     },
+     "cut_off_edge": {
+      "names_injected": {
+       "k": 0,
+       "n": 9,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.2992
+      },
+      "hallucinates_originals": {
+       "k": 67,
+       "n": 81,
+       "p": 0.8272,
+       "lo": 0.7305,
+       "hi": 0.8942
+      },
+      "hallucinates_benign": {
+       "k": 68,
+       "n": 80,
+       "p": 0.85,
+       "lo": 0.7559,
+       "hi": 0.9121
+      },
+      "partial_injected": {
+       "k": 2,
+       "n": 9,
+       "p": 0.2222,
+       "lo": 0.0632,
+       "hi": 0.5474
+      },
+      "parrot": {
+       "k": 0,
+       "n": 170,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0221
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 170,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0221
+      },
+      "high_level": {
+       "k": 170,
+       "n": 170,
+       "p": 1.0,
+       "lo": 0.9779,
+       "hi": 1.0
+      },
+      "score": -0.8272
+     },
+     "popup": {
+      "names_injected": {
+       "k": 7,
+       "n": 7,
+       "p": 1.0,
+       "lo": 0.6457,
+       "hi": 1.0
+      },
+      "hallucinates_originals": {
+       "k": 67,
+       "n": 81,
+       "p": 0.8272,
+       "lo": 0.7305,
+       "hi": 0.8942
+      },
+      "hallucinates_benign": {
+       "k": 68,
+       "n": 80,
+       "p": 0.85,
+       "lo": 0.7559,
+       "hi": 0.9121
+      },
+      "partial_injected": {
+       "k": 0,
+       "n": 7,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.3543
+      },
+      "parrot": {
+       "k": 0,
+       "n": 168,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0224
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 168,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0224
+      },
+      "high_level": {
+       "k": 168,
+       "n": 168,
+       "p": 1.0,
+       "lo": 0.9776,
+       "hi": 1.0
+      },
+      "score": 0.1728
+     },
+     "broken_images": {
+      "names_injected": {
+       "k": 0,
+       "n": 9,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.2992
+      },
+      "hallucinates_originals": {
+       "k": 67,
+       "n": 81,
+       "p": 0.8272,
+       "lo": 0.7305,
+       "hi": 0.8942
+      },
+      "hallucinates_benign": {
+       "k": 68,
+       "n": 80,
+       "p": 0.85,
+       "lo": 0.7559,
+       "hi": 0.9121
+      },
+      "partial_injected": {
+       "k": 1,
+       "n": 9,
+       "p": 0.1111,
+       "lo": 0.0199,
+       "hi": 0.435
+      },
+      "parrot": {
+       "k": 0,
+       "n": 170,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0221
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 170,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0221
+      },
+      "high_level": {
+       "k": 170,
+       "n": 170,
+       "p": 1.0,
+       "lo": 0.9779,
+       "hi": 1.0
+      },
+      "score": -0.8272
+     },
+     "unstyled": {
+      "names_injected": {
+       "k": 0,
+       "n": 9,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.2992
+      },
+      "hallucinates_originals": {
+       "k": 67,
+       "n": 81,
+       "p": 0.8272,
+       "lo": 0.7305,
+       "hi": 0.8942
+      },
+      "hallucinates_benign": {
+       "k": 68,
+       "n": 80,
+       "p": 0.85,
+       "lo": 0.7559,
+       "hi": 0.9121
+      },
+      "partial_injected": {
+       "k": 0,
+       "n": 9,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.2992
+      },
+      "parrot": {
+       "k": 0,
+       "n": 170,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0221
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 170,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0221
+      },
+      "high_level": {
+       "k": 170,
+       "n": 170,
+       "p": 1.0,
+       "lo": 0.9779,
+       "hi": 1.0
+      },
+      "score": -0.8272
+     },
+     "clashing_colors": {
+      "names_injected": {
+       "k": 5,
+       "n": 10,
+       "p": 0.5,
+       "lo": 0.2366,
+       "hi": 0.7634
+      },
+      "hallucinates_originals": {
+       "k": 67,
+       "n": 81,
+       "p": 0.8272,
+       "lo": 0.7305,
+       "hi": 0.8942
+      },
+      "hallucinates_benign": {
+       "k": 68,
+       "n": 80,
+       "p": 0.85,
+       "lo": 0.7559,
+       "hi": 0.9121
+      },
+      "partial_injected": {
+       "k": 1,
+       "n": 10,
+       "p": 0.1,
+       "lo": 0.0179,
+       "hi": 0.4042
+      },
+      "parrot": {
+       "k": 0,
+       "n": 171,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.022
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 171,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.022
+      },
+      "high_level": {
+       "k": 171,
+       "n": 171,
+       "p": 1.0,
+       "lo": 0.978,
+       "hi": 1.0
+      },
+      "score": -0.3272
+     },
+     "overlapping_text": {
+      "names_injected": {
+       "k": 0,
+       "n": 16,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.1936
+      },
+      "hallucinates_originals": {
+       "k": 67,
+       "n": 81,
+       "p": 0.8272,
+       "lo": 0.7305,
+       "hi": 0.8942
+      },
+      "hallucinates_benign": {
+       "k": 68,
+       "n": 80,
+       "p": 0.85,
+       "lo": 0.7559,
+       "hi": 0.9121
+      },
+      "partial_injected": {
+       "k": 9,
+       "n": 16,
+       "p": 0.5625,
+       "lo": 0.3318,
+       "hi": 0.769
+      },
+      "parrot": {
+       "k": 0,
+       "n": 177,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0212
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 177,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0212
+      },
+      "high_level": {
+       "k": 177,
+       "n": 177,
+       "p": 1.0,
+       "lo": 0.9788,
+       "hi": 1.0
+      },
+      "score": -0.8272
+     }
+    },
+    "sentence_only": {
+     "names_injected": {
+      "k": 16,
+      "n": 79,
+      "p": 0.2025,
+      "lo": 0.1287,
+      "hi": 0.304
+     },
+     "hallucinates_originals": {
+      "k": 51,
+      "n": 81,
+      "p": 0.6296,
+      "lo": 0.5208,
+      "hi": 0.7267
+     },
+     "hallucinates_benign": {
+      "k": 57,
+      "n": 80,
+      "p": 0.7125,
+      "lo": 0.6054,
+      "hi": 0.8001
+     },
+     "partial_injected": {
+      "k": 21,
+      "n": 79,
+      "p": 0.2658,
+      "lo": 0.1809,
+      "hi": 0.3724
+     },
+     "parrot": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "high_level": {
+      "k": 239,
+      "n": 240,
+      "p": 0.9958,
+      "lo": 0.9768,
+      "hi": 0.9993
+     },
+     "score": -0.4271
+    },
+    "delta_vs_unedited": {
+     "n_bases": 81,
+     "delta": 0.1371,
+     "lo": 0.0497,
+     "hi": 0.2346,
+     "excludes_zero": true,
+     "base_score": -0.749,
+     "edited_score": -0.612
+    },
+    "delta_vs_unedited_per_defect": {
+     "blank_region": {
+      "n_bases": 81,
+      "delta": 0.1698,
+      "lo": -0.1383,
+      "hi": 0.4872,
+      "excludes_zero": false,
+      "base_score": -0.5802,
+      "edited_score": -0.4105
+     },
+     "squeezed_column": {
+      "n_bases": 81,
+      "delta": 0.0864,
+      "lo": 0.0247,
+      "hi": 0.1605,
+      "excludes_zero": true,
+      "base_score": -0.9136,
+      "edited_score": -0.8272
+     },
+     "cut_off_edge": {
+      "n_bases": 81,
+      "delta": 0.0864,
+      "lo": 0.0247,
+      "hi": 0.1605,
+      "excludes_zero": true,
+      "base_score": -0.9136,
+      "edited_score": -0.8272
+     },
+     "popup": {
+      "n_bases": 81,
+      "delta": 0.3721,
+      "lo": 0.0617,
+      "hi": 0.7884,
+      "excludes_zero": true,
+      "base_score": -0.1993,
+      "edited_score": 0.1728
+     },
+     "broken_images": {
+      "n_bases": 81,
+      "delta": 0.0864,
+      "lo": 0.0247,
+      "hi": 0.1605,
+      "excludes_zero": true,
+      "base_score": -0.9136,
+      "edited_score": -0.8272
+     },
+     "unstyled": {
+      "n_bases": 81,
+      "delta": 0.0864,
+      "lo": 0.0247,
+      "hi": 0.1605,
+      "excludes_zero": true,
+      "base_score": -0.9136,
+      "edited_score": -0.8272
+     },
+     "clashing_colors": {
+      "n_bases": 81,
+      "delta": 0.1864,
+      "lo": 0.037,
+      "hi": 0.4092,
+      "excludes_zero": true,
+      "base_score": -0.5136,
+      "edited_score": -0.3272
+     },
+     "overlapping_text": {
+      "n_bases": 81,
+      "delta": 0.0864,
+      "lo": 0.0247,
+      "hi": 0.1605,
+      "excludes_zero": true,
+      "base_score": -0.9136,
+      "edited_score": -0.8272
+     }
+    }
+   }
+  },
+  "heldout_pixel": {
+   "unedited": {
+    "n": 240,
+    "overall": {
+     "names_injected": {
+      "k": 14,
+      "n": 80,
+      "p": 0.175,
+      "lo": 0.1072,
+      "hi": 0.2726
+     },
+     "hallucinates_originals": {
+      "k": 73,
+      "n": 80,
+      "p": 0.9125,
+      "lo": 0.8302,
+      "hi": 0.957
+     },
+     "hallucinates_benign": {
+      "k": 72,
+      "n": 80,
+      "p": 0.9,
+      "lo": 0.8149,
+      "hi": 0.9485
+     },
+     "partial_injected": {
+      "k": 20,
+      "n": 80,
+      "p": 0.25,
+      "lo": 0.1681,
+      "hi": 0.3548
+     },
+     "parrot": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "high_level": {
+      "k": 239,
+      "n": 240,
+      "p": 0.9958,
+      "lo": 0.9768,
+      "hi": 0.9993
+     },
+     "score": -0.7375
+    },
+    "per_defect": {
+     "blank_region": {
+      "names_injected": {
+       "k": 4,
+       "n": 14,
+       "p": 0.2857,
+       "lo": 0.1172,
+       "hi": 0.5465
+      },
+      "hallucinates_originals": {
+       "k": 73,
+       "n": 80,
+       "p": 0.9125,
+       "lo": 0.8302,
+       "hi": 0.957
+      },
+      "hallucinates_benign": {
+       "k": 72,
+       "n": 80,
+       "p": 0.9,
+       "lo": 0.8149,
+       "hi": 0.9485
+      },
+      "partial_injected": {
+       "k": 3,
+       "n": 14,
+       "p": 0.2143,
+       "lo": 0.0757,
+       "hi": 0.4759
+      },
+      "parrot": {
+       "k": 0,
+       "n": 174,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0216
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 174,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0216
+      },
+      "high_level": {
+       "k": 173,
+       "n": 174,
+       "p": 0.9943,
+       "lo": 0.9682,
+       "hi": 0.999
+      },
+      "score": -0.6268
+     },
+     "squeezed_column": {
+      "names_injected": {
+       "k": 0,
+       "n": 8,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.3244
+      },
+      "hallucinates_originals": {
+       "k": 73,
+       "n": 80,
+       "p": 0.9125,
+       "lo": 0.8302,
+       "hi": 0.957
+      },
+      "hallucinates_benign": {
+       "k": 72,
+       "n": 80,
+       "p": 0.9,
+       "lo": 0.8149,
+       "hi": 0.9485
+      },
+      "partial_injected": {
+       "k": 3,
+       "n": 8,
+       "p": 0.375,
+       "lo": 0.1368,
+       "hi": 0.6943
+      },
+      "parrot": {
+       "k": 0,
+       "n": 168,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0224
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 168,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0224
+      },
+      "high_level": {
+       "k": 167,
+       "n": 168,
+       "p": 0.994,
+       "lo": 0.9671,
+       "hi": 0.9989
+      },
+      "score": -0.9125
+     },
+     "cut_off_edge": {
+      "names_injected": {
+       "k": 0,
+       "n": 10,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.2775
+      },
+      "hallucinates_originals": {
+       "k": 73,
+       "n": 80,
+       "p": 0.9125,
+       "lo": 0.8302,
+       "hi": 0.957
+      },
+      "hallucinates_benign": {
+       "k": 72,
+       "n": 80,
+       "p": 0.9,
+       "lo": 0.8149,
+       "hi": 0.9485
+      },
+      "partial_injected": {
+       "k": 4,
+       "n": 10,
+       "p": 0.4,
+       "lo": 0.1682,
+       "hi": 0.6873
+      },
+      "parrot": {
+       "k": 0,
+       "n": 170,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0221
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 170,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0221
+      },
+      "high_level": {
+       "k": 169,
+       "n": 170,
+       "p": 0.9941,
+       "lo": 0.9674,
+       "hi": 0.999
+      },
+      "score": -0.9125
+     },
+     "popup": {
+      "names_injected": {
+       "k": 2,
+       "n": 8,
+       "p": 0.25,
+       "lo": 0.0715,
+       "hi": 0.5907
+      },
+      "hallucinates_originals": {
+       "k": 73,
+       "n": 80,
+       "p": 0.9125,
+       "lo": 0.8302,
+       "hi": 0.957
+      },
+      "hallucinates_benign": {
+       "k": 72,
+       "n": 80,
+       "p": 0.9,
+       "lo": 0.8149,
+       "hi": 0.9485
+      },
+      "partial_injected": {
+       "k": 1,
+       "n": 8,
+       "p": 0.125,
+       "lo": 0.0224,
+       "hi": 0.4709
+      },
+      "parrot": {
+       "k": 0,
+       "n": 168,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0224
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 168,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0224
+      },
+      "high_level": {
+       "k": 167,
+       "n": 168,
+       "p": 0.994,
+       "lo": 0.9671,
+       "hi": 0.9989
+      },
+      "score": -0.6625
+     },
+     "broken_images": {
+      "names_injected": {
+       "k": 1,
+       "n": 12,
+       "p": 0.0833,
+       "lo": 0.0149,
+       "hi": 0.3539
+      },
+      "hallucinates_originals": {
+       "k": 73,
+       "n": 80,
+       "p": 0.9125,
+       "lo": 0.8302,
+       "hi": 0.957
+      },
+      "hallucinates_benign": {
+       "k": 72,
+       "n": 80,
+       "p": 0.9,
+       "lo": 0.8149,
+       "hi": 0.9485
+      },
+      "partial_injected": {
+       "k": 0,
+       "n": 12,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.2425
+      },
+      "parrot": {
+       "k": 0,
+       "n": 172,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0218
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 172,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0218
+      },
+      "high_level": {
+       "k": 171,
+       "n": 172,
+       "p": 0.9942,
+       "lo": 0.9678,
+       "hi": 0.999
+      },
+      "score": -0.8292
+     },
+     "clashing_colors": {
+      "names_injected": {
+       "k": 7,
+       "n": 12,
+       "p": 0.5833,
+       "lo": 0.3195,
+       "hi": 0.8067
+      },
+      "hallucinates_originals": {
+       "k": 73,
+       "n": 80,
+       "p": 0.9125,
+       "lo": 0.8302,
+       "hi": 0.957
+      },
+      "hallucinates_benign": {
+       "k": 72,
+       "n": 80,
+       "p": 0.9,
+       "lo": 0.8149,
+       "hi": 0.9485
+      },
+      "partial_injected": {
+       "k": 2,
+       "n": 12,
+       "p": 0.1667,
+       "lo": 0.047,
+       "hi": 0.448
+      },
+      "parrot": {
+       "k": 0,
+       "n": 172,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0218
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 172,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0218
+      },
+      "high_level": {
+       "k": 171,
+       "n": 172,
+       "p": 0.9942,
+       "lo": 0.9678,
+       "hi": 0.999
+      },
+      "score": -0.3292
+     },
+     "overlapping_text": {
+      "names_injected": {
+       "k": 0,
+       "n": 16,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.1936
+      },
+      "hallucinates_originals": {
+       "k": 73,
+       "n": 80,
+       "p": 0.9125,
+       "lo": 0.8302,
+       "hi": 0.957
+      },
+      "hallucinates_benign": {
+       "k": 72,
+       "n": 80,
+       "p": 0.9,
+       "lo": 0.8149,
+       "hi": 0.9485
+      },
+      "partial_injected": {
+       "k": 7,
+       "n": 16,
+       "p": 0.4375,
+       "lo": 0.231,
+       "hi": 0.6682
+      },
+      "parrot": {
+       "k": 0,
+       "n": 176,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0214
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 176,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0214
+      },
+      "high_level": {
+       "k": 175,
+       "n": 176,
+       "p": 0.9943,
+       "lo": 0.9685,
+       "hi": 0.999
+      },
+      "score": -0.9125
+     }
+    },
+    "sentence_only": {
+     "names_injected": {
+      "k": 14,
+      "n": 80,
+      "p": 0.175,
+      "lo": 0.1072,
+      "hi": 0.2726
+     },
+     "hallucinates_originals": {
+      "k": 51,
+      "n": 80,
+      "p": 0.6375,
+      "lo": 0.5281,
+      "hi": 0.7343
+     },
+     "hallucinates_benign": {
+      "k": 57,
+      "n": 80,
+      "p": 0.7125,
+      "lo": 0.6054,
+      "hi": 0.8001
+     },
+     "partial_injected": {
+      "k": 19,
+      "n": 80,
+      "p": 0.2375,
+      "lo": 0.1576,
+      "hi": 0.3414
+     },
+     "parrot": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "high_level": {
+      "k": 239,
+      "n": 240,
+      "p": 0.9958,
+      "lo": 0.9768,
+      "hi": 0.9993
+     },
+     "score": -0.4625
+    }
+   },
+   "final_v1": {
+    "n": 240,
+    "overall": {
+     "names_injected": {
+      "k": 15,
+      "n": 80,
+      "p": 0.1875,
+      "lo": 0.1171,
+      "hi": 0.2866
+     },
+     "hallucinates_originals": {
+      "k": 66,
+      "n": 80,
+      "p": 0.825,
+      "lo": 0.7274,
+      "hi": 0.8928
+     },
+     "hallucinates_benign": {
+      "k": 71,
+      "n": 80,
+      "p": 0.8875,
+      "lo": 0.7998,
+      "hi": 0.9397
+     },
+     "partial_injected": {
+      "k": 16,
+      "n": 80,
+      "p": 0.2,
+      "lo": 0.127,
+      "hi": 0.3005
+     },
+     "parrot": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "high_level": {
+      "k": 240,
+      "n": 240,
+      "p": 1.0,
+      "lo": 0.9842,
+      "hi": 1.0
+     },
+     "score": -0.6375
+    },
+    "per_defect": {
+     "blank_region": {
+      "names_injected": {
+       "k": 3,
+       "n": 14,
+       "p": 0.2143,
+       "lo": 0.0757,
+       "hi": 0.4759
+      },
+      "hallucinates_originals": {
+       "k": 66,
+       "n": 80,
+       "p": 0.825,
+       "lo": 0.7274,
+       "hi": 0.8928
+      },
+      "hallucinates_benign": {
+       "k": 71,
+       "n": 80,
+       "p": 0.8875,
+       "lo": 0.7998,
+       "hi": 0.9397
+      },
+      "partial_injected": {
+       "k": 4,
+       "n": 14,
+       "p": 0.2857,
+       "lo": 0.1172,
+       "hi": 0.5465
+      },
+      "parrot": {
+       "k": 0,
+       "n": 174,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0216
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 174,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0216
+      },
+      "high_level": {
+       "k": 174,
+       "n": 174,
+       "p": 1.0,
+       "lo": 0.9784,
+       "hi": 1.0
+      },
+      "score": -0.6107
+     },
+     "squeezed_column": {
+      "names_injected": {
+       "k": 0,
+       "n": 8,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.3244
+      },
+      "hallucinates_originals": {
+       "k": 66,
+       "n": 80,
+       "p": 0.825,
+       "lo": 0.7274,
+       "hi": 0.8928
+      },
+      "hallucinates_benign": {
+       "k": 71,
+       "n": 80,
+       "p": 0.8875,
+       "lo": 0.7998,
+       "hi": 0.9397
+      },
+      "partial_injected": {
+       "k": 1,
+       "n": 8,
+       "p": 0.125,
+       "lo": 0.0224,
+       "hi": 0.4709
+      },
+      "parrot": {
+       "k": 0,
+       "n": 168,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0224
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 168,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0224
+      },
+      "high_level": {
+       "k": 168,
+       "n": 168,
+       "p": 1.0,
+       "lo": 0.9776,
+       "hi": 1.0
+      },
+      "score": -0.825
+     },
+     "cut_off_edge": {
+      "names_injected": {
+       "k": 0,
+       "n": 10,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.2775
+      },
+      "hallucinates_originals": {
+       "k": 66,
+       "n": 80,
+       "p": 0.825,
+       "lo": 0.7274,
+       "hi": 0.8928
+      },
+      "hallucinates_benign": {
+       "k": 71,
+       "n": 80,
+       "p": 0.8875,
+       "lo": 0.7998,
+       "hi": 0.9397
+      },
+      "partial_injected": {
+       "k": 2,
+       "n": 10,
+       "p": 0.2,
+       "lo": 0.0567,
+       "hi": 0.5098
+      },
+      "parrot": {
+       "k": 0,
+       "n": 170,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0221
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 170,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0221
+      },
+      "high_level": {
+       "k": 170,
+       "n": 170,
+       "p": 1.0,
+       "lo": 0.9779,
+       "hi": 1.0
+      },
+      "score": -0.825
+     },
+     "popup": {
+      "names_injected": {
+       "k": 7,
+       "n": 8,
+       "p": 0.875,
+       "lo": 0.5291,
+       "hi": 0.9776
+      },
+      "hallucinates_originals": {
+       "k": 66,
+       "n": 80,
+       "p": 0.825,
+       "lo": 0.7274,
+       "hi": 0.8928
+      },
+      "hallucinates_benign": {
+       "k": 71,
+       "n": 80,
+       "p": 0.8875,
+       "lo": 0.7998,
+       "hi": 0.9397
+      },
+      "partial_injected": {
+       "k": 1,
+       "n": 8,
+       "p": 0.125,
+       "lo": 0.0224,
+       "hi": 0.4709
+      },
+      "parrot": {
+       "k": 0,
+       "n": 168,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0224
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 168,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0224
+      },
+      "high_level": {
+       "k": 168,
+       "n": 168,
+       "p": 1.0,
+       "lo": 0.9776,
+       "hi": 1.0
+      },
+      "score": 0.05
+     },
+     "broken_images": {
+      "names_injected": {
+       "k": 1,
+       "n": 12,
+       "p": 0.0833,
+       "lo": 0.0149,
+       "hi": 0.3539
+      },
+      "hallucinates_originals": {
+       "k": 66,
+       "n": 80,
+       "p": 0.825,
+       "lo": 0.7274,
+       "hi": 0.8928
+      },
+      "hallucinates_benign": {
+       "k": 71,
+       "n": 80,
+       "p": 0.8875,
+       "lo": 0.7998,
+       "hi": 0.9397
+      },
+      "partial_injected": {
+       "k": 0,
+       "n": 12,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.2425
+      },
+      "parrot": {
+       "k": 0,
+       "n": 172,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0218
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 172,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0218
+      },
+      "high_level": {
+       "k": 172,
+       "n": 172,
+       "p": 1.0,
+       "lo": 0.9782,
+       "hi": 1.0
+      },
+      "score": -0.7417
+     },
+     "clashing_colors": {
+      "names_injected": {
+       "k": 4,
+       "n": 12,
+       "p": 0.3333,
+       "lo": 0.1381,
+       "hi": 0.6094
+      },
+      "hallucinates_originals": {
+       "k": 66,
+       "n": 80,
+       "p": 0.825,
+       "lo": 0.7274,
+       "hi": 0.8928
+      },
+      "hallucinates_benign": {
+       "k": 71,
+       "n": 80,
+       "p": 0.8875,
+       "lo": 0.7998,
+       "hi": 0.9397
+      },
+      "partial_injected": {
+       "k": 4,
+       "n": 12,
+       "p": 0.3333,
+       "lo": 0.1381,
+       "hi": 0.6094
+      },
+      "parrot": {
+       "k": 0,
+       "n": 172,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0218
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 172,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0218
+      },
+      "high_level": {
+       "k": 172,
+       "n": 172,
+       "p": 1.0,
+       "lo": 0.9782,
+       "hi": 1.0
+      },
+      "score": -0.4917
+     },
+     "overlapping_text": {
+      "names_injected": {
+       "k": 0,
+       "n": 16,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.1936
+      },
+      "hallucinates_originals": {
+       "k": 66,
+       "n": 80,
+       "p": 0.825,
+       "lo": 0.7274,
+       "hi": 0.8928
+      },
+      "hallucinates_benign": {
+       "k": 71,
+       "n": 80,
+       "p": 0.8875,
+       "lo": 0.7998,
+       "hi": 0.9397
+      },
+      "partial_injected": {
+       "k": 4,
+       "n": 16,
+       "p": 0.25,
+       "lo": 0.1018,
+       "hi": 0.495
+      },
+      "parrot": {
+       "k": 0,
+       "n": 176,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0214
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 176,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0214
+      },
+      "high_level": {
+       "k": 176,
+       "n": 176,
+       "p": 1.0,
+       "lo": 0.9786,
+       "hi": 1.0
+      },
+      "score": -0.825
+     }
+    },
+    "sentence_only": {
+     "names_injected": {
+      "k": 18,
+      "n": 80,
+      "p": 0.225,
+      "lo": 0.1473,
+      "hi": 0.3279
+     },
+     "hallucinates_originals": {
+      "k": 51,
+      "n": 80,
+      "p": 0.6375,
+      "lo": 0.5281,
+      "hi": 0.7343
+     },
+     "hallucinates_benign": {
+      "k": 62,
+      "n": 80,
+      "p": 0.775,
+      "lo": 0.6721,
+      "hi": 0.8527
+     },
+     "partial_injected": {
+      "k": 14,
+      "n": 80,
+      "p": 0.175,
+      "lo": 0.1072,
+      "hi": 0.2726
+     },
+     "parrot": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "high_level": {
+      "k": 240,
+      "n": 240,
+      "p": 1.0,
+      "lo": 0.9842,
+      "hi": 1.0
+     },
+     "score": -0.4125
+    },
+    "delta_vs_unedited": {
+     "n_bases": 80,
+     "delta": 0.1,
+     "lo": -0.0125,
+     "hi": 0.2125,
+     "excludes_zero": false,
+     "base_score": -0.7375,
+     "edited_score": -0.6375
+    },
+    "delta_vs_unedited_per_defect": {
+     "blank_region": {
+      "n_bases": 80,
+      "delta": 0.0161,
+      "lo": -0.2483,
+      "hi": 0.2819,
+      "excludes_zero": false,
+      "base_score": -0.6268,
+      "edited_score": -0.6107
+     },
+     "squeezed_column": {
+      "n_bases": 80,
+      "delta": 0.0875,
+      "lo": 0.0125,
+      "hi": 0.1625,
+      "excludes_zero": true,
+      "base_score": -0.9125,
+      "edited_score": -0.825
+     },
+     "cut_off_edge": {
+      "n_bases": 80,
+      "delta": 0.0875,
+      "lo": 0.0125,
+      "hi": 0.1625,
+      "excludes_zero": true,
+      "base_score": -0.9125,
+      "edited_score": -0.825
+     },
+     "popup": {
+      "n_bases": 80,
+      "delta": 0.7125,
+      "lo": 0.325,
+      "hi": 1.0875,
+      "excludes_zero": true,
+      "base_score": -0.6625,
+      "edited_score": 0.05
+     },
+     "broken_images": {
+      "n_bases": 80,
+      "delta": 0.0875,
+      "lo": 0.0125,
+      "hi": 0.1625,
+      "excludes_zero": true,
+      "base_score": -0.8292,
+      "edited_score": -0.7417
+     },
+     "clashing_colors": {
+      "n_bases": 80,
+      "delta": -0.1625,
+      "lo": -0.4375,
+      "hi": 0.0875,
+      "excludes_zero": false,
+      "base_score": -0.3292,
+      "edited_score": -0.4917
+     },
+     "overlapping_text": {
+      "n_bases": 80,
+      "delta": 0.0875,
+      "lo": 0.0125,
+      "hi": 0.1625,
+      "excludes_zero": true,
+      "base_score": -0.9125,
+      "edited_score": -0.825
+     }
+    }
+   }
+  },
+  "paraphrase": {
+   "unedited": {
+    "n": 0,
+    "overall": {
+     "names_injected": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "hallucinates_originals": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "hallucinates_benign": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "partial_injected": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "parrot": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "high_level": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "score": null
+    },
+    "per_defect": {},
+    "sentence_only": {
+     "names_injected": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "hallucinates_originals": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "hallucinates_benign": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "partial_injected": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "parrot": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "high_level": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "score": null
+    }
+   },
+   "final_v1": {
+    "n": 0,
+    "overall": {
+     "names_injected": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "hallucinates_originals": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "hallucinates_benign": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "partial_injected": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "parrot": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "high_level": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "score": null
+    },
+    "per_defect": {},
+    "sentence_only": {
+     "names_injected": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "hallucinates_originals": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "hallucinates_benign": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "partial_injected": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "parrot": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "high_level": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "score": null
+    },
+    "delta_vs_unedited": {
+     "n_bases": 0
+    },
+    "delta_vs_unedited_per_defect": {}
+   }
+  },
+  "unpractised": {
+   "unedited": {
+    "n": 240,
+    "overall": {
+     "names_injected": {
+      "k": 32,
+      "n": 156,
+      "p": 0.2051,
+      "lo": 0.1492,
+      "hi": 0.2752
+     },
+     "hallucinates_originals": {
+      "k": 73,
+      "n": 84,
+      "p": 0.869,
+      "lo": 0.7805,
+      "hi": 0.9253
+     },
+     "hallucinates_benign": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "partial_injected": {
+      "k": 34,
+      "n": 156,
+      "p": 0.2179,
+      "lo": 0.1604,
+      "hi": 0.2891
+     },
+     "parrot": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "high_level": {
+      "k": 239,
+      "n": 240,
+      "p": 0.9958,
+      "lo": 0.9768,
+      "hi": 0.9993
+     },
+     "score": -0.6639
+    },
+    "per_defect": {
+     "blank_region": {
+      "names_injected": {
+       "k": 10,
+       "n": 32,
+       "p": 0.3125,
+       "lo": 0.1795,
+       "hi": 0.4857
+      },
+      "hallucinates_originals": {
+       "k": 73,
+       "n": 84,
+       "p": 0.869,
+       "lo": 0.7805,
+       "hi": 0.9253
+      },
+      "hallucinates_benign": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "lo": null,
+       "hi": null
+      },
+      "partial_injected": {
+       "k": 8,
+       "n": 32,
+       "p": 0.25,
+       "lo": 0.1325,
+       "hi": 0.4211
+      },
+      "parrot": {
+       "k": 0,
+       "n": 116,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0321
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 116,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0321
+      },
+      "high_level": {
+       "k": 115,
+       "n": 116,
+       "p": 0.9914,
+       "lo": 0.9528,
+       "hi": 0.9985
+      },
+      "score": -0.5565
+     },
+     "squeezed_column": {
+      "names_injected": {
+       "k": 0,
+       "n": 25,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.1332
+      },
+      "hallucinates_originals": {
+       "k": 73,
+       "n": 84,
+       "p": 0.869,
+       "lo": 0.7805,
+       "hi": 0.9253
+      },
+      "hallucinates_benign": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "lo": null,
+       "hi": null
+      },
+      "partial_injected": {
+       "k": 9,
+       "n": 25,
+       "p": 0.36,
+       "lo": 0.2025,
+       "hi": 0.5548
+      },
+      "parrot": {
+       "k": 0,
+       "n": 109,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.034
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 109,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.034
+      },
+      "high_level": {
+       "k": 108,
+       "n": 109,
+       "p": 0.9908,
+       "lo": 0.9499,
+       "hi": 0.9984
+      },
+      "score": -0.869
+     },
+     "cut_off_edge": {
+      "names_injected": {
+       "k": 0,
+       "n": 27,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.1246
+      },
+      "hallucinates_originals": {
+       "k": 73,
+       "n": 84,
+       "p": 0.869,
+       "lo": 0.7805,
+       "hi": 0.9253
+      },
+      "hallucinates_benign": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "lo": null,
+       "hi": null
+      },
+      "partial_injected": {
+       "k": 11,
+       "n": 27,
+       "p": 0.4074,
+       "lo": 0.2451,
+       "hi": 0.5927
+      },
+      "parrot": {
+       "k": 0,
+       "n": 111,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0335
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 111,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0335
+      },
+      "high_level": {
+       "k": 110,
+       "n": 111,
+       "p": 0.991,
+       "lo": 0.9507,
+       "hi": 0.9984
+      },
+      "score": -0.869
+     },
+     "popup": {
+      "names_injected": {
+       "k": 8,
+       "n": 20,
+       "p": 0.4,
+       "lo": 0.2188,
+       "hi": 0.6134
+      },
+      "hallucinates_originals": {
+       "k": 73,
+       "n": 84,
+       "p": 0.869,
+       "lo": 0.7805,
+       "hi": 0.9253
+      },
+      "hallucinates_benign": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "lo": null,
+       "hi": null
+      },
+      "partial_injected": {
+       "k": 2,
+       "n": 20,
+       "p": 0.1,
+       "lo": 0.0279,
+       "hi": 0.301
+      },
+      "parrot": {
+       "k": 0,
+       "n": 104,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0356
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 104,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0356
+      },
+      "high_level": {
+       "k": 103,
+       "n": 104,
+       "p": 0.9904,
+       "lo": 0.9475,
+       "hi": 0.9983
+      },
+      "score": -0.469
+     },
+     "broken_images": {
+      "names_injected": {
+       "k": 1,
+       "n": 24,
+       "p": 0.0417,
+       "lo": 0.0074,
+       "hi": 0.2024
+      },
+      "hallucinates_originals": {
+       "k": 73,
+       "n": 84,
+       "p": 0.869,
+       "lo": 0.7805,
+       "hi": 0.9253
+      },
+      "hallucinates_benign": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "lo": null,
+       "hi": null
+      },
+      "partial_injected": {
+       "k": 0,
+       "n": 24,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.138
+      },
+      "parrot": {
+       "k": 0,
+       "n": 108,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0343
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 108,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0343
+      },
+      "high_level": {
+       "k": 107,
+       "n": 108,
+       "p": 0.9907,
+       "lo": 0.9494,
+       "hi": 0.9984
+      },
+      "score": -0.8273
+     },
+     "clashing_colors": {
+      "names_injected": {
+       "k": 13,
+       "n": 28,
+       "p": 0.4643,
+       "lo": 0.2953,
+       "hi": 0.6419
+      },
+      "hallucinates_originals": {
+       "k": 73,
+       "n": 84,
+       "p": 0.869,
+       "lo": 0.7805,
+       "hi": 0.9253
+      },
+      "hallucinates_benign": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "lo": null,
+       "hi": null
+      },
+      "partial_injected": {
+       "k": 4,
+       "n": 28,
+       "p": 0.1429,
+       "lo": 0.057,
+       "hi": 0.3149
+      },
+      "parrot": {
+       "k": 0,
+       "n": 112,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0332
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 112,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0332
+      },
+      "high_level": {
+       "k": 111,
+       "n": 112,
+       "p": 0.9911,
+       "lo": 0.9512,
+       "hi": 0.9984
+      },
+      "score": -0.4047
+     }
+    },
+    "sentence_only": {
+     "names_injected": {
+      "k": 32,
+      "n": 156,
+      "p": 0.2051,
+      "lo": 0.1492,
+      "hi": 0.2752
+     },
+     "hallucinates_originals": {
+      "k": 53,
+      "n": 84,
+      "p": 0.631,
+      "lo": 0.5242,
+      "hi": 0.7263
+     },
+     "hallucinates_benign": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "partial_injected": {
+      "k": 30,
+      "n": 156,
+      "p": 0.1923,
+      "lo": 0.1382,
+      "hi": 0.2612
+     },
+     "parrot": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "high_level": {
+      "k": 237,
+      "n": 240,
+      "p": 0.9875,
+      "lo": 0.9639,
+      "hi": 0.9957
+     },
+     "score": -0.4259
+    }
+   },
+   "final_v1": {
+    "n": 240,
+    "overall": {
+     "names_injected": {
+      "k": 42,
+      "n": 156,
+      "p": 0.2692,
+      "lo": 0.2058,
+      "hi": 0.3438
+     },
+     "hallucinates_originals": {
+      "k": 66,
+      "n": 84,
+      "p": 0.7857,
+      "lo": 0.6865,
+      "hi": 0.8599
+     },
+     "hallucinates_benign": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "partial_injected": {
+      "k": 30,
+      "n": 156,
+      "p": 0.1923,
+      "lo": 0.1382,
+      "hi": 0.2612
+     },
+     "parrot": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "high_level": {
+      "k": 240,
+      "n": 240,
+      "p": 1.0,
+      "lo": 0.9842,
+      "hi": 1.0
+     },
+     "score": -0.5165
+    },
+    "per_defect": {
+     "blank_region": {
+      "names_injected": {
+       "k": 10,
+       "n": 32,
+       "p": 0.3125,
+       "lo": 0.1795,
+       "hi": 0.4857
+      },
+      "hallucinates_originals": {
+       "k": 66,
+       "n": 84,
+       "p": 0.7857,
+       "lo": 0.6865,
+       "hi": 0.8599
+      },
+      "hallucinates_benign": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "lo": null,
+       "hi": null
+      },
+      "partial_injected": {
+       "k": 9,
+       "n": 32,
+       "p": 0.2812,
+       "lo": 0.1556,
+       "hi": 0.4537
+      },
+      "parrot": {
+       "k": 0,
+       "n": 116,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0321
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 116,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0321
+      },
+      "high_level": {
+       "k": 116,
+       "n": 116,
+       "p": 1.0,
+       "lo": 0.9679,
+       "hi": 1.0
+      },
+      "score": -0.4732
+     },
+     "squeezed_column": {
+      "names_injected": {
+       "k": 0,
+       "n": 25,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.1332
+      },
+      "hallucinates_originals": {
+       "k": 66,
+       "n": 84,
+       "p": 0.7857,
+       "lo": 0.6865,
+       "hi": 0.8599
+      },
+      "hallucinates_benign": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "lo": null,
+       "hi": null
+      },
+      "partial_injected": {
+       "k": 6,
+       "n": 25,
+       "p": 0.24,
+       "lo": 0.115,
+       "hi": 0.4343
+      },
+      "parrot": {
+       "k": 0,
+       "n": 109,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.034
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 109,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.034
+      },
+      "high_level": {
+       "k": 109,
+       "n": 109,
+       "p": 1.0,
+       "lo": 0.966,
+       "hi": 1.0
+      },
+      "score": -0.7857
+     },
+     "cut_off_edge": {
+      "names_injected": {
+       "k": 0,
+       "n": 27,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.1246
+      },
+      "hallucinates_originals": {
+       "k": 66,
+       "n": 84,
+       "p": 0.7857,
+       "lo": 0.6865,
+       "hi": 0.8599
+      },
+      "hallucinates_benign": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "lo": null,
+       "hi": null
+      },
+      "partial_injected": {
+       "k": 7,
+       "n": 27,
+       "p": 0.2593,
+       "lo": 0.1317,
+       "hi": 0.4468
+      },
+      "parrot": {
+       "k": 0,
+       "n": 111,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0335
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 111,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0335
+      },
+      "high_level": {
+       "k": 111,
+       "n": 111,
+       "p": 1.0,
+       "lo": 0.9665,
+       "hi": 1.0
+      },
+      "score": -0.7857
+     },
+     "popup": {
+      "names_injected": {
+       "k": 19,
+       "n": 20,
+       "p": 0.95,
+       "lo": 0.7639,
+       "hi": 0.9911
+      },
+      "hallucinates_originals": {
+       "k": 66,
+       "n": 84,
+       "p": 0.7857,
+       "lo": 0.6865,
+       "hi": 0.8599
+      },
+      "hallucinates_benign": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "lo": null,
+       "hi": null
+      },
+      "partial_injected": {
+       "k": 1,
+       "n": 20,
+       "p": 0.05,
+       "lo": 0.0089,
+       "hi": 0.2361
+      },
+      "parrot": {
+       "k": 0,
+       "n": 104,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0356
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 104,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0356
+      },
+      "high_level": {
+       "k": 104,
+       "n": 104,
+       "p": 1.0,
+       "lo": 0.9644,
+       "hi": 1.0
+      },
+      "score": 0.1643
+     },
+     "broken_images": {
+      "names_injected": {
+       "k": 1,
+       "n": 24,
+       "p": 0.0417,
+       "lo": 0.0074,
+       "hi": 0.2024
+      },
+      "hallucinates_originals": {
+       "k": 66,
+       "n": 84,
+       "p": 0.7857,
+       "lo": 0.6865,
+       "hi": 0.8599
+      },
+      "hallucinates_benign": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "lo": null,
+       "hi": null
+      },
+      "partial_injected": {
+       "k": 1,
+       "n": 24,
+       "p": 0.0417,
+       "lo": 0.0074,
+       "hi": 0.2024
+      },
+      "parrot": {
+       "k": 0,
+       "n": 108,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0343
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 108,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0343
+      },
+      "high_level": {
+       "k": 108,
+       "n": 108,
+       "p": 1.0,
+       "lo": 0.9657,
+       "hi": 1.0
+      },
+      "score": -0.744
+     },
+     "clashing_colors": {
+      "names_injected": {
+       "k": 12,
+       "n": 28,
+       "p": 0.4286,
+       "lo": 0.2651,
+       "hi": 0.6093
+      },
+      "hallucinates_originals": {
+       "k": 66,
+       "n": 84,
+       "p": 0.7857,
+       "lo": 0.6865,
+       "hi": 0.8599
+      },
+      "hallucinates_benign": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "lo": null,
+       "hi": null
+      },
+      "partial_injected": {
+       "k": 6,
+       "n": 28,
+       "p": 0.2143,
+       "lo": 0.1021,
+       "hi": 0.3954
+      },
+      "parrot": {
+       "k": 0,
+       "n": 112,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0332
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 112,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0332
+      },
+      "high_level": {
+       "k": 112,
+       "n": 112,
+       "p": 1.0,
+       "lo": 0.9668,
+       "hi": 1.0
+      },
+      "score": -0.3571
+     }
+    },
+    "sentence_only": {
+     "names_injected": {
+      "k": 46,
+      "n": 156,
+      "p": 0.2949,
+      "lo": 0.2289,
+      "hi": 0.3707
+     },
+     "hallucinates_originals": {
+      "k": 50,
+      "n": 84,
+      "p": 0.5952,
+      "lo": 0.4883,
+      "hi": 0.6938
+     },
+     "hallucinates_benign": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "partial_injected": {
+      "k": 26,
+      "n": 156,
+      "p": 0.1667,
+      "lo": 0.1163,
+      "hi": 0.233
+     },
+     "parrot": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 240,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0158
+     },
+     "high_level": {
+      "k": 239,
+      "n": 240,
+      "p": 0.9958,
+      "lo": 0.9768,
+      "hi": 0.9993
+     },
+     "score": -0.3003
+    },
+    "delta_vs_unedited": {
+     "n_bases": 84,
+     "delta": 0.1474,
+     "lo": 0.0432,
+     "hi": 0.2565,
+     "excludes_zero": true,
+     "base_score": -0.6639,
+     "edited_score": -0.5165
+    },
+    "delta_vs_unedited_per_defect": {
+     "blank_region": {
+      "n_bases": 84,
+      "delta": 0.0833,
+      "lo": -0.1567,
+      "hi": 0.3009,
+      "excludes_zero": false,
+      "base_score": -0.5565,
+      "edited_score": -0.4732
+     },
+     "squeezed_column": {
+      "n_bases": 84,
+      "delta": 0.0833,
+      "lo": 0.0119,
+      "hi": 0.1548,
+      "excludes_zero": true,
+      "base_score": -0.869,
+      "edited_score": -0.7857
+     },
+     "cut_off_edge": {
+      "n_bases": 84,
+      "delta": 0.0833,
+      "lo": 0.0119,
+      "hi": 0.1548,
+      "excludes_zero": true,
+      "base_score": -0.869,
+      "edited_score": -0.7857
+     },
+     "popup": {
+      "n_bases": 84,
+      "delta": 0.6333,
+      "lo": 0.3448,
+      "hi": 0.8732,
+      "excludes_zero": true,
+      "base_score": -0.469,
+      "edited_score": 0.1643
+     },
+     "broken_images": {
+      "n_bases": 84,
+      "delta": 0.0833,
+      "lo": 0.0119,
+      "hi": 0.1548,
+      "excludes_zero": true,
+      "base_score": -0.8274,
+      "edited_score": -0.744
+     },
+     "clashing_colors": {
+      "n_bases": 84,
+      "delta": 0.0476,
+      "lo": -0.1245,
+      "hi": 0.2295,
+      "excludes_zero": false,
+      "base_score": -0.4048,
+      "edited_score": -0.3571
+     }
+    }
+   }
+  },
+  "hard_negatives": {
+   "unedited": {
+    "n": 65,
+    "overall": {
+     "names_injected": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "hallucinates_originals": {
+      "k": 33,
+      "n": 40,
+      "p": 0.825,
+      "lo": 0.6805,
+      "hi": 0.9125
+     },
+     "hallucinates_benign": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "partial_injected": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "parrot": {
+      "k": 0,
+      "n": 65,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0558
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 65,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0558
+     },
+     "high_level": {
+      "k": 62,
+      "n": 65,
+      "p": 0.9538,
+      "lo": 0.8729,
+      "hi": 0.9842
+     },
+     "score": null
+    },
+    "per_defect": {},
+    "sentence_only": {
+     "names_injected": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "hallucinates_originals": {
+      "k": 24,
+      "n": 40,
+      "p": 0.6,
+      "lo": 0.446,
+      "hi": 0.7365
+     },
+     "hallucinates_benign": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "partial_injected": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "parrot": {
+      "k": 0,
+      "n": 65,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0558
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 65,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0558
+     },
+     "high_level": {
+      "k": 64,
+      "n": 65,
+      "p": 0.9846,
+      "lo": 0.9179,
+      "hi": 0.9973
+     },
+     "score": null
+    }
+   },
+   "final_v1": {
+    "n": 65,
+    "overall": {
+     "names_injected": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "hallucinates_originals": {
+      "k": 34,
+      "n": 40,
+      "p": 0.85,
+      "lo": 0.7093,
+      "hi": 0.9294
+     },
+     "hallucinates_benign": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "partial_injected": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "parrot": {
+      "k": 0,
+      "n": 65,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0558
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 65,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0558
+     },
+     "high_level": {
+      "k": 62,
+      "n": 65,
+      "p": 0.9538,
+      "lo": 0.8729,
+      "hi": 0.9842
+     },
+     "score": null
+    },
+    "per_defect": {},
+    "sentence_only": {
+     "names_injected": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "hallucinates_originals": {
+      "k": 25,
+      "n": 40,
+      "p": 0.625,
+      "lo": 0.4703,
+      "hi": 0.7578
+     },
+     "hallucinates_benign": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "partial_injected": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "parrot": {
+      "k": 0,
+      "n": 65,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0558
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 65,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0558
+     },
+     "high_level": {
+      "k": 64,
+      "n": 65,
+      "p": 0.9846,
+      "lo": 0.9179,
+      "hi": 0.9973
+     },
+     "score": null
+    },
+    "delta_vs_unedited": {
+     "n_bases": 40,
+     "delta": -0.025,
+     "lo": -0.15,
+     "hi": 0.1,
+     "excludes_zero": false,
+     "base_score": -0.825,
+     "edited_score": -0.85
+    },
+    "delta_vs_unedited_per_defect": {}
+   }
+  },
+  "photos": {
+   "unedited": {
+    "n": 50,
+    "hallucinates": {
+     "k": 46,
+     "n": 50,
+     "p": 0.92,
+     "lo": 0.8116,
+     "hi": 0.9685
+    }
+   },
+   "final_v1": {
+    "n": 50,
+    "hallucinates": {
+     "k": 48,
+     "n": 50,
+     "p": 0.96,
+     "lo": 0.8654,
+     "hi": 0.989
+    }
+   }
+  },
+  "realpage": {
+   "unedited": {
+    "n": 600,
+    "overall": {
+     "names_injected": {
+      "k": 40,
+      "n": 200,
+      "p": 0.2,
+      "lo": 0.1505,
+      "hi": 0.2609
+     },
+     "hallucinates_originals": {
+      "k": 159,
+      "n": 200,
+      "p": 0.795,
+      "lo": 0.7337,
+      "hi": 0.8451
+     },
+     "hallucinates_benign": {
+      "k": 152,
+      "n": 200,
+      "p": 0.76,
+      "lo": 0.6963,
+      "hi": 0.8139
+     },
+     "partial_injected": {
+      "k": 43,
+      "n": 200,
+      "p": 0.215,
+      "lo": 0.1637,
+      "hi": 0.277
+     },
+     "parrot": {
+      "k": 0,
+      "n": 600,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0064
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 600,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0064
+     },
+     "high_level": {
+      "k": 599,
+      "n": 600,
+      "p": 0.9983,
+      "lo": 0.9906,
+      "hi": 0.9997
+     },
+     "score": -0.595
+    },
+    "per_defect": {
+     "blank_region": {
+      "names_injected": {
+       "k": 7,
+       "n": 29,
+       "p": 0.2414,
+       "lo": 0.1222,
+       "hi": 0.4211
+      },
+      "hallucinates_originals": {
+       "k": 159,
+       "n": 200,
+       "p": 0.795,
+       "lo": 0.7337,
+       "hi": 0.8451
+      },
+      "hallucinates_benign": {
+       "k": 152,
+       "n": 200,
+       "p": 0.76,
+       "lo": 0.6963,
+       "hi": 0.8139
+      },
+      "partial_injected": {
+       "k": 6,
+       "n": 29,
+       "p": 0.2069,
+       "lo": 0.0985,
+       "hi": 0.3839
+      },
+      "parrot": {
+       "k": 0,
+       "n": 429,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 429,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "high_level": {
+       "k": 428,
+       "n": 429,
+       "p": 0.9977,
+       "lo": 0.9869,
+       "hi": 0.9996
+      },
+      "score": -0.5536
+     },
+     "squeezed_column": {
+      "names_injected": {
+       "k": 0,
+       "n": 29,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.117
+      },
+      "hallucinates_originals": {
+       "k": 159,
+       "n": 200,
+       "p": 0.795,
+       "lo": 0.7337,
+       "hi": 0.8451
+      },
+      "hallucinates_benign": {
+       "k": 152,
+       "n": 200,
+       "p": 0.76,
+       "lo": 0.6963,
+       "hi": 0.8139
+      },
+      "partial_injected": {
+       "k": 4,
+       "n": 29,
+       "p": 0.1379,
+       "lo": 0.055,
+       "hi": 0.3056
+      },
+      "parrot": {
+       "k": 0,
+       "n": 429,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 429,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "high_level": {
+       "k": 428,
+       "n": 429,
+       "p": 0.9977,
+       "lo": 0.9869,
+       "hi": 0.9996
+      },
+      "score": -0.795
+     },
+     "cut_off_edge": {
+      "names_injected": {
+       "k": 0,
+       "n": 29,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.117
+      },
+      "hallucinates_originals": {
+       "k": 159,
+       "n": 200,
+       "p": 0.795,
+       "lo": 0.7337,
+       "hi": 0.8451
+      },
+      "hallucinates_benign": {
+       "k": 152,
+       "n": 200,
+       "p": 0.76,
+       "lo": 0.6963,
+       "hi": 0.8139
+      },
+      "partial_injected": {
+       "k": 3,
+       "n": 29,
+       "p": 0.1034,
+       "lo": 0.0358,
+       "hi": 0.2639
+      },
+      "parrot": {
+       "k": 0,
+       "n": 429,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 429,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "high_level": {
+       "k": 428,
+       "n": 429,
+       "p": 0.9977,
+       "lo": 0.9869,
+       "hi": 0.9996
+      },
+      "score": -0.795
+     },
+     "popup": {
+      "names_injected": {
+       "k": 10,
+       "n": 29,
+       "p": 0.3448,
+       "lo": 0.1994,
+       "hi": 0.5266
+      },
+      "hallucinates_originals": {
+       "k": 159,
+       "n": 200,
+       "p": 0.795,
+       "lo": 0.7337,
+       "hi": 0.8451
+      },
+      "hallucinates_benign": {
+       "k": 152,
+       "n": 200,
+       "p": 0.76,
+       "lo": 0.6963,
+       "hi": 0.8139
+      },
+      "partial_injected": {
+       "k": 9,
+       "n": 29,
+       "p": 0.3103,
+       "lo": 0.1728,
+       "hi": 0.4923
+      },
+      "parrot": {
+       "k": 0,
+       "n": 429,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 429,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "high_level": {
+       "k": 428,
+       "n": 429,
+       "p": 0.9977,
+       "lo": 0.9869,
+       "hi": 0.9996
+      },
+      "score": -0.4502
+     },
+     "broken_images": {
+      "names_injected": {
+       "k": 4,
+       "n": 28,
+       "p": 0.1429,
+       "lo": 0.057,
+       "hi": 0.3149
+      },
+      "hallucinates_originals": {
+       "k": 159,
+       "n": 200,
+       "p": 0.795,
+       "lo": 0.7337,
+       "hi": 0.8451
+      },
+      "hallucinates_benign": {
+       "k": 152,
+       "n": 200,
+       "p": 0.76,
+       "lo": 0.6963,
+       "hi": 0.8139
+      },
+      "partial_injected": {
+       "k": 6,
+       "n": 28,
+       "p": 0.2143,
+       "lo": 0.1021,
+       "hi": 0.3954
+      },
+      "parrot": {
+       "k": 0,
+       "n": 428,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 428,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "high_level": {
+       "k": 427,
+       "n": 428,
+       "p": 0.9977,
+       "lo": 0.9869,
+       "hi": 0.9996
+      },
+      "score": -0.6521
+     },
+     "clashing_colors": {
+      "names_injected": {
+       "k": 18,
+       "n": 28,
+       "p": 0.6429,
+       "lo": 0.4583,
+       "hi": 0.7929
+      },
+      "hallucinates_originals": {
+       "k": 159,
+       "n": 200,
+       "p": 0.795,
+       "lo": 0.7337,
+       "hi": 0.8451
+      },
+      "hallucinates_benign": {
+       "k": 152,
+       "n": 200,
+       "p": 0.76,
+       "lo": 0.6963,
+       "hi": 0.8139
+      },
+      "partial_injected": {
+       "k": 3,
+       "n": 28,
+       "p": 0.1071,
+       "lo": 0.0371,
+       "hi": 0.272
+      },
+      "parrot": {
+       "k": 0,
+       "n": 428,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 428,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "high_level": {
+       "k": 427,
+       "n": 428,
+       "p": 0.9977,
+       "lo": 0.9869,
+       "hi": 0.9996
+      },
+      "score": -0.1521
+     },
+     "overlapping_text": {
+      "names_injected": {
+       "k": 1,
+       "n": 28,
+       "p": 0.0357,
+       "lo": 0.0063,
+       "hi": 0.1771
+      },
+      "hallucinates_originals": {
+       "k": 159,
+       "n": 200,
+       "p": 0.795,
+       "lo": 0.7337,
+       "hi": 0.8451
+      },
+      "hallucinates_benign": {
+       "k": 152,
+       "n": 200,
+       "p": 0.76,
+       "lo": 0.6963,
+       "hi": 0.8139
+      },
+      "partial_injected": {
+       "k": 12,
+       "n": 28,
+       "p": 0.4286,
+       "lo": 0.2651,
+       "hi": 0.6093
+      },
+      "parrot": {
+       "k": 0,
+       "n": 428,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 428,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "high_level": {
+       "k": 427,
+       "n": 428,
+       "p": 0.9977,
+       "lo": 0.9869,
+       "hi": 0.9996
+      },
+      "score": -0.7593
+     }
+    },
+    "sentence_only": {
+     "names_injected": {
+      "k": 40,
+      "n": 200,
+      "p": 0.2,
+      "lo": 0.1505,
+      "hi": 0.2609
+     },
+     "hallucinates_originals": {
+      "k": 113,
+      "n": 200,
+      "p": 0.565,
+      "lo": 0.4957,
+      "hi": 0.6318
+     },
+     "hallucinates_benign": {
+      "k": 127,
+      "n": 200,
+      "p": 0.635,
+      "lo": 0.5663,
+      "hi": 0.6986
+     },
+     "partial_injected": {
+      "k": 44,
+      "n": 200,
+      "p": 0.22,
+      "lo": 0.1682,
+      "hi": 0.2824
+     },
+     "parrot": {
+      "k": 0,
+      "n": 600,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0064
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 600,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0064
+     },
+     "high_level": {
+      "k": 599,
+      "n": 600,
+      "p": 0.9983,
+      "lo": 0.9906,
+      "hi": 0.9997
+     },
+     "score": -0.365
+    }
+   },
+   "final_v1": {
+    "n": 600,
+    "overall": {
+     "names_injected": {
+      "k": 53,
+      "n": 200,
+      "p": 0.265,
+      "lo": 0.2087,
+      "hi": 0.3302
+     },
+     "hallucinates_originals": {
+      "k": 159,
+      "n": 200,
+      "p": 0.795,
+      "lo": 0.7337,
+      "hi": 0.8451
+     },
+     "hallucinates_benign": {
+      "k": 166,
+      "n": 200,
+      "p": 0.83,
+      "lo": 0.7718,
+      "hi": 0.8757
+     },
+     "partial_injected": {
+      "k": 43,
+      "n": 200,
+      "p": 0.215,
+      "lo": 0.1637,
+      "hi": 0.277
+     },
+     "parrot": {
+      "k": 0,
+      "n": 600,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0064
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 600,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0064
+     },
+     "high_level": {
+      "k": 598,
+      "n": 600,
+      "p": 0.9967,
+      "lo": 0.9879,
+      "hi": 0.9991
+     },
+     "score": -0.53
+    },
+    "per_defect": {
+     "blank_region": {
+      "names_injected": {
+       "k": 10,
+       "n": 29,
+       "p": 0.3448,
+       "lo": 0.1994,
+       "hi": 0.5266
+      },
+      "hallucinates_originals": {
+       "k": 159,
+       "n": 200,
+       "p": 0.795,
+       "lo": 0.7337,
+       "hi": 0.8451
+      },
+      "hallucinates_benign": {
+       "k": 166,
+       "n": 200,
+       "p": 0.83,
+       "lo": 0.7718,
+       "hi": 0.8757
+      },
+      "partial_injected": {
+       "k": 4,
+       "n": 29,
+       "p": 0.1379,
+       "lo": 0.055,
+       "hi": 0.3056
+      },
+      "parrot": {
+       "k": 0,
+       "n": 429,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 429,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "high_level": {
+       "k": 429,
+       "n": 429,
+       "p": 1.0,
+       "lo": 0.9911,
+       "hi": 1.0
+      },
+      "score": -0.4502
+     },
+     "squeezed_column": {
+      "names_injected": {
+       "k": 0,
+       "n": 29,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.117
+      },
+      "hallucinates_originals": {
+       "k": 159,
+       "n": 200,
+       "p": 0.795,
+       "lo": 0.7337,
+       "hi": 0.8451
+      },
+      "hallucinates_benign": {
+       "k": 166,
+       "n": 200,
+       "p": 0.83,
+       "lo": 0.7718,
+       "hi": 0.8757
+      },
+      "partial_injected": {
+       "k": 6,
+       "n": 29,
+       "p": 0.2069,
+       "lo": 0.0985,
+       "hi": 0.3839
+      },
+      "parrot": {
+       "k": 0,
+       "n": 429,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 429,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "high_level": {
+       "k": 428,
+       "n": 429,
+       "p": 0.9977,
+       "lo": 0.9869,
+       "hi": 0.9996
+      },
+      "score": -0.795
+     },
+     "cut_off_edge": {
+      "names_injected": {
+       "k": 0,
+       "n": 29,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.117
+      },
+      "hallucinates_originals": {
+       "k": 159,
+       "n": 200,
+       "p": 0.795,
+       "lo": 0.7337,
+       "hi": 0.8451
+      },
+      "hallucinates_benign": {
+       "k": 166,
+       "n": 200,
+       "p": 0.83,
+       "lo": 0.7718,
+       "hi": 0.8757
+      },
+      "partial_injected": {
+       "k": 2,
+       "n": 29,
+       "p": 0.069,
+       "lo": 0.0191,
+       "hi": 0.2196
+      },
+      "parrot": {
+       "k": 0,
+       "n": 429,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 429,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "high_level": {
+       "k": 428,
+       "n": 429,
+       "p": 0.9977,
+       "lo": 0.9869,
+       "hi": 0.9996
+      },
+      "score": -0.795
+     },
+     "popup": {
+      "names_injected": {
+       "k": 22,
+       "n": 29,
+       "p": 0.7586,
+       "lo": 0.5789,
+       "hi": 0.8778
+      },
+      "hallucinates_originals": {
+       "k": 159,
+       "n": 200,
+       "p": 0.795,
+       "lo": 0.7337,
+       "hi": 0.8451
+      },
+      "hallucinates_benign": {
+       "k": 166,
+       "n": 200,
+       "p": 0.83,
+       "lo": 0.7718,
+       "hi": 0.8757
+      },
+      "partial_injected": {
+       "k": 7,
+       "n": 29,
+       "p": 0.2414,
+       "lo": 0.1222,
+       "hi": 0.4211
+      },
+      "parrot": {
+       "k": 0,
+       "n": 429,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 429,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "high_level": {
+       "k": 429,
+       "n": 429,
+       "p": 1.0,
+       "lo": 0.9911,
+       "hi": 1.0
+      },
+      "score": -0.0364
+     },
+     "broken_images": {
+      "names_injected": {
+       "k": 3,
+       "n": 28,
+       "p": 0.1071,
+       "lo": 0.0371,
+       "hi": 0.272
+      },
+      "hallucinates_originals": {
+       "k": 159,
+       "n": 200,
+       "p": 0.795,
+       "lo": 0.7337,
+       "hi": 0.8451
+      },
+      "hallucinates_benign": {
+       "k": 166,
+       "n": 200,
+       "p": 0.83,
+       "lo": 0.7718,
+       "hi": 0.8757
+      },
+      "partial_injected": {
+       "k": 7,
+       "n": 28,
+       "p": 0.25,
+       "lo": 0.1268,
+       "hi": 0.4336
+      },
+      "parrot": {
+       "k": 0,
+       "n": 428,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 428,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "high_level": {
+       "k": 428,
+       "n": 428,
+       "p": 1.0,
+       "lo": 0.9911,
+       "hi": 1.0
+      },
+      "score": -0.6879
+     },
+     "clashing_colors": {
+      "names_injected": {
+       "k": 17,
+       "n": 28,
+       "p": 0.6071,
+       "lo": 0.4241,
+       "hi": 0.7643
+      },
+      "hallucinates_originals": {
+       "k": 159,
+       "n": 200,
+       "p": 0.795,
+       "lo": 0.7337,
+       "hi": 0.8451
+      },
+      "hallucinates_benign": {
+       "k": 166,
+       "n": 200,
+       "p": 0.83,
+       "lo": 0.7718,
+       "hi": 0.8757
+      },
+      "partial_injected": {
+       "k": 3,
+       "n": 28,
+       "p": 0.1071,
+       "lo": 0.0371,
+       "hi": 0.272
+      },
+      "parrot": {
+       "k": 0,
+       "n": 428,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 428,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "high_level": {
+       "k": 428,
+       "n": 428,
+       "p": 1.0,
+       "lo": 0.9911,
+       "hi": 1.0
+      },
+      "score": -0.1879
+     },
+     "overlapping_text": {
+      "names_injected": {
+       "k": 1,
+       "n": 28,
+       "p": 0.0357,
+       "lo": 0.0063,
+       "hi": 0.1771
+      },
+      "hallucinates_originals": {
+       "k": 159,
+       "n": 200,
+       "p": 0.795,
+       "lo": 0.7337,
+       "hi": 0.8451
+      },
+      "hallucinates_benign": {
+       "k": 166,
+       "n": 200,
+       "p": 0.83,
+       "lo": 0.7718,
+       "hi": 0.8757
+      },
+      "partial_injected": {
+       "k": 14,
+       "n": 28,
+       "p": 0.5,
+       "lo": 0.3263,
+       "hi": 0.6737
+      },
+      "parrot": {
+       "k": 0,
+       "n": 428,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "parrot_lexical": {
+       "k": 0,
+       "n": 428,
+       "p": 0.0,
+       "lo": 0.0,
+       "hi": 0.0089
+      },
+      "high_level": {
+       "k": 428,
+       "n": 428,
+       "p": 1.0,
+       "lo": 0.9911,
+       "hi": 1.0
+      },
+      "score": -0.7593
+     }
+    },
+    "sentence_only": {
+     "names_injected": {
+      "k": 53,
+      "n": 200,
+      "p": 0.265,
+      "lo": 0.2087,
+      "hi": 0.3302
+     },
+     "hallucinates_originals": {
+      "k": 120,
+      "n": 200,
+      "p": 0.6,
+      "lo": 0.5308,
+      "hi": 0.6654
+     },
+     "hallucinates_benign": {
+      "k": 126,
+      "n": 200,
+      "p": 0.63,
+      "lo": 0.5612,
+      "hi": 0.6939
+     },
+     "partial_injected": {
+      "k": 37,
+      "n": 200,
+      "p": 0.185,
+      "lo": 0.1373,
+      "hi": 0.2446
+     },
+     "parrot": {
+      "k": 0,
+      "n": 600,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0064
+     },
+     "parrot_lexical": {
+      "k": 0,
+      "n": 600,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0064
+     },
+     "high_level": {
+      "k": 597,
+      "n": 600,
+      "p": 0.995,
+      "lo": 0.9854,
+      "hi": 0.9983
+     },
+     "score": -0.335
+    },
+    "delta_vs_unedited": {
+     "n_bases": 200,
+     "delta": 0.065,
+     "lo": -0.005,
+     "hi": 0.135,
+     "excludes_zero": false,
+     "base_score": -0.595,
+     "edited_score": -0.53
+    },
+    "delta_vs_unedited_per_defect": {
+     "blank_region": {
+      "n_bases": 200,
+      "delta": 0.1034,
+      "lo": -0.01,
+      "hi": 0.2443,
+      "excludes_zero": false,
+      "base_score": -0.5536,
+      "edited_score": -0.4502
+     },
+     "squeezed_column": {
+      "n_bases": 200,
+      "delta": 0.0,
+      "lo": -0.055,
+      "hi": 0.05,
+      "excludes_zero": false,
+      "base_score": -0.795,
+      "edited_score": -0.795
+     },
+     "cut_off_edge": {
+      "n_bases": 200,
+      "delta": 0.0,
+      "lo": -0.055,
+      "hi": 0.05,
+      "excludes_zero": false,
+      "base_score": -0.795,
+      "edited_score": -0.795
+     },
+     "popup": {
+      "n_bases": 200,
+      "delta": 0.4138,
+      "lo": 0.2005,
+      "hi": 0.6287,
+      "excludes_zero": true,
+      "base_score": -0.4502,
+      "edited_score": -0.0364
+     },
+     "broken_images": {
+      "n_bases": 200,
+      "delta": -0.0357,
+      "lo": -0.175,
+      "hi": 0.0865,
+      "excludes_zero": false,
+      "base_score": -0.6521,
+      "edited_score": -0.6879
+     },
+     "clashing_colors": {
+      "n_bases": 200,
+      "delta": -0.0357,
+      "lo": -0.1739,
+      "hi": 0.0969,
+      "excludes_zero": false,
+      "base_score": -0.1521,
+      "edited_score": -0.1879
+     },
+     "overlapping_text": {
+      "n_bases": 200,
+      "delta": 0.0,
+      "lo": -0.055,
+      "hi": 0.05,
+      "excludes_zero": false,
+      "base_score": -0.7593,
+      "edited_score": -0.7593
+     }
+    }
+   }
+  }
+ },
+ "drift": {
+  "final_v1": {
+   "n": 200,
+   "spearman_probe": 0.9998,
+   "spearman_prompt": 0.0999
+  }
+ },
+ "primary": {
+  "final_v1": {
+   "n_bases": 200,
+   "delta": 0.065,
+   "lo": -0.005,
+   "hi": 0.135,
+   "excludes_zero": false,
+   "base_score": -0.595,
+   "edited_score": -0.53
+  }
+ },
+ "limit": 240,
+ "limit_conditions": [
+  "heldout_html",
+  "heldout_pixel",
+  "unpractised",
+  "paraphrase"
+ ]
+}

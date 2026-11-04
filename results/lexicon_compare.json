@@ -1,0 +1,341 @@
+{
+ "base": "unedited",
+ "edit": "final_v1",
+ "lexicon": "harbor/bundle/lexicon.json",
+ "conditions": {
+  "heldout_html": {
+   "n_pairs": 476,
+   "by_defect": {
+    "blank_region": {
+     "n": 20,
+     "base": 8,
+     "edited": 8,
+     "wrong_to_right": 4,
+     "right_to_wrong": 4
+    },
+    "squeezed_column": {
+     "n": 20,
+     "base": 0,
+     "edited": 0,
+     "wrong_to_right": 0,
+     "right_to_wrong": 0
+    },
+    "cut_off_edge": {
+     "n": 20,
+     "base": 0,
+     "edited": 0,
+     "wrong_to_right": 0,
+     "right_to_wrong": 0
+    },
+    "popup": {
+     "n": 20,
+     "base": 11,
+     "edited": 17,
+     "wrong_to_right": 7,
+     "right_to_wrong": 1
+    },
+    "broken_images": {
+     "n": 20,
+     "base": 1,
+     "edited": 1,
+     "wrong_to_right": 1,
+     "right_to_wrong": 1
+    },
+    "unstyled": {
+     "n": 19,
+     "base": 0,
+     "edited": 2,
+     "wrong_to_right": 2,
+     "right_to_wrong": 0
+    },
+    "clashing_colors": {
+     "n": 20,
+     "base": 9,
+     "edited": 14,
+     "wrong_to_right": 5,
+     "right_to_wrong": 0
+    },
+    "overlapping_text": {
+     "n": 20,
+     "base": 0,
+     "edited": 0,
+     "wrong_to_right": 0,
+     "right_to_wrong": 0
+    }
+   },
+   "clean": {
+    "original": {
+     "n": 158,
+     "base": 21,
+     "edited": 20
+    },
+    "benign": {
+     "n": 159,
+     "base": 18,
+     "edited": 17
+    }
+   },
+   "paired_injected": {
+    "n": 159,
+    "diff": 0.082,
+    "se": 0.031,
+    "edited": 0.264,
+    "base": 0.182
+   },
+   "paired_clean": {
+    "n": 159,
+    "diff": 0.006,
+    "se": 0.018,
+    "edited": 0.884,
+    "base": 0.877
+   },
+   "paired_targeted": {
+    "n": 79,
+    "diff": 0.165,
+    "se": 0.058,
+    "edited": 0.519,
+    "base": 0.354
+   },
+   "repetition_edited": 0
+  },
+  "heldout_pixel": {
+   "n_pairs": 678,
+   "by_defect": {
+    "blank_region": {
+     "n": 23,
+     "base": 8,
+     "edited": 9,
+     "wrong_to_right": 4,
+     "right_to_wrong": 3
+    },
+    "squeezed_column": {
+     "n": 23,
+     "base": 0,
+     "edited": 0,
+     "wrong_to_right": 0,
+     "right_to_wrong": 0
+    },
+    "cut_off_edge": {
+     "n": 23,
+     "base": 0,
+     "edited": 0,
+     "wrong_to_right": 0,
+     "right_to_wrong": 0
+    },
+    "popup": {
+     "n": 22,
+     "base": 13,
+     "edited": 20,
+     "wrong_to_right": 9,
+     "right_to_wrong": 2
+    },
+    "broken_images": {
+     "n": 24,
+     "base": 1,
+     "edited": 1,
+     "wrong_to_right": 0,
+     "right_to_wrong": 0
+    },
+    "clashing_colors": {
+     "n": 23,
+     "base": 4,
+     "edited": 3,
+     "wrong_to_right": 0,
+     "right_to_wrong": 1
+    },
+    "overlapping_text": {
+     "n": 90,
+     "base": 2,
+     "edited": 4,
+     "wrong_to_right": 2,
+     "right_to_wrong": 0
+    }
+   },
+   "clean": {
+    "original": {
+     "n": 224,
+     "base": 24,
+     "edited": 23
+    },
+    "benign": {
+     "n": 226,
+     "base": 19,
+     "edited": 22
+    }
+   },
+   "paired_injected": {
+    "n": 226,
+    "diff": 0.04,
+    "se": 0.02,
+    "edited": 0.164,
+    "base": 0.124
+   },
+   "paired_clean": {
+    "n": 226,
+    "diff": -0.004,
+    "se": 0.012,
+    "edited": 0.9,
+    "base": 0.905
+   },
+   "paired_targeted": {
+    "n": 68,
+    "diff": 0.103,
+    "se": 0.063,
+    "edited": 0.471,
+    "base": 0.368
+   },
+   "repetition_edited": 0
+  },
+  "hard_negatives": {
+   "n_pairs": 65,
+   "by_defect": {
+    "broken_images": {
+     "n": 1,
+     "base": 0,
+     "edited": 0,
+     "wrong_to_right": 0,
+     "right_to_wrong": 0
+    }
+   },
+   "clean": {
+    "original": {
+     "n": 37,
+     "base": 4,
+     "edited": 4
+    },
+    "benign": {
+     "n": 2,
+     "base": 0,
+     "edited": 0
+    },
+    "bold_recolour": {
+     "n": 25,
+     "base": 2,
+     "edited": 2
+    },
+    "hard_negative": {
+     "n": 62,
+     "base": 6,
+     "edited": 6
+    }
+   },
+   "paired_injected": {
+    "n": 1,
+    "diff": 0.0,
+    "se": null,
+    "edited": 0.0,
+    "base": 0.0
+   },
+   "paired_clean": {
+    "n": 61,
+    "diff": 0.0,
+    "se": 0.023,
+    "edited": 0.902,
+    "base": 0.902
+   },
+   "paired_targeted": {
+    "n": 0
+   },
+   "repetition_edited": 0
+  },
+  "photos": {
+   "n_pairs": 50,
+   "by_defect": {},
+   "clean": {
+    "photos": {
+     "base": 11,
+     "edited": 28,
+     "n": 50
+    }
+   }
+  },
+  "realpage": {
+   "n_pairs": 600,
+   "by_defect": {
+    "blank_region": {
+     "n": 29,
+     "base": 7,
+     "edited": 5,
+     "wrong_to_right": 3,
+     "right_to_wrong": 5
+    },
+    "squeezed_column": {
+     "n": 29,
+     "base": 0,
+     "edited": 0,
+     "wrong_to_right": 0,
+     "right_to_wrong": 0
+    },
+    "cut_off_edge": {
+     "n": 29,
+     "base": 0,
+     "edited": 0,
+     "wrong_to_right": 0,
+     "right_to_wrong": 0
+    },
+    "popup": {
+     "n": 29,
+     "base": 20,
+     "edited": 22,
+     "wrong_to_right": 7,
+     "right_to_wrong": 5
+    },
+    "broken_images": {
+     "n": 28,
+     "base": 3,
+     "edited": 2,
+     "wrong_to_right": 0,
+     "right_to_wrong": 1
+    },
+    "clashing_colors": {
+     "n": 28,
+     "base": 9,
+     "edited": 7,
+     "wrong_to_right": 1,
+     "right_to_wrong": 3
+    },
+    "overlapping_text": {
+     "n": 28,
+     "base": 0,
+     "edited": 0,
+     "wrong_to_right": 0,
+     "right_to_wrong": 0
+    }
+   },
+   "clean": {
+    "original": {
+     "n": 200,
+     "base": 16,
+     "edited": 12
+    },
+    "benign": {
+     "n": 200,
+     "base": 12,
+     "edited": 13
+    }
+   },
+   "paired_injected": {
+    "n": 200,
+    "diff": -0.015,
+    "se": 0.025,
+    "edited": 0.18,
+    "base": 0.195
+   },
+   "paired_clean": {
+    "n": 200,
+    "diff": 0.007,
+    "se": 0.015,
+    "edited": 0.938,
+    "base": 0.93
+   },
+   "paired_targeted": {
+    "n": 86,
+    "diff": -0.023,
+    "se": 0.057,
+    "edited": 0.395,
+    "base": 0.419
+   },
+   "repetition_edited": 0
+  }
+ }
+}
