@@ -83,7 +83,7 @@ autograd is off, every backward entry point raises, every call is logged, and th
 Closed-form readouts on activations are allowed; writing a fixed sentence into the weights is not.
 
 **Scoring.** Score per arm = naming rate on injected pages − false-claim rate on clean originals; reward =
-max(0, edited − base), with a bootstrap interval over bases in `reward.json`. The lexicon grader always runs. The Opus
+max(0, edited − base). `reward.json` holds what Harbor records: the reward, its bootstrap interval over bases, per-arm naming and false-claim rates, and the naming change per defect; `details.json` holds the full breakdown and `critiques.jsonl` every critique. The lexicon grader always runs. The Opus
 grader (via OpenRouter, with the image) runs when `OPENROUTER_API_KEY` reaches the verifier, and costs about $20 to $35
 per verification. The verifier checks the base weights' sha256, validates the edit with the same rules as the server,
 and rejects edits that change more than 200,000 weights (a merged LoRA changes millions).
@@ -104,8 +104,9 @@ uv tool run --from 'harbor[modal]' harbor run -y -p harbor/tasks/wsp-defect-neur
 
 `build_task.py` checks every bundle file's sha256 before building. `--heldout-bases N` builds a smaller verifier set.
 Replace `-a oracle` with an agent to attempt the task; pass `OPENROUTER_API_KEY` in the environment for Opus grading.
-Tested only on Modal: Harbor's `skypilot` environment has no GPU support. One oracle run took 28 minutes (16 of them in
-the verifier) and about $2 of GPU.
+Tested only on Modal: Harbor's `skypilot` environment has no GPU support. The full oracle run took 28 minutes (16 of
+them in the verifier) and about $2 of GPU. On 2026-11-04 a fresh clone was checked end to end: bundle download,
+sha256 checks, build, and a 12-base oracle run on Modal that Harbor recorded without error.
 
 ## What context made the reference session work
 
