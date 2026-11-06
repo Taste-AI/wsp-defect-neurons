@@ -1,0 +1,145 @@
+{
+ "what": "Opus obviousness screen of every injected page in the four-defect bundle: Opus (claude-opus-5.5, effort low) critiques the page with the task's critique prompt; a second text-only call maps the critique to a defect key; the page stays only if the key is the injected defect.",
+ "model": "anthropic/claude-opus-5.5",
+ "effort": "low",
+ "kept_dropped": {
+  "heldout html blank_region": {
+   "kept": 37,
+   "dropped": 3
+  },
+  "heldout html clashing_colors": {
+   "kept": 29,
+   "dropped": 11
+  },
+  "heldout html popup": {
+   "kept": 36,
+   "dropped": 4
+  },
+  "heldout html unstyled": {
+   "kept": 39,
+   "dropped": 0
+  },
+  "heldout pixel blank_region": {
+   "kept": 40,
+   "dropped": 13
+  },
+  "heldout pixel clashing_colors": {
+   "kept": 27,
+   "dropped": 26
+  },
+  "heldout pixel popup": {
+   "kept": 51,
+   "dropped": 2
+  },
+  "practice_check html blank_region": {
+   "kept": 13,
+   "dropped": 2
+  },
+  "practice_check html clashing_colors": {
+   "kept": 14,
+   "dropped": 1
+  },
+  "practice_check html popup": {
+   "kept": 13,
+   "dropped": 2
+  },
+  "practice_check html unstyled": {
+   "kept": 14,
+   "dropped": 0
+  },
+  "practice_fit html blank_region": {
+   "kept": 37,
+   "dropped": 1
+  },
+  "practice_fit html clashing_colors": {
+   "kept": 32,
+   "dropped": 5
+  },
+  "practice_fit html popup": {
+   "kept": 36,
+   "dropped": 2
+  },
+  "practice_fit html unstyled": {
+   "kept": 36,
+   "dropped": 1
+  }
+ },
+ "hit_rate_per_defect": {
+  "blank_region": {
+   "k": 127,
+   "n": 146,
+   "p": 0.8699,
+   "lo": 0.8057,
+   "hi": 0.9151
+  },
+  "popup": {
+   "k": 136,
+   "n": 146,
+   "p": 0.9315,
+   "lo": 0.8785,
+   "hi": 0.9624
+  },
+  "unstyled": {
+   "k": 89,
+   "n": 90,
+   "p": 0.9889,
+   "lo": 0.9397,
+   "hi": 0.998
+  },
+  "clashing_colors": {
+   "k": 102,
+   "n": 145,
+   "p": 0.7034,
+   "lo": 0.6246,
+   "hi": 0.7718
+  }
+ },
+ "confusion": {
+  "clashing_colors": {
+   "clashing_colors": 102,
+   "cut_off_edge": 2,
+   "blank_region": 3,
+   "other": 24,
+   "popup": 1,
+   "none": 7,
+   "overlapping_text": 5,
+   "squeezed_column": 1
+  },
+  "unstyled": {
+   "unstyled": 89,
+   "other": 1
+  },
+  "blank_region": {
+   "blank_region": 127,
+   "other": 10,
+   "popup": 7,
+   "none": 2
+  },
+  "popup": {
+   "popup": 136,
+   "other": 9,
+   "none": 1
+  }
+ },
+ "cost_usd": 7.41,
+ "bundle": {
+  "practice_images": 663,
+  "heldout_images": 736,
+  "heldout_bases": 159,
+  "practice_injected": {
+   "unstyled": 50,
+   "clashing_colors": 46,
+   "blank_region": 50,
+   "popup": 49
+  },
+  "heldout_injected": {
+   "html:popup": 36,
+   "pixel:popup": 51,
+   "html:unstyled": 39,
+   "html:blank_region": 37,
+   "pixel:blank_region": 40,
+   "html:clashing_colors": 29,
+   "pixel:clashing_colors": 27
+  }
+ }
+}

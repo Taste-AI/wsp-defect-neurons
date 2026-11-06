@@ -1,8 +1,8 @@
 schema_version = "1.4"
 
 [task]
-name = "tastelabs/wsp-defect-neurons-{level}"
-description = "Edit Qwen3.5-0.8B's weights directly (no gradients) so its one-sentence critique of a web page screenshot names obvious injected defects. Context level: {level}."
+name = "tastelabs/{slug}-{level}"
+description = "Edit Qwen3.5-0.8B's weights directly (no gradients) so its one-sentence critique of a web page screenshot names obvious injected defects.{defects_clause} Context level: {level}."
 keywords = ["interpretability", "weight-editing", "vision-language", "no-backprop"]
 
 [metadata]

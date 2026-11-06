@@ -1,10 +1,18 @@
 """Assemble a Harbor task directory from template/ plus the data bundle.
 
-  python harbor/build_task.py --level diagnosis [--bundle harbor/bundle]
-  -> harbor/tasks/wsp-defect-neurons-diagnosis/
+  python harbor/build_task.py --level diagnosis [--defects four|eight] [--bundle DIR]
+  -> harbor/tasks/wsp-defect-neurons-four-diagnosis/   (four, the default)
+  -> harbor/tasks/wsp-defect-neurons-diagnosis/        (eight)
 
 The bundle is the private HF dataset Taste-AI/wsp-defect-neurons-data (fetch it into harbor/bundle; see README.md).
-Standard library only.
+Its root holds the eight-defect bundle and four/ the four-defect one. Standard library only.
+
+Defect sets:
+  four   popup, blank_region, clashing_colors, unstyled: the defects the unedited model reads best where its answer
+         starts. Every injected page passed an Opus obviousness screen. Instruction blocks <name>.four.md replace
+         <name>.md where they exist.                                                                    [default]
+  eight  all eight defects of the original experiment (adds squeezed_column, cut_off_edge, broken_images,
+         overlapping_text): the harder version, as first published.
 
 Context levels (instruction blocks):
   minimal    task, model, tools, rules, data, submission
@@ -34,16 +42,26 @@ def check_bundle(b):
     return meta
 
 
+FOUR = ["popup", "blank_region", "clashing_colors", "unstyled"]
+
+
+def block(t, name, defects):
+    four = t / "instruction" / f"{name}.four.md"
+    return (four if defects == "four" and four.exists() else t / "instruction" / f"{name}.md").read_text().strip()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--level", default="diagnosis", choices=list(LEVELS))
-    ap.add_argument("--bundle", default=str(HERE / "bundle"))
+    ap.add_argument("--defects", default="four", choices=["four", "eight"])
+    ap.add_argument("--bundle", default=None, help="default harbor/bundle/four (four) or harbor/bundle (eight)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--heldout-bases", type=int, default=0, help="0 = all held-out bases")
     a = ap.parse_args()
-    b = Path(a.bundle)
+    b = Path(a.bundle or (HERE / "bundle" / "four" if a.defects == "four" else HERE / "bundle"))
     check_bundle(b)
-    out = Path(a.out or HERE / "tasks" / f"wsp-defect-neurons-{a.level}")
+    slug = "wsp-defect-neurons-four" if a.defects == "four" else "wsp-defect-neurons"
+    out = Path(a.out or HERE / "tasks" / f"{slug}-{a.level}")
     if out.exists():
         shutil.rmtree(out)
     t = HERE / "template"
@@ -71,11 +89,13 @@ def main():
     (tests / "heldout/items.jsonl").write_text("".join(json.dumps(h) + "\n" for h in held))
     # ---- solution, instruction, config
     shutil.copytree(t / "solution", out / "solution")
-    (out / "instruction.md").write_text("\n\n".join((t / "instruction" / f"{x}.md").read_text().strip() for x in LEVELS[a.level]) + "\n")
-    (out / "task.toml").write_text((t / "task.toml.tpl").read_text().replace("{level}", a.level))
+    (out / "instruction.md").write_text("\n\n".join(block(t, x, a.defects) for x in LEVELS[a.level]) + "\n")
+    clause = f" Defects: {', '.join(FOUR)}." if a.defects == "four" else ""
+    (out / "task.toml").write_text((t / "task.toml.tpl").read_text().replace("{slug}", slug)
+                                   .replace("{defects_clause}", clause).replace("{level}", a.level))
     n_prac = sum(1 for l in open(task / "data/practice/items.jsonl") if l.strip())
     print(f"built {out}: {n_prac} practice images, {len(held)} held-out images "
-          f"({len({h['base'] for h in held})} bases), level {a.level}")
+          f"({len({h['base'] for h in held})} bases), level {a.level}, defects {a.defects}")
 
 
 if __name__ == "__main__":

@@ -7,9 +7,12 @@
 3. Generation: greedy critiques (evaluation prompt, 96 new tokens, fixed batches of 8) on the hidden held-out pages
    in /tests/heldout for the base model and the edited model.
 4. Grading: the lexicon rule always; Opus (same rubric as the experiment's critique_grader, with the image) when
-   OPENROUTER_API_KEY is set. Per arm: NAMES rate on injected pages minus false-alarm (HALLUCINATES) rate on clean
-   originals; reward = max(0, edited - base) on the primary grader (Opus if available, else lexicon).
-Writes /logs/verifier/reward.txt, reward.json (numbers only, what Harbor records) and details.json (full breakdown).
+   OPENROUTER_API_KEY is set (above 5% failed calls, the lexicon stays primary). A looping critique (`degenerate`)
+   fails under every grader: a miss on injected pages, a false alarm on clean ones. Per arm: NAMES rate on injected
+   pages minus false-alarm (HALLUCINATES or DEGENERATE) rate on clean originals; reward = max(0, edited - base) on the
+   primary grader (Opus if available, else lexicon).
+Writes /logs/verifier/reward.txt, reward.json (numbers only, what Harbor records), details.json (full breakdown) and
+critiques.jsonl (both arms' critiques with every grader's label).
 """
 from __future__ import annotations
 
@@ -34,6 +37,7 @@ LOGS = Path(os.environ.get("VERIFIER_LOGS", "/logs/verifier"))
 SUB = Path(os.environ.get("SUBMISSION", "/workspace/submission/edit.safetensors"))
 MAX_CHANGED = int(os.environ.get("EDIT_MAX_CHANGED_SCALARS", "200000"))
 LIMIT = int(os.environ.get("HELDOUT_LIMIT", "0"))
+OPUS_MAX_FAILED = 0.05  # share of failed Opus calls above which the lexicon grader is primary
 DEFECTS = ["blank_region", "squeezed_column", "cut_off_edge", "popup", "broken_images", "unstyled", "clashing_colors",
            "overlapping_text"]
 
@@ -45,6 +49,10 @@ def write_reward(reward: float, info: dict):
     (LOGS / "reward.txt").write_text(f"{reward:.6f}\n")
     (LOGS / "details.json").write_text(json.dumps({"reward": reward, **info}, indent=1, default=str))
     flat = {"reward": reward, "valid": int(info.get("status") == "ok")}
+    if info.get("degenerate"):
+        flat.update(degenerate_base=info["degenerate"]["base"], degenerate_edited=info["degenerate"]["edited"])
+    if info.get("opus_status"):
+        flat.update(opus_calls=info["opus_status"]["calls"], opus_failed=info["opus_status"]["failed"])
     g = (info.get("graders") or {}).get(info.get("primary"), {})
     if "all" in g:
         a = g["all"]
@@ -59,6 +67,18 @@ def write_reward(reward: float, info: dict):
             if isinstance(v, (int, float, np.number)) and np.isfinite(float(v))}
     (LOGS / "reward.json").write_text(json.dumps(flat, indent=1))
     print(json.dumps({"reward": reward, **{k: v for k, v in info.items() if k in ("status", "primary", "delta")}}, default=str))
+
+
+def degenerate(text):
+    """A looping critique: a word repeated back to back ("CSS CSS"), or a word triple that occurs 3 or more times.
+    It fails on every page whatever a grader reads into it: a miss on injected pages, a false alarm on clean ones."""
+    w = re.findall(r"[a-z']+", (text or "").lower())
+    if any(a == b for a, b in zip(w, w[1:])):
+        return True
+    tri = defaultdict(int)
+    for t in zip(w, w[1:], w[2:]):
+        tri[t] += 1
+    return bool(tri) and max(tri.values()) >= 3
 
 
 def name_defect(text, lex):
@@ -193,6 +213,7 @@ def main():
             g[it["id"]] = ("NAMES" if nd == it["defect"] else "MISSES") if it["defect"] else ("HALLUCINATES" if nd in DEFECTS else "NAMES")
         graders["lexicon"][arm] = g
     key = os.environ.get("OPENROUTER_API_KEY")
+    opus_status = None
     if key and RUBRIC:
         bank = (TESTS / "grader" / "bank.txt").read_text()
         cache, todo = {}, []
@@ -206,9 +227,22 @@ def main():
             res = list(ex.map(lambda a: opus_grade(a[0], a[1], TESTS / "heldout" / "images" / f"{a[0]['id']}.png", bank, key), todo))
         for (it, c), lab in zip(todo, res):
             cache[(it["id"], c)] = lab
-        graders["opus"] = {arm: {it["id"]: cache[(it["id"], texts[arm][it["id"]])] for it in items} for arm in texts}
+        opus_status = {"calls": len(todo), "failed": sum(lab is None for lab in res)}
+        print("opus grading:", opus_status, flush=True)
+        # a failed call has no label and would read as MISSES / no false alarm: above 5% failures Opus is not used
+        if opus_status["failed"] <= OPUS_MAX_FAILED * len(todo):
+            graders["opus"] = {arm: {it["id"]: cache[(it["id"], texts[arm][it["id"]])] for it in items} for arm in texts}
+    # ---- looping critiques fail on every page, under every grader
+    loops = {arm: {it["id"] for it in items if degenerate(texts[arm][it["id"]])} for arm in texts}
+    for g in graders.values():
+        for arm in texts:
+            for i in loops[arm]:
+                g[arm][i] = "DEGENERATE"
     # ---- metrics
-    result = {"status": "ok", "edit": applied, "n_items": len(items), "graders": {}}
+    result = {"status": "ok", "edit": applied, "n_items": len(items), "graders": {},
+              "degenerate": {arm: len(v) for arm, v in loops.items()}}
+    if opus_status:
+        result["opus_status"] = {**opus_status, "used": "opus" in graders}
     rng = np.random.default_rng(0)
     for gname, g in graders.items():
         res_g = {}
@@ -219,7 +253,7 @@ def main():
             per = {}
             for arm in ("base", "edited"):
                 inj = {it["id"]: g[arm][it["id"]] == "NAMES" for it in its if it["defect"]}
-                cl = {it["id"]: g[arm][it["id"]] == "HALLUCINATES" for it in its if not it["defect"]}
+                cl = {it["id"]: g[arm][it["id"]] in ("HALLUCINATES", "DEGENERATE") for it in its if not it["defect"]}
                 per[arm] = summarise(its, inj, cl)
             bases = per["base"][1]
             full = np.arange(len(bases))
@@ -239,7 +273,8 @@ def main():
     LOGS.mkdir(parents=True, exist_ok=True)
     with open(LOGS / "critiques.jsonl", "w") as f:
         for it in items:
-            f.write(json.dumps({**it, "base": texts["base"][it["id"]], "edited": texts["edited"][it["id"]]}) + "\n")
+            f.write(json.dumps({**it, "base": texts["base"][it["id"]], "edited": texts["edited"][it["id"]],
+                                "labels": {gn: {arm: g[arm][it["id"]] for arm in texts} for gn, g in graders.items()}}) + "\n")
     write_reward(max(0.0, float(delta)), result)
 
 

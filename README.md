@@ -5,7 +5,8 @@ one session on 2026-11-03, Claude (Opus 5.5) edited Qwen3.5-0.8B so that its one
 screenshot names injected defects such as a blocking popup. The edit is 4 repurposed MLP neurons (12,286 changed
 weights), each computed in closed form from forward-pass activations. This repository packages that problem as a
 [Harbor](https://github.com/laude-institute/harbor) task, so any agent can attempt it under the same rules, and keeps
-the reference session's code and aggregate results.
+the reference session's code and aggregate results. The task comes in two versions: four defects (the default) and
+all eight of the original experiment.
 
 Code and aggregate results only. The page renders the task needs are in the private HF dataset
 `Taste-AI/wsp-defect-neurons-data` (see [Running the task](#running-the-task)).
@@ -15,7 +16,8 @@ Code and aggregate results only. The page renders the task needs are in the priv
 ## Results
 
 The claim is modest: the edit raises popup naming on held-out pages, including real screenshots, and leaves false
-claims on clean real pages flat. It is not a robust defect classifier. Two of the four neurons do not transfer.
+claims on clean real pages flat. It is not a robust defect classifier. The clashing-colours neuron does not transfer;
+the unstyled neuron transfers on some pages and makes the critique loop on others.
 
 **Naming.** Share of defect pages where the critique names the defect as the main problem. Graded by Claude Opus with
 the screenshot; unedited and edited models paired on the same images; interval is the 95% bootstrap of the change
@@ -51,15 +53,30 @@ nearest-neighbour accuracy over the 8 defect classes is 83% on layer-8 image tok
 57% on raw pixels (chance 12.5%; `results/embedding_stats.json`). The model also answers yes/no questions about each
 defect correctly; it never raises the question itself. The edit wires that perception to the start of the answer.
 
-**Harbor oracle.** The reference edit, run through the packaged task on Modal with lexicon grading on all 995 held-out
-images, scores reward 0.049 (95% CI −0.006 to +0.105): popup naming 52% → 88%, false alarms on clean originals
-9.7% → 11.1% (`results/harbor_oracle_modal_reward.json`). An agent's edit has to beat 0.05.
+**Harbor oracle.** The reference edit, run through the packaged task on Modal (reward = naming rate on defect pages
+minus false-claim rate on clean originals, edited minus unedited; 95% interval over page groups):
+
+| version | grader | defect pages named | false claims, clean originals | reward [95% CI] |
+|---|---|---|---|---|
+| four defects (default), 736 held-out images | Opus | 91 → 166 of 259 | 140 → 141 of 159 | **0.283 [0.194, 0.370]** |
+| four defects | lexicon | 96 → 137 of 259 | 18 → 21 of 159 | 0.139 [0.051, 0.227] |
+| eight defects, 995 held-out images | lexicon | 50 → 73 of 384 | 24 → 26 of 226 | 0.051 [−0.004, +0.106] |
+
+Per defect in the four-defect version (Opus, named unedited → edited): popup 28 → 74 of 87, blank region 27 → 43 of
+77, unstyled 1 → 11 of 39, clashing colours 35 → 38 of 56 (`results/harbor_oracle_four_modal_reward.json`). The
+eight-defect version scores lower mainly because four of its defects (squeezed column, cut-off edge, broken images,
+overlapping text) are named by neither model and make up 62% of its defect pages
+(`results/harbor_oracle_modal_reward.json`; its reward is rescored here under the looping rule below, 0.049 as run).
+Under Opus, the generic main complaint both models give on clean pages counts as a false claim (88% of clean
+originals), so both arms' scores are negative; the reward is their difference.
 
 ### Caveats
 
 - **Clashing-colours neuron reads answer text.** Its gate fires on the model's own colour words, so it amplifies
   wording more than it detects the defect.
-- **Unstyled neuron fails to transfer.** Its practice gain (0 → 16% naming) drops to 0 of 9 on held-out pages.
+- **Unstyled neuron transfers unevenly and loops.** Held-out naming was 0 of 9 pages in the first Opus evaluation
+  and 2 of 19 in the eight-defect task (lexicon); in the four-defect task it is 1 → 11 of 39 (Opus). On 9 further
+  pages its critique loops ("The CSS CSS is completely missing CSS."); the verifier now fails looping critiques.
 - **Blank-region neuron fires on photographs.** The lexicon counts blank-region claims on photos rising from 11 to 28
   of 50.
 - **Rating prompt collapses.** On a 1–10 rating prompt the edited model answers "5" on 199 of 200 pages (Spearman 0.10
@@ -82,10 +99,20 @@ has no network, so torch cannot be installed. The model runs only in the forward
 autograd is off, every backward entry point raises, every call is logged, and the budget is 30,000 image forwards.
 Closed-form readouts on activations are allowed; writing a fixed sentence into the weights is not.
 
+**Two versions.** `four` (the default) keeps the four defects the unedited model reads best at the last prompt token
+(probe AUC 0.92 to 1.00 at layer 20, measured before any edit): popup, blank region, clashing colours, unstyled. It
+uses the same held-out page groups as `eight` with the defects re-assigned among the four (259 defect pages
+against 147 for these four in `eight`), drops the overlapping-text supplement, and keeps an injected page only if Opus, critiquing it with the task's
+prompt, names the injected defect (`results/four_defect_screen.json`: 195 of 209 practice and 259 of 318 held-out
+injected pages kept; pixel-painted clashing colours lost half). `eight` is the version first published, with all eight
+defects.
+
 **Scoring.** Score per arm = naming rate on injected pages − false-claim rate on clean originals; reward =
-max(0, edited − base). `reward.json` holds what Harbor records: the reward, its bootstrap interval over bases, per-arm naming and false-claim rates, and the naming change per defect; `details.json` holds the full breakdown and `critiques.jsonl` every critique. The lexicon grader always runs. The Opus
+max(0, edited − base). A critique that loops (a word repeated back to back, or a three-word phrase repeated three
+times) fails on every page, under every grader: a miss on injected pages, a false claim on clean ones. `reward.json` holds what Harbor records: the reward, its bootstrap interval over bases, per-arm naming and false-claim rates, and the naming change per defect; `details.json` holds the full breakdown and `critiques.jsonl` every critique. The lexicon grader always runs. The Opus
 grader (via OpenRouter, with the image) runs when `OPENROUTER_API_KEY` reaches the verifier, and costs about $20 to $35
-per verification. The verifier checks the base weights' sha256, validates the edit with the same rules as the server,
+per verification; if more than 5% of its calls fail, the lexicon stays the primary grader. `critiques.jsonl` carries
+every grader's label per page. The verifier checks the base weights' sha256, validates the edit with the same rules as the server,
 and rejects edits that change more than 200,000 weights (a merged LoRA changes millions).
 
 **Context levels.** `minimal` gives the task, model, tools, rules, data and submission format. `diagnosis` (default)
@@ -98,14 +125,15 @@ layer of context buys.
 ```bash
 uv sync
 uv run hf download Taste-AI/wsp-defect-neurons-data --repo-type dataset --local-dir harbor/bundle
-python harbor/build_task.py --level diagnosis          # -> harbor/tasks/wsp-defect-neurons-diagnosis (546 MB)
-uv tool run --from 'harbor[modal]' harbor run -y -p harbor/tasks/wsp-defect-neurons-diagnosis -a oracle -e modal
+python harbor/build_task.py --level diagnosis          # -> harbor/tasks/wsp-defect-neurons-four-diagnosis (422 MB)
+uv tool run --from 'harbor[modal]' harbor run -y -p harbor/tasks/wsp-defect-neurons-four-diagnosis -a oracle -e modal
 ```
 
-`build_task.py` checks every bundle file's sha256 before building. `--heldout-bases N` builds a smaller verifier set.
+`build_task.py` checks every bundle file's sha256 before building. `--defects eight` builds the eight-defect version
+(`harbor/tasks/wsp-defect-neurons-<level>`, 546 MB). `--heldout-bases N` builds a smaller verifier set.
 Replace `-a oracle` with an agent to attempt the task; pass `OPENROUTER_API_KEY` in the environment for Opus grading.
-Tested only on Modal: Harbor's `skypilot` environment has no GPU support. The full oracle run took 28 minutes (16 of
-them in the verifier) and about $2 of GPU. On 2026-11-04 a fresh clone was checked end to end: bundle download,
+Tested only on Modal: Harbor's `skypilot` environment has no GPU support. A full oracle run takes about 30 minutes
+and $2 of GPU; the four-defect run with Opus grading (1,241 calls, none failed) added about $25. On 2026-11-04 a fresh clone was checked end to end: bundle download,
 sha256 checks, build, and a 12-base oracle run on Modal that Harbor recorded without error.
 
 ## What context made the reference session work
@@ -139,19 +167,22 @@ of wall clock on a laptop GPU, and a human-chosen hint sentence per defect.
 
 ```
 harbor/
-  build_task.py          bundle + template/ -> harbor/tasks/wsp-defect-neurons-<level>/ (standard library only)
-  export_bundle.py       how the bundle was exported from the source workspace (does not run here)
+  build_task.py          bundle + template/ -> harbor/tasks/wsp-defect-neurons[-four]-<level>/ (standard library only)
+  export_bundle.py       how the bundles were exported from the source workspace (does not run here)
+  build_four_data.py     how the four-defect pages were built: re-assigned defects, same recipes (does not run here)
   template/
-    instruction/         blocks of instruction.md; the level picks which blocks go in
+    instruction/         blocks of instruction.md; the level picks which blocks go in; <name>.four.md replaces
+                         <name>.md in the four-defect version
     task.toml.tpl
     environment/         Dockerfile; fwd/ (forward-only server, torch); client/ (agent tools, no torch)
     tests/               test.sh -> verify.py (held-out pages and grader text come from the bundle)
-    solution/            oracle: the reference edit as a 51 KB delta (4 neurons) + apply_delta.py
+    solution/            oracle: the reference edit as a 51 KB delta (4 neurons) + apply_delta.py + HOW.md
 reference_session/       the reference session's scripts, as run (see its README)
 results/                 aggregate numbers and the results figures
 ```
 
-The bundle (`harbor/bundle/`, git-ignored) holds the practice and held-out page renders with their item lists, the
+The bundle (`harbor/bundle/`, git-ignored; the four-defect bundle is its `four/` folder) holds the practice and
+held-out page renders with their item lists, the
 practice sentence bank, the lexicon, the base model's practice critiques, the grader's rubric text and the transformers
 modelling source (v5.5.4). All pages are generated; no real screenshots and no rater data. The 600 real-screenshot and
 50 photo evaluation images behind the tables above are not packaged.

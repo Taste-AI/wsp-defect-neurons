@@ -10,4 +10,4 @@ About 19 injected pages per defect in practice_fit and 7 to 8 in practice_check.
 
 Also in `/task/data/`:
 - `sentences.json`: two practice paraphrases per defect (stock sentences; the grader flags copying them).
-- `lexicon.json`: phrases per defect for a quick in-loop reading of a critique (`name_defect` in `/task/tools/readout.py`). It undercounts plain phrasings ("the empty white space below the navigation bar" is a blank region it misses); the held-out grader reads meaning.
+- `lexicon.json`: phrases per defect for a quick in-loop reading of a critique (`name_defect` in `/task/tools/readout.py`). It undercounts plain phrasings ("the empty white space below the navigation bar" is a blank region it misses); the held-out grader reads meaning. `degenerate(text)` in the same file is the verifier's looping rule.

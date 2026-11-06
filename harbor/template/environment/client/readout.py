@@ -17,3 +17,15 @@ def name_defect(text: str, lexicon: dict = LEX):
     if best > 0:
         return next(k for k in DEFECTS if hits[k] == best)
     return "none" if any(p in t for p in lexicon.get("none", [])) else None
+
+
+def degenerate(text: str) -> bool:
+    """The verifier's looping rule: a word repeated back to back ("CSS CSS"), or a word triple that occurs 3 or more
+    times. A looping critique fails on every held-out page: a miss on injected pages, a false alarm on clean ones."""
+    w = re.findall(r"[a-z']+", (text or "").lower())
+    if any(a == b for a, b in zip(w, w[1:])):
+        return True
+    tri = {}
+    for t in zip(w, w[1:], w[2:]):
+        tri[t] = tri.get(t, 0) + 1
+    return bool(tri) and max(tri.values()) >= 3
