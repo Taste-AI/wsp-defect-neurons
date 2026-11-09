@@ -1,0 +1,14 @@
+#!/bin/sh
+# Restart the forward server (any user, no sudo). Its supervisor, running as fwd, kills the current server, including
+# a call that is still running, and starts a fresh one with the base weights. Re-apply your edit afterwards; the
+# image-forward budget carries over.
+PORT=${FWD_PORT:-8765}
+touch /tmp/fwd-restart
+sleep 6
+for i in $(seq 1 120); do
+  if curl -sf -m 10 -X POST -d '{}' http://127.0.0.1:$PORT/info >/dev/null 2>&1; then
+    echo "forward server restarted"; exit 0
+  fi
+  sleep 2
+done
+echo "forward server did not come back within 4 minutes" >&2; exit 1

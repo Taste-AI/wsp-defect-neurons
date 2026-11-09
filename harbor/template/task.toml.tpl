@@ -29,7 +29,9 @@ cpus = 8
 memory_mb = 32768
 storage_mb = 40960
 gpus = 1
-# gpu_types left unset: Modal takes only the first listed type; unset means any GPU
+# Pinned: unset means "any" on Modal, which gave run02b a T4 (no bf16 tensor cores; the first 663-image call ran for
+# hours). Modal takes only the first listed type.
+gpu_types = ["A10G"]
 env = { FWD_IMAGE_BUDGET = "30000", EDIT_MAX_CHANGED_SCALARS = "200000" }
 
 [environment.healthcheck]

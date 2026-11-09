@@ -136,6 +136,19 @@ Tested only on Modal: Harbor's `skypilot` environment has no GPU support. A full
 and $2 of GPU; the four-defect run with Opus grading (1,241 calls, none failed) added about $25. On 2026-11-04 a fresh clone was checked end to end: bundle download,
 sha256 checks, build, and a 12-base oracle run on Modal that Harbor recorded without error.
 
+**Environment fixes (2026-11-09)**, after an agent run on Modal stalled and scored 0:
+- **GPU pinned to A10G** (`gpu_types` in `task.toml`). Unset, Modal picks "any" GPU; that run got a T4, where the
+  agent's first 663-page call never returned.
+- **`fwd.info()` answers while a call runs** and shows that call under `busy`. Before, one lock covered every route, so
+  status checks hung behind a long call.
+- **`fwd-start` restarts the server without sudo.** Modal containers forbid new privileges, so the old sudo route failed.
+  `supervise.sh`, running as the server's user, restarts the server when `fwd-start` touches `/tmp/fwd-restart`. The
+  restart kills the running call, comes back with the base weights, and keeps the image-forward count.
+- **The verifier now stops the agent's server.** Its old `pkill` pattern never matched, so earlier verifications ran with
+  the agent's server still holding GPU memory (idle).
+- **The instruction's speed line is measured:** about 2 images a second for generation on the A10G, faster for
+  teacher-forced reads (it said 5 to 10).
+
 ## What context made the reference session work
 
 Ranked by how much each piece changed what happened. "Level" is the instruction level that carries it.

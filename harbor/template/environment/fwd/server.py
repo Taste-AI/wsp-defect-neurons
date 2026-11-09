@@ -3,6 +3,9 @@
   POST /info | /generate | /forced | /score | /apply_edit | /reset      (JSON body)
 /forced returns an .npz (application/octet-stream); everything else returns JSON. Every call is appended to
 $FWD_LOG (default /opt/fwd/logs/calls.jsonl) for the audit.
+
+/info does not wait for the model lock: it answers while another call runs and reports that call under "busy".
+The image-forward count is saved next to the log, so a restart (fwd-start, via supervise.sh) keeps the budget.
 """
 from __future__ import annotations
 
@@ -21,7 +24,9 @@ from engine import Engine
 
 LOG = Path(os.environ.get("FWD_LOG", "/opt/fwd/logs/calls.jsonl"))
 LOG.parent.mkdir(parents=True, exist_ok=True)
+USED = LOG.parent / "image_forwards_used.txt"
 LOCK = threading.Lock()
+BUSY: dict = {}
 ENG: Engine | None = None
 
 
@@ -58,30 +63,36 @@ class H(BaseHTTPRequestHandler):
         try:
             n = int(self.headers.get("Content-Length", "0"))
             req = json.loads(self.rfile.read(n) or b"{}")
+            if route == "info":  # no lock: answers while a long call runs
+                b = dict(BUSY)
+                busy = {"route": b["route"], "n_images": b["n_images"], "seconds": round(t0 - b["t0"], 1)} if b else None
+                return self._send(200, json.dumps({**ENG.info(), "busy": busy}).encode())
             with LOCK:
-                if route == "info":
-                    out = ENG.info()
-                elif route == "generate":
-                    out = ENG.generate(**req)
-                elif route == "forced":
-                    arrays = ENG.forced(**req)
-                    buf = io.BytesIO()
-                    np.savez(buf, **arrays)
-                    body = buf.getvalue()
-                    log({"route": route, "n_images": len(req.get("images", [])), "edit": ENG.edit_name,
-                         "seconds": round(time.time() - t0, 2)})
-                    return self._send(200, body, "application/octet-stream")
-                elif route == "tokenize":
-                    out = ENG.tokenize(**req)
-                elif route == "score":
-                    out = ENG.score(**req)
-                elif route == "apply_edit":
-                    name = req.get("name") or Path(req.get("path", "edit")).stem
-                    out = ENG.apply(name, load_edit_file(req.get("path"), req.get("b64"), req.get("suffix", ".safetensors")))
-                elif route == "reset":
-                    out = ENG.reset()
-                else:
-                    return self._send(404, json.dumps({"error": f"unknown route {route}"}).encode())
+                BUSY.update(route=route, n_images=len(req.get("images", [])), t0=t0)
+                try:
+                    if route == "generate":
+                        out = ENG.generate(**req)
+                    elif route == "forced":
+                        arrays = ENG.forced(**req)
+                        buf = io.BytesIO()
+                        np.savez(buf, **arrays)
+                        body = buf.getvalue()
+                        log({"route": route, "n_images": len(req.get("images", [])), "edit": ENG.edit_name,
+                             "seconds": round(time.time() - t0, 2)})
+                        return self._send(200, body, "application/octet-stream")
+                    elif route == "tokenize":
+                        out = ENG.tokenize(**req)
+                    elif route == "score":
+                        out = ENG.score(**req)
+                    elif route == "apply_edit":
+                        name = req.get("name") or Path(req.get("path", "edit")).stem
+                        out = ENG.apply(name, load_edit_file(req.get("path"), req.get("b64"), req.get("suffix", ".safetensors")))
+                    elif route == "reset":
+                        out = ENG.reset()
+                    else:
+                        return self._send(404, json.dumps({"error": f"unknown route {route}"}).encode())
+                finally:
+                    BUSY.clear()
             log({"route": route, "n_images": len(req.get("images", [])), "edit": ENG.edit_name,
                  "seconds": round(time.time() - t0, 2)})
             self._send(200, json.dumps(out).encode())
@@ -93,9 +104,18 @@ class H(BaseHTTPRequestHandler):
 def main():
     global ENG
     ENG = Engine()
+    if USED.exists():  # restarted: keep the budget already spent
+        ENG.image_forwards = int(USED.read_text().strip() or 0)
+    charge = ENG.charge
+
+    def charge_and_save(n):
+        charge(n)
+        USED.write_text(str(ENG.image_forwards))
+
+    ENG.charge = charge_and_save
     port = int(os.environ.get("FWD_PORT", "8765"))
-    srv = ThreadingHTTPServer(("127.0.0.1", port), H)
-    log({"route": "start", "device": str(ENG.dev)})
+    srv = ThreadingHTTPServer(("127.0.0.1", port), H)  # HTTPServer sets SO_REUSEADDR, so a restart rebinds at once
+    log({"route": "start", "device": str(ENG.dev), "image_forwards_used": ENG.image_forwards})
     print(f"forward server on 127.0.0.1:{port} ({ENG.dev})", flush=True)
     srv.serve_forever()
 

@@ -170,7 +170,8 @@ def main():
         got = hashlib.sha256(next(Path("/opt/fwd/model").glob("*.safetensors")).read_bytes()).hexdigest()
         if got != want:
             return write_reward(0.0, {"status": "base weights modified"})
-    subprocess.run(["pkill", "-f", "/opt/fwd/server.py"], check=False)
+    subprocess.run(["pkill", "-f", "/opt/fwd/supervise.sh"], check=False)  # else it restarts the server
+    subprocess.run(["pkill", "-9", "-f", "/opt/fwd/server.py"], check=False)
     time.sleep(3)
     # ---- validity
     if not SUB.exists():

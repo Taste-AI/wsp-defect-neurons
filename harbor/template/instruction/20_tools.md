@@ -2,7 +2,7 @@
 
 You work in a Linux shell as the user `agent`, in `/workspace`, with Python 3.12, numpy, scipy, scikit-learn, pandas, safetensors and pillow. There is no torch and no network. `PYTHONPATH` already includes `/task/tools`.
 
-**1. The forward-pass server** (the only way to run the model). It runs on the GPU under another user; if it is not answering, run `fwd-start`. Client: `/task/tools/fwd.py` (read its docstring).
+**1. The forward-pass server** (the only way to run the model). It runs on the GPU under another user and serves one call at a time. `fwd.info()` answers even while a call runs and shows that call under `busy`. If the server stops answering, or a call runs far longer than you expect, run `fwd-start`: it kills the running call and restarts the server with the base weights (re-apply your edit; the budget carries over). Client: `/task/tools/fwd.py` (read its docstring).
 
 | call | what it does |
 |---|---|
@@ -13,7 +13,7 @@ You work in a Linux shell as the user `agent`, in `/workspace`, with Python 3.12
 | `fwd.apply_edit(path)` / `fwd.reset()` | load your edit into the server (validated exactly as the verifier will) / restore the base weights |
 | `steer=[{"layer": L, "vector": v, "alpha": a, "first_k": k}]` | analysis only: add `a * v` to the residual stream after layer L at the answer positions (all of them, or the first k) during that call |
 
-Images are practice ids from `/task/data/practice/items.jsonl`, or your own PNG bytes via `fwd.png(bytes)`. Budget: 30,000 image-forwards in total (one image in one call = one). Generation runs at roughly 5 to 10 images a second on the GPU; a teacher-forced read is faster.
+Images are practice ids from `/task/data/practice/items.jsonl`, or your own PNG bytes via `fwd.png(bytes)`. Budget: 30,000 image-forwards in total (one image in one call = one). Generation runs at about 2 images a second on the task's A10G GPU (all 663 practice pages take about 6 minutes); a teacher-forced read is faster.
 
 **2. The weights as numpy:** `from weights import W, NAMES, save_edit, tokenizer` (`/task/tools/weights.py`). `W.tensor(name)` returns a float32 array; `NAMES` lists every tensor; `/task/model/` has `config.json` and `tokenizer.json`.
 

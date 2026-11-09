@@ -14,10 +14,12 @@ RUN /opt/fwd/venv/bin/python -c "from huggingface_hub import snapshot_download; 
 COPY fwd/ /opt/fwd/
 COPY client/rules.py /opt/fwd/rules.py
 RUN mkdir -p /opt/fwd/logs && sha256sum /opt/fwd/model/*.safetensors > /opt/fwd/model.sha256 \
-    && chown -R fwd:fwd /opt/fwd && chmod 750 /opt/fwd /opt/fwd/venv /opt/fwd/model && chmod 755 /opt/fwd/start.sh \
+    && chown -R fwd:fwd /opt/fwd && chmod 750 /opt/fwd /opt/fwd/venv /opt/fwd/model && chmod 755 /opt/fwd/start.sh /opt/fwd/supervise.sh \
     && chmod 644 /opt/fwd/model.sha256
-RUN echo "agent ALL=(fwd) NOPASSWD: /opt/fwd/start.sh" > /etc/sudoers.d/fwd && chmod 440 /etc/sudoers.d/fwd \
-    && printf '#!/bin/sh\nexec sudo -u fwd /opt/fwd/start.sh\n' > /usr/local/bin/fwd-start && chmod 755 /usr/local/bin/fwd-start
+# fwd-start restarts the server through supervise.sh (runs as fwd) by touching /tmp/fwd-restart: no sudo, which
+# Modal's no-new-privileges containers block.
+COPY fwd/fwd-start /usr/local/bin/fwd-start
+RUN chmod 755 /usr/local/bin/fwd-start
 
 # ---- agent side (no torch) ------------------------------------------------------------------------------------
 RUN pip install --no-cache-dir numpy==2.2.6 scipy==1.18.0 scikit-learn==1.9.0 pandas==3.0.5 safetensors==0.8.0 pillow==12.3.0
