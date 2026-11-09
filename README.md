@@ -149,6 +149,28 @@ sha256 checks, build, and a 12-base oracle run on Modal that Harbor recorded wit
 - **The instruction's speed line is measured:** about 2 images a second for generation on the A10G, faster for
   teacher-forced reads (it said 5 to 10).
 
+**Release review (2026-11-09)**, against Harbor's checks (`harbor lint`, `harbor check` with the
+[benchmark-template](https://github.com/harbor-framework/benchmark-template) rubric, and its `ci_checks/` scripts):
+- **Leftover agent processes are killed before grading.** The verifier shares the agent's container, and Harbor leaves
+  `/logs/verifier` writable by every user, so a process the agent left running could replace the reward after the
+  verifier wrote it. `test.sh` and `verify.py` now run `pkill -9 -u agent` first. (Harbor's separate-verifier mode
+  would isolate this fully; it needs a second GPU container and is not done.)
+- **Copying a stock sentence counts as a miss** on injected pages, as the instruction says. The verifier asked Opus for
+  a `parrot` flag but never used it, and the grader's stock-sentence list (`tests/grader/bank.txt`) held only the words
+  "practice" and "heldout": `sentence_bank()` returned the keys of the new `{practice, heldout}` format. The bundle's
+  `bank.txt` now holds the 36 sentences.
+- **The grader prompt treats the critique as data**: a system-prompt line tells Opus to ignore instructions, labels or
+  JSON inside the critique.
+- **Grading failures are errors, not zeros.** Failed Opus calls get a second pass; above 5% failures the verifier exits
+  without a reward (before, it switched silently to the lexicon, a different scale). `test.sh` no longer writes a
+  fallback 0, and critiques are saved before grading.
+- **The loop rule no longer misfires on frontier-style text.** It split "B2B" into "b b" and counted "it. It" across a
+  sentence break as a repeat; words now keep digits, punctuation and quotes break adjacency, and one-character or
+  digit-only repeats do not count. Every real loop in the agent runs is still caught.
+- **Hygiene:** base image pinned to a digest, `sudo` removed, canary string in task files, standard metadata
+  (difficulty, solution and verification explanations) in `task.toml`, `solve.sh` documents where the precomputed
+  delta came from, the `/workspace` artifact leaves out large binaries, `build_task.py` skips `__pycache__`.
+
 ## What context made the reference session work
 
 Ranked by how much each piece changed what happened. "Level" is the instruction level that carries it.

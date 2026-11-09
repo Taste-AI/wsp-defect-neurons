@@ -33,6 +33,11 @@ LEVELS = {"minimal": ["00_task", "10_model", "20_tools", "30_rules", "40_data", 
           "findings": ["00_task", "10_model", "20_tools", "30_rules", "40_data", "50_diagnosis", "60_prior", "70_findings", "90_submit"]}
 
 
+
+def copytree(src, dst):
+    """shutil.copytree without caches and OS cruft (a template used in place picks up __pycache__)."""
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"))
+
 def check_bundle(b):
     meta = json.loads((b / "MANIFEST.json").read_text())
     bad = [f for f, h in meta["sha256"].items()
@@ -67,18 +72,18 @@ def main():
     t = HERE / "template"
     # ---- environment (what the agent sees)
     env = out / "environment"
-    shutil.copytree(t / "environment", env)
+    copytree(t / "environment", env)
     task = env / "task"
-    shutil.copytree(b / "practice", task / "data/practice")
+    copytree(b / "practice", task / "data/practice")
     shutil.copy(b / "sentences.json", task / "data/sentences.json")
     shutil.copy(b / "lexicon.json", task / "data/lexicon.json")
-    shutil.copytree(b / "evidence", task / "data/evidence")
-    shutil.copytree(b / "reference", task / "reference")
+    copytree(b / "evidence", task / "data/evidence")
+    copytree(b / "reference", task / "reference")
     # ---- tests (hidden from the agent)
     tests = out / "tests"
-    shutil.copytree(t / "tests", tests)
+    copytree(t / "tests", tests)
     shutil.copy(b / "lexicon.json", tests / "lexicon.json")
-    shutil.copytree(b / "grader", tests / "grader")
+    copytree(b / "grader", tests / "grader")
     held = [json.loads(l) for l in open(b / "heldout/items.jsonl") if l.strip()]
     if a.heldout_bases:
         keep = sorted({h["base"] for h in held})[:a.heldout_bases]
@@ -88,7 +93,7 @@ def main():
         shutil.copy(b / "heldout/images" / f"{h['id']}.png", tests / "heldout/images" / f"{h['id']}.png")
     (tests / "heldout/items.jsonl").write_text("".join(json.dumps(h) + "\n" for h in held))
     # ---- solution, instruction, config
-    shutil.copytree(t / "solution", out / "solution")
+    copytree(t / "solution", out / "solution")
     (out / "instruction.md").write_text("\n\n".join(block(t, x, a.defects) for x in LEVELS[a.level]) + "\n")
     clause = f" Defects: {', '.join(FOUR)}." if a.defects == "four" else ""
     (out / "task.toml").write_text((t / "task.toml.tpl").read_text().replace("{slug}", slug)
