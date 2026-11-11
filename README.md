@@ -90,7 +90,9 @@ originals), so both arms' scores are negative; the reward is their difference.
   the task uses a claim classifier (see Scoring); the lexicon results are in `results/final_eval_lexicon.json` and
   `results/lexicon_compare.json`.
 
-Figures from the results thread are in `results/figures/`.
+Figures are in `results/figures/`: the results-thread figures restyled for the blog (2026-11-10), with no titles or
+notes (the text lives in the post). Same data and numbers as `reference_session/make_*.py`, which made the
+original thread versions; the restyle uses licensed fonts that are not in this repository.
 
 ## The task
 
