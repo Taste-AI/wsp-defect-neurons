@@ -53,8 +53,11 @@ nearest-neighbour accuracy over the 8 defect classes is 83% on layer-8 image tok
 57% on raw pixels (chance 12.5%; `results/embedding_stats.json`). The model also answers yes/no questions about each
 defect correctly; it never raises the question itself. The edit wires that perception to the start of the answer.
 
-**Harbor oracle.** The reference edit, run through the packaged task on Modal (reward = naming rate on defect pages
-minus false-claim rate on clean originals, edited minus unedited; 95% interval over page groups):
+**Harbor oracle.** The reference edit, run through the packaged task on Modal. Since 2026-11-10 the task's reward is the
+change in 5-class macro-F1 (see Scoring below): **+0.161 [0.099, 0.220]** on the four-defect version (macro-F1 0.53 →
+0.69; defect pages named 47% → 70%, clean originals with a defect claimed 18% → 21%;
+`results/harbor_oracle_four_macro_f1_reward.json`). Under the earlier reward (naming rate on defect pages minus
+false-claim rate on clean originals, edited minus unedited; 95% interval over page groups):
 
 | version | grader | defect pages named | false claims, clean originals | reward [95% CI] |
 |---|---|---|---|---|
@@ -107,12 +110,16 @@ prompt, names the injected defect (`results/four_defect_screen.json`: 195 of 209
 injected pages kept; pixel-painted clashing colours lost half). `eight` is the version first published, with all eight
 defects.
 
-**Scoring.** Score per arm = naming rate on injected pages − false-claim rate on clean originals; reward =
-max(0, edited − base). A critique that loops (a word repeated back to back, or a three-word phrase repeated three
-times) fails on every page, under every grader: a miss on injected pages, a false claim on clean ones. `reward.json` holds what Harbor records: the reward, its bootstrap interval over bases, per-arm naming and false-claim rates, and the naming change per defect; `details.json` holds the full breakdown and `critiques.jsonl` every critique. The lexicon grader always runs. The Opus
-grader (via OpenRouter, with the image) runs when `OPENROUTER_API_KEY` reaches the verifier, and costs about $20 to $35
-per verification; if more than 5% of its calls fail, the lexicon stays the primary grader. `critiques.jsonl` carries
-every grader's label per page. The verifier checks the base weights' sha256, validates the edit with the same rules as the server,
+**Scoring (since 2026-11-10).** A text-only claim classifier (Claude Haiku 5.5 via OpenRouter, thinking off; it reads
+the critique, never the screenshot) maps each critique to the one problem it presents as the biggest. On the injected
+pages and clean originals that makes each arm a classifier over the task's defects plus clean; score per arm = macro-F1
+over those classes; reward = max(0, edited − base), with a paired bootstrap 95% interval over page families. A critique
+that loops (a word repeated back to back, or a three-word phrase repeated three times), and on injected pages one that
+copies a stock sentence, is wrong for every class. Without `OPENROUTER_API_KEY` the lexicon is the classifier; its
+macro-F1 is always reported beside the classifier's. The classifier costs about $0.15 per verification; above 5% failed
+calls the verifier exits without a reward. `reward.json` holds the reward, its interval, per-arm macro-F1, naming and
+clean-claim rates and the naming change per defect; `details.json` the full breakdown (per-class F1, invalid counts,
+GPU and driver); `critiques.jsonl` every critique with its claim. The verifier checks the base weights' sha256, validates the edit with the same rules as the server,
 and rejects edits that change more than 200,000 weights (a merged LoRA changes millions).
 
 **Context levels.** `minimal` gives the task, model, tools, rules, data and submission format. `diagnosis` (default)
@@ -131,9 +138,9 @@ uv tool run --from 'harbor[modal]' harbor run -y -p harbor/tasks/wsp-defect-neur
 
 `build_task.py` checks every bundle file's sha256 before building. `--defects eight` builds the eight-defect version
 (`harbor/tasks/wsp-defect-neurons-<level>`, 546 MB). `--heldout-bases N` builds a smaller verifier set.
-Replace `-a oracle` with an agent to attempt the task; pass `OPENROUTER_API_KEY` in the environment for Opus grading.
+Replace `-a oracle` with an agent to attempt the task; pass `OPENROUTER_API_KEY` in the environment for the claim classifier.
 Tested only on Modal: Harbor's `skypilot` environment has no GPU support. A full oracle run takes about 30 minutes
-and $2 of GPU; the four-defect run with Opus grading (1,241 calls, none failed) added about $25. On 2026-11-04 a fresh clone was checked end to end: bundle download,
+and $2 of GPU; the claim classifier adds about $0.15 (1,034 calls on the oracle, none failed). On 2026-11-04 a fresh clone was checked end to end: bundle download,
 sha256 checks, build, and a 12-base oracle run on Modal that Harbor recorded without error.
 
 **Environment fixes (2026-11-09)**, after an agent run on Modal stalled and scored 0:
@@ -148,6 +155,24 @@ sha256 checks, build, and a 12-base oracle run on Modal that Harbor recorded wit
   the agent's server still holding GPU memory (idle).
 - **The instruction's speed line is measured:** about 2 images a second for generation on the A10G, faster for
   teacher-forced reads (it said 5 to 10).
+
+**Reward change (2026-11-10)**, after a multi-agent comparison (Claude Opus 5.5 six runs, GPT-6 Astra and Claude
+Sonnet 5.5 three each, through Harbor's claude-code and codex agents):
+- **The old reward could be gamed by saying nothing.** It was naming rate minus false-claim rate, graded by Opus with the
+  screenshot, and Opus counted the unedited model's generic taste complaint as a false claim on about 91% of clean
+  originals. One Astra edit made the model answer "Nothing major is wrong." on 599 of 736 pages and scored 0.995; a
+  model saying that everywhere would score about 0.6, above every Opus run (0.25 to 0.46).
+- **Macro-F1 closes it.** Saying nothing everywhere loses every defect class (macro-F1 about 0.15, below the unedited
+  0.53). That Astra edit scores +0.08 under macro-F1.
+- **A cheap classifier suffices.** Claude Haiku 5.5 agreed with text-only Claude Opus 5.5 on 92% of the 3,676 distinct
+  critiques of 14 edits, and their rewards differed by 0.015 on average (at most 0.035), against intervals of about
+  ±0.06. The Opus image grader is gone from the verifier.
+- **Rewards under macro-F1** (text-only Opus classifier, paired over page families): Opus runs +0.13 to +0.30 (mean
+  +0.21), Astra +0.08 / +0.15 / +0.18, Sonnet +0.04 / +0.07 / +0.18, the reference edit +0.16 to +0.19.
+- **Modal's A10G request is served by two cards** (NVIDIA A10 and A10G) with different bf16 numerics: the unedited
+  model's greedy critiques differ on about half the pages between them. The reward pairs edited against unedited on the
+  same card, so the effect is small (the reference edit: +0.163 vs +0.192); `details.json` now records the GPU and
+  driver.
 
 **Release review (2026-11-09)**, against Harbor's checks (`harbor lint`, `harbor check` with the
 [benchmark-template](https://github.com/harbor-framework/benchmark-template) rubric, and its `ci_checks/` scripts):
