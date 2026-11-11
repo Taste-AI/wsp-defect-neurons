@@ -99,6 +99,8 @@ pass tool. It must submit a weight edit. The verifier runs the base and edited m
 (159 bases from page families never in practice; HTML- and pixel-injected defects, originals, benign edits). The
 eight-defect version has 648 practice and 995 held-out pages (226 bases).
 
+![The four defects of the default version, injected into generated pages](results/figures/00_defect_gallery.png)
+
 **No-backprop rule.** The agent runs as user `agent` with numpy, scipy and scikit-learn and no torch; the agent phase
 has no network, so torch cannot be installed. The model runs only in the forward server (`/opt/fwd`, user `fwd`):
 autograd is off, every backward entry point raises, every call is logged, and the budget is 30,000 image forwards.
@@ -110,7 +112,7 @@ uses the same held-out page groups as `eight` with the defects re-assigned among
 against 147 for these four in `eight`), drops the overlapping-text supplement, and keeps an injected page only if Opus, critiquing it with the task's
 prompt, names the injected defect (`results/four_defect_screen.json`: 195 of 209 practice and 259 of 318 held-out
 injected pages kept; pixel-painted clashing colours lost half). `eight` is the version first published, with all eight
-defects.
+defects (`results/figures/00_defect_gallery_eight.png`).
 
 **Scoring (since 2026-11-10).** A text-only claim classifier (Claude Haiku 5.5 via OpenRouter, thinking off; it reads
 the critique, never the screenshot) maps each critique to the one problem it presents as the biggest. On the injected

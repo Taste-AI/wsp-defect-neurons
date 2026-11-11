@@ -18,7 +18,7 @@ makes every backward entry point raise.
 | 6 | `build_edit.py`, `build_v2.py`, `merge_edits.py` | Build the closed-form AND neurons and merge them into one edit |
 | 7 | `gen.py`, `compare.py` | Paired base-vs-edited critiques on practice pages |
 | 8 | `heldout.py`, `eval_heldout.py` | Held-out evaluation, once per frozen edit |
-| 9 | `make_figures.py`, `make_figures_opus.py`, `make_embedding_figure.py`, `make_gallery_and_weights.py` | Figures in `../results/figures/` |
+| 9 | `make_figures.py`, `make_figures_opus.py`, `make_embedding_figure.py`, `make_gallery_and_weights.py`, `make_gallery_four.py` (added 2026-11-10) | Figures in `../results/figures/` |
 
 ## The reference edit (final_v1)
 
