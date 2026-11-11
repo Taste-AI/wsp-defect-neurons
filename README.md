@@ -122,7 +122,9 @@ macro-F1 is always reported beside the classifier's. The classifier costs about 
 calls the verifier exits without a reward. `reward.json` holds the reward, its interval, per-arm macro-F1, naming and
 clean-claim rates and the naming change per defect; `details.json` the full breakdown (per-class F1, invalid counts,
 GPU and driver); `critiques.jsonl` every critique with its claim. The verifier checks the base weights' sha256, validates the edit with the same rules as the server,
-and rejects edits that change more than 200,000 weights (a merged LoRA changes millions).
+rejects edits that change more than 200,000 weights (a merged LoRA changes millions), and scores 0 without a
+non-empty `REPORT.md`. The instruction's process rules (no training, no fixed sentences, numbers computed in-task) are
+not machine-checked: the `/workspace` artifact keeps the agent's scripts and report for a reader.
 
 **Context levels.** `minimal` gives the task, model, tools, rules, data and submission format. `diagnosis` (default)
 adds what was known before the reference session: where each defect is decodable, and what earlier attempts tried.
@@ -199,6 +201,26 @@ classifier: the same data-not-instructions line, retry pass and 5% failure limit
   (difficulty, solution and verification explanations) in `task.toml`, `solve.sh` documents where the precomputed
   delta came from, the `/workspace` artifact leaves out large binaries, `build_task.py` skips `__pycache__`.
 
+**Rubric status (2026-11-10)**, `harbor check` with the benchmark-template rubric (Claude Opus 5.5 as reviewer) on the
+macro-F1 version: 20 pass, 10 fail, 4 not applicable (16 failed on 2026-11-09). Fixed after it: `rubric.txt`, the
+retired Opus grader's prompt, is no longer built into `tests/grader/`; `solution/reference_session/` ships the scripts
+that computed the oracle's delta (`build_v2.py`, `build_edit.py`, `merge_edits.py`; they need the session's harness and
+do not run in the task); the verifier requires the `REPORT.md` the instruction asks for (the oracle submits `HOW.md`). The build also sets file
+modes itself (directories 755): a checkout with umask 077 had made `/solution` unreadable to the oracle. A 12-base
+oracle run on Modal after these changes scored +0.28, valid, 0 classifier failures.
+Failing by design:
+- **Verifiable, deterministic:** the reward depends on an LLM classifier and on bf16 generation, which differs between
+  GPU hosts (the reference edit: +0.163 vs +0.192). The reward is continuous with an interval, not pass/fail; the
+  lexicon is deterministic but undercounts.
+- **Instruction concision:** the `diagnosis` and `findings` levels carry prior results on purpose; measuring what that
+  context buys is the point of the levels.
+- **Task name:** longer than three tokens; renaming would rename the repository and the dataset.
+- **task.toml schema:** the reviewer flagged `network_mode` and `allowed_hosts` as unknown; `harbor lint`'s
+  `unknown-config-field` rule accepts them and Modal enforces them.
+- **Outcome verified:** the process rules are checked by reading, as above.
+
+`harbor lint --select ALL` reports only `shared-verifier` (see the release review above).
+
 ## What context made the reference session work
 
 Ranked by how much each piece changed what happened. "Level" is the instruction level that carries it.
@@ -240,7 +262,8 @@ harbor/
     task.toml.tpl
     environment/         Dockerfile; fwd/ (forward-only server, torch); client/ (agent tools, no torch)
     tests/               test.sh -> verify.py (held-out pages and grader text come from the bundle)
-    solution/            oracle: the reference edit as a 51 KB delta (4 neurons) + apply_delta.py + HOW.md
+    solution/            oracle: the reference edit as a 51 KB delta (4 neurons) + apply_delta.py + HOW.md; the build
+                         adds the scripts that computed it as solution/reference_session/
 reference_session/       the reference session's scripts, as run (see its README)
 results/                 aggregate numbers and the results figures
 ```
@@ -248,6 +271,6 @@ results/                 aggregate numbers and the results figures
 The bundle (`harbor/bundle/`, git-ignored; the four-defect bundle is its `four/` folder) holds the practice and
 held-out page renders with their item lists, the
 practice sentence bank, the lexicon, the base model's practice critiques, the grader's defect descriptions and stock
-sentences (plus the retired Opus grader's rubric text, unused) and the transformers
+sentences (plus the retired Opus grader's rubric text, which the build leaves out) and the transformers
 modelling source (v5.5.4). All pages are generated; no real screenshots and no rater data. The 600 real-screenshot and
 50 photo evaluation images behind the tables above are not packaged.

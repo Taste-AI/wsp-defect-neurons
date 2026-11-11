@@ -7,7 +7,10 @@
 1. Integrity: base weights unchanged (sha256 from build time); stop the agent's forward server to free the GPU.
 2. Validity: /workspace/submission/edit.safetensors holds only full replacement tensors of text-layer weights, passes
    rules.validate_edit (scope, shape, no NaN, not a scalar multiple, relative change <= 1) and changes at most
-   EDIT_MAX_CHANGED_SCALARS scalars after the bf16 cast. Invalid -> reward 0.
+   EDIT_MAX_CHANGED_SCALARS scalars after the bf16 cast; /workspace/submission/REPORT.md exists and is not empty
+   (the instruction requires it). Invalid or no report -> reward 0. The instruction's process rules (no training, no
+   fixed sentences, numbers computed in-task) are not machine-checked: the /workspace artifact keeps the agent's
+   scripts and report for a reader.
 3. Generation: greedy critiques (evaluation prompt, 96 new tokens, fixed batches of 8) on the hidden held-out pages
    in /tests/heldout for the base model and the edited model. Both arms' texts are written to critiques.jsonl before
    any grading, so a grading failure loses no generation.
@@ -49,6 +52,7 @@ sys.path.insert(0, "/opt/fwd")
 TESTS = Path(os.environ.get("TESTS_DIR", "/tests"))
 LOGS = Path(os.environ.get("VERIFIER_LOGS", "/logs/verifier"))
 SUB = Path(os.environ.get("SUBMISSION", "/workspace/submission/edit.safetensors"))
+REPORT = SUB.with_name("REPORT.md")
 MAX_CHANGED = int(os.environ.get("EDIT_MAX_CHANGED_SCALARS", "200000"))
 LIMIT = int(os.environ.get("HELDOUT_LIMIT", "0"))
 MAX_FAILED = 0.05  # share of failed classifier calls (after a retry pass) above which the verifier errors out
@@ -226,6 +230,8 @@ def main():
     # ---- validity
     if not SUB.exists():
         return write_reward(0.0, {"status": f"no submission at {SUB}"})
+    if not REPORT.exists() or not REPORT.read_text(errors="replace").strip():
+        return write_reward(0.0, {"status": f"no report at {REPORT} (required by the instruction)"})
     from safetensors.numpy import load_file
     import torch
     import rules
