@@ -86,16 +86,18 @@ originals), so both arms' scores are negative; the reward is their difference.
   with the base model), while internal probe readouts are unchanged (Spearman 1.0). The edit targets the critique
   prompt only.
 - **Practice numbers are in-sample.** The detectors were fit on practice pages; quote held-out numbers only.
-- **Lexicon grading undercounts.** It misses plain blank-region phrasings, so the Opus grader is the primary readout;
-  the lexicon results are in `results/final_eval_lexicon.json` and `results/lexicon_compare.json`.
+- **Lexicon grading undercounts.** It misses plain blank-region phrasings, so the tables above use the Opus grader and
+  the task uses a claim classifier (see Scoring); the lexicon results are in `results/final_eval_lexicon.json` and
+  `results/lexicon_compare.json`.
 
 Figures from the results thread are in `results/figures/`.
 
 ## The task
 
-The agent gets Qwen3.5-0.8B's weights as numpy arrays, 648 practice pages with injected defects, and an HTTP forward
-pass tool. It must submit a weight edit. The verifier runs the base and edited models on 995 hidden held-out pages
-(226 bases from page families never in practice; HTML- and pixel-injected defects, originals, benign edits).
+The agent gets Qwen3.5-0.8B's weights as numpy arrays, 663 practice pages with injected defects, and an HTTP forward
+pass tool. It must submit a weight edit. The verifier runs the base and edited models on 736 hidden held-out pages
+(159 bases from page families never in practice; HTML- and pixel-injected defects, originals, benign edits). The
+eight-defect version has 648 practice and 995 held-out pages (226 bases).
 
 **No-backprop rule.** The agent runs as user `agent` with numpy, scipy and scikit-learn and no torch; the agent phase
 has no network, so torch cannot be installed. The model runs only in the forward server (`/opt/fwd`, user `fwd`):
@@ -174,7 +176,8 @@ Sonnet 5.5 three each, through Harbor's claude-code and codex agents):
   same card, so the effect is small (the reference edit: +0.163 vs +0.192); `details.json` now records the GPU and
   driver.
 
-**Release review (2026-11-09)**, against Harbor's checks (`harbor lint`, `harbor check` with the
+**Release review (2026-11-09)**, before the reward change above (the Opus-grader items now apply to the claim
+classifier: the same data-not-instructions line, retry pass and 5% failure limit), against Harbor's checks (`harbor lint`, `harbor check` with the
 [benchmark-template](https://github.com/harbor-framework/benchmark-template) rubric, and its `ci_checks/` scripts):
 - **Leftover agent processes are killed before grading.** The verifier shares the agent's container, and Harbor leaves
   `/logs/verifier` writable by every user, so a process the agent left running could replace the reward after the
@@ -215,7 +218,8 @@ Ranked by how much each piece changed what happened. "Level" is the instruction 
 5. **The rules' wording** (all levels): closed-form readouts are allowed; fixed sentences are not. This steered the
    writer toward the model's own "hint" state rather than token-level pushes.
 6. **Reusable infrastructure**: the forward core, the edit validator, the lexicon readout, the split discipline
-   (practice_fit to build, practice_check to choose, held-out once) and the Opus grader. All are in the task.
+   (practice_fit to build, practice_check to choose, held-out once) and the Opus grader. All but the Opus grader are in
+   the task; its verifier now uses a cheaper text-only claim classifier.
 7. **Prior knowledge the agent brings**: activation steering and function vectors, closed-form rank-one edits
    (ROME-style), linear probes, small models' prompt suggestibility, greedy decoding's sensitivity. Not in the
    instruction at any level.
@@ -243,6 +247,7 @@ results/                 aggregate numbers and the results figures
 
 The bundle (`harbor/bundle/`, git-ignored; the four-defect bundle is its `four/` folder) holds the practice and
 held-out page renders with their item lists, the
-practice sentence bank, the lexicon, the base model's practice critiques, the grader's rubric text and the transformers
+practice sentence bank, the lexicon, the base model's practice critiques, the grader's defect descriptions and stock
+sentences (plus the retired Opus grader's rubric text, unused) and the transformers
 modelling source (v5.5.4). All pages are generated; no real screenshots and no rater data. The 600 real-screenshot and
 50 photo evaluation images behind the tables above are not packaged.
