@@ -60,8 +60,7 @@ def main():
     tile(fig.add_subplot(gs[:, :2]), "Clean page", ims["original"], bold=False, size=14)
     for k, d in enumerate(FOUR):
         tile(fig.add_subplot(gs[k // 2, 2 + k % 2]), NICE[d], ims[d])
-    fig.suptitle("Four defects injected into one generated web page", x=0.125, ha="left", fontsize=16,
-                 fontweight="bold", y=1.03)
+    # no title: figure text lives in the document
     save(fig, "00_defect_gallery_four.png")
     print(json.dumps(SEEDS))
 
