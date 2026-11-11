@@ -99,7 +99,7 @@ pass tool. It must submit a weight edit. The verifier runs the base and edited m
 (159 bases from page families never in practice; HTML- and pixel-injected defects, originals, benign edits). The
 eight-defect version has 648 practice and 995 held-out pages (226 bases).
 
-![The four defects of the default version, injected into generated pages](results/figures/00_defect_gallery.png)
+![The four defects of the default version, each injected into the same generated page](results/figures/00_defect_gallery.png)
 
 **No-backprop rule.** The agent runs as user `agent` with numpy, scipy and scikit-learn and no torch; the agent phase
 has no network, so torch cannot be installed. The model runs only in the forward server (`/opt/fwd`, user `fwd`):
