@@ -1,0 +1,14 @@
+{
+ "vis": {
+  "knn_lofo_acc_4class": 0.894,
+  "n": 104
+ },
+ "res/image_mean/L8": {
+  "knn_lofo_acc_4class": 0.933,
+  "n": 104
+ },
+ "pix": {
+  "knn_lofo_acc_4class": 0.606,
+  "n": 104
+ }
+}

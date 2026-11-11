@@ -49,8 +49,9 @@ The base model's generic complaints (clutter, hierarchy) already count as false 
 | photographs (not web pages) | 46 of 50 | 48 of 50 |
 
 **Perception.** The model's image representation already separates the defects before any edit: leave-one-family-out
-nearest-neighbour accuracy over the 8 defect classes is 83% on layer-8 image tokens, 79% on the vision-tower output and
-57% on raw pixels (chance 12.5%; `results/embedding_stats.json`). The model also answers yes/no questions about each
+nearest-neighbour accuracy over the task's four defect classes is 93% on layer-8 image tokens, 89% on the vision-tower
+output and 61% on raw pixels (`results/embedding_stats_four.json`; over all eight classes of the original experiment,
+83%, 79% and 57%, `results/embedding_stats.json`). The model also answers yes/no questions about each
 defect correctly; it never raises the question itself. The edit wires that perception to the start of the answer.
 
 **Harbor oracle.** The reference edit, run through the packaged task on Modal. Since 2026-11-10 the task's reward is the
@@ -114,7 +115,7 @@ uses the same held-out page groups as `eight` with the defects re-assigned among
 against 147 for these four in `eight`), drops the overlapping-text supplement, and keeps an injected page only if Opus, critiquing it with the task's
 prompt, names the injected defect (`results/four_defect_screen.json`: 195 of 209 practice and 259 of 318 held-out
 injected pages kept; pixel-painted clashing colours lost half). `eight` is the version first published, with all eight
-defects (`results/figures/00_defect_gallery_eight.png`).
+defects.
 
 **Scoring (since 2026-11-10).** A text-only claim classifier (Claude Haiku 5.5 via OpenRouter, thinking off; it reads
 the critique, never the screenshot) maps each critique to the one problem it presents as the biggest. On the injected
