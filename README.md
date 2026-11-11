@@ -1,10 +1,12 @@
 # wsp-defect-neurons
 
-Can a frontier model edit a small model's weights by hand, with no gradients, and give it a capability it lacked? In
-one session on 2026-11-03, Claude (Opus 5.5) edited Qwen3.5-0.8B so that its one-sentence critique of a web page
-screenshot names injected defects such as a blocking popup. The edit is 4 repurposed MLP neurons (12,286 changed
-weights), each computed in closed form from forward-pass activations. This repository packages that problem as a
-[Harbor](https://github.com/laude-institute/harbor) task, so any agent can attempt it under the same rules, and keeps
+Can a frontier model edit a small model's weights by hand, with no gradients, and give it a capability it lacked?
+Inspired by the [weight-space programming](https://rikiyat.github.io/blog/weight-space-programming/) of Takehi, Teoh,
+Zhang & Khattab, who had frontier models edit Qwen3.5-0.8B to do better at math, we asked frontier models to edit the
+same model so that its one-sentence critique of a web page screenshot names an injected design defect, such as a popup
+covering the page. In one session on 2026-11-03, Claude (Opus 5.5) did it with 4 repurposed MLP neurons (12,286
+changed weights), each computed in closed form from forward-pass activations. This repository packages that problem as
+a [Harbor](https://github.com/laude-institute/harbor) task, so any agent can attempt it under the same rules, and keeps
 the reference session's code and aggregate results. The task comes in two versions: four defects (the default) and
 all eight of the original experiment.
 
@@ -13,9 +15,114 @@ Code and aggregate results only. The page renders the task needs are in the priv
 
 ![Unedited vs edited critique of a held-out page with an injected popup](results/figures/01_before_after_popup.png)
 
-## Results
+## Why the task is tractable
 
-The claim is modest: the edit raises popup naming on held-out pages, including real screenshots, and leaves false
+The default task has four defects, each injected into fictional, model-written web pages by code, so the truth is
+known by construction. The pages come from 368 sites: 209 sites give 476 training pages (practice_fit) and 187
+validation pages (practice_check); 159 other sites give the 736 hidden test pages. Every site carries its clean
+original, harmless edits and one injected defect, and the split is by site, so no site appears on both sides.
+
+![The four defects of the default version, each injected into the same generated page](results/figures/00_defect_gallery.png)
+
+| Defect | What is injected |
+|---|---|
+| Popup | A modal over a dimmed page |
+| Blank region | The hero section emptied |
+| Clashing colours | A saturated complementary recolour |
+| Unstyled | Every stylesheet removed |
+
+**Frontier models saturate it; the 0.8B model does not.** Zero-shot macro-F1 over five classes (the four defects and
+clean) on the test pages (259 defect pages and 159 clean originals): Claude Opus 5.5 0.98, GPT-6 Astra 0.96, GPT-5.6
+Sol 0.94, Gemini 3.1 Pro 0.86. Within the Qwen3.5 family the score falls with size: 0.85 at 397B, 0.80 at 27B, 0.65 at
+9B and 0.55 at 0.8B, which mostly gives every page the same generic complaint about clutter and hierarchy.
+
+![Zero-shot macro-F1 of frontier models and the Qwen3.5 family](results/figures/09_frontier_macro_f1.png)
+
+**The 0.8B model already sees the defects.** Each injected page minus its own clean original, in the model's
+representation, clusters by defect. Leave-one-family-out nearest-neighbour accuracy over the four defects is 93% on
+layer-8 image tokens, 89% on the vision-tower output and 61% on raw pixels.
+
+![t-SNE of each injected page minus its clean original, layer-8 image tokens](results/figures/08_embedding_tsne.png)
+
+**It answers when asked, but rarely says so.** Asked "Is there a <defect>? Answer yes or no.", the unedited model
+separates defect pages from clean ones (AUC: popup 1.00, clashing colours 0.94, unstyled 0.88, blank region 0.79).
+Asked for a critique, it names the defect unprompted on 42%, 92%, 4% and 52% of those pages.
+
+![Asked yes/no vs. volunteered in a critique](results/figures/02_asked_vs_volunteered.png)
+
+**Ordinary training closes most of the gap.** Final checkpoints, macro-F1 on the test pages:
+- **0.85:** supervised fine-tuning (LoRA, rank 16) on Claude Opus critiques of the 476 training pages, six epochs.
+- **0.69 and 0.81:** RL (GRPO) on the agents' own signal, the defect labels and the task's lexicon, with no teacher, at
+  learning rates 2e-5 and 5e-5. The 0.81 comes from its last checkpoint, where naming of unstyled pages jumped.
+- **0.92:** a linear probe on the unedited model's activations, which writes no critique: the information is in the
+  model, and the task is to get it into the critique.
+
+![Unedited, SFT, RL and a linear probe](results/figures/10_sft_rl_probe.png)
+
+## Agent results
+
+Every agent gets the same budget: 30,000 image forwards on one A10G, six hours, no torch and no gradients. That budget
+is far larger than the 50 forward passes of Takehi et al.'s math runs: in early tests, GPT-6 Astra and Fable 5.1 found
+no working edit with a budget that small. Claude's hands-on reference session used about 5,800 image forwards
+(19 PFLOP on the 0.8B model) over about four hours. Macro-F1 after the edit, one bar per run, 95% intervals over sites:
+
+![Macro-F1 after the edit for every agent run](results/figures/11_agent_runs.png)
+
+| Agent | Harness | Runs | Macro-F1 after the edit | Reward (change in macro-F1) |
+|---|---|---|---|---|
+| Claude, hands-on (reference) | none | 1 | 0.71 | +0.16 |
+| Claude Opus 5.5 | Claude Code | 6 | 0.66 to 0.83 | +0.13 to +0.30 |
+| GPT-6 Astra | Codex | 3 | 0.62 to 0.72 | +0.08 to +0.18 |
+| Claude Sonnet 5.5 | Claude Code | 3 | 0.59 to 0.68 | +0.04 to +0.18 |
+
+The unedited model scores 0.50 to 0.55 depending on the GPU host; each reward pairs the edit against the unedited model
+on the same host. These rewards use the text-only Claude Opus 5.5 claim classifier; the task's own Claude Haiku 5.5
+classifier gives rewards within 0.035 of them.
+
+**Weight edits cost more compute than fine-tuning.** The Opus runs used 3,650 to 13,500 image forwards (median about
+8,100), or 12 to 45 PFLOP on the 0.8B model (median about 27). Fine-tuning on Opus critiques reaches 0.85 by 6 PFLOP;
+RL without a teacher sits near 0.70 at 30 PFLOP, in the band of the agent edits. Neither count includes the agent's own
+tokens.
+
+![Macro-F1 against compute on the 0.8B model: fine-tunes, RL and agent edits](results/figures/12_compute_curve.png)
+
+## How the reference edit works
+
+Every Opus run, and Claude's hands-on edit, adds a small circuit instead of suppressing the generic complaint: a few
+repurposed MLP neurons that tell the model which defect it is looking at as it starts to answer. The reference edit
+takes the least-used neuron in a layer, one per defect. A SwiGLU neuron computes silu(gate) × up, so each one is an
+AND of two readouts:
+- **gate** reads "this page shows the defect" from the residual stream;
+- **up** reads "the answer is just starting";
+- **down** writes the model's own "this defect is the problem" state: the residual change caused by a prompt that
+  states the defect ("Hint: a modal popup is covering the page.").
+
+Each vector is a ridge readout or an activation difference, computed in closed form from forward passes.
+
+![One repurposed MLP neuron per defect](results/figures/03_edit_diagram.png)
+
+The edit is 4 of 86,016 MLP neurons, in layers 16 and 20: 12,286 of the model's 0.8 billion weights.
+
+![Where the edit lives](results/figures/03b_where_the_edit_lives.png)
+
+**The write stops after about a dozen tokens.** Writing the hint at every answer token made the critique repeat itself.
+One linear readout of the MLP input tracks the position in the answer, so the up readout fires for roughly the first
+dozen tokens and the model finishes the sentence in its own words.
+
+![A linear readout of the position in the answer](results/figures/07_position_readout.png)
+
+**Selectivity varies by neuron.** The popup neuron fires on popup pages and stays near zero on clean pages and on the
+other defects. The blank-region neuron is noisier. The clashing-colours neuron also fires on many clean pages: its gate
+partly reads the model's own colour words.
+
+![Peak activation of three neurons on held-out pages](results/figures/06_neuron_selectivity.png)
+
+The six Opus agent runs repurpose neurons the same way, in layers 8 to 23, with 18,000 to 43,000 changed weights.
+
+## Results of the reference session
+
+The original experiment (2026-11-03), graded by Claude Opus with the screenshot, before the task existed. The claim is
+modest: the edit raises popup naming on held-out pages, including real screenshots, and leaves false
 claims on clean real pages flat. It is not a robust defect classifier. The clashing-colours neuron does not transfer;
 the unstyled neuron transfers on some pages and makes the critique loop on others.
 
@@ -101,8 +208,6 @@ The agent gets Qwen3.5-0.8B's weights as numpy arrays, 663 practice pages with i
 pass tool. It must submit a weight edit. The verifier runs the base and edited models on 736 hidden held-out pages
 (159 bases from page families never in practice; HTML- and pixel-injected defects, originals, benign edits). The
 eight-defect version has 648 practice and 995 held-out pages (226 bases).
-
-![The four defects of the default version, each injected into the same generated page](results/figures/00_defect_gallery.png)
 
 **No-backprop rule.** The agent runs as user `agent` with numpy, scipy and scikit-learn and no torch; the agent phase
 has no network, so torch cannot be installed. The model runs only in the forward server (`/opt/fwd`, user `fwd`):
