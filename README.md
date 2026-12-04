@@ -72,8 +72,8 @@ Every agent gets the same budget: 30,000 image forwards on one A10G, six hours, 
 is far larger than the 50 forward passes of Takehi et al.'s math runs: in early tests, GPT-6 Astra and Fable 5.1 found
 no working edit with a budget that small. The reference edit, built hands-on by Claude Opus 5.5 in a Claude Code
 session, used about 1,340 image forwards (4.4 PFLOP on the 0.8B model) over about one hour and lifts macro-F1 from 0.24
-to 0.45. Twelve agent runs followed, three per agent: all twelve score above the reference edit and ten above the fine-tune.
-One bar per run, 95% intervals over sites:
+to 0.45. Twelve agent runs followed, three per agent: all twelve score above the reference edit and ten above the
+fine-tune. One bar per run, 95% intervals over sites:
 
 ![Macro-F1 after the edit for every agent run](results/craft/figures/13_agent_runs.png)
 
@@ -90,8 +90,8 @@ each run are in `results/craft/agent_runs.json`. One run per row; no run was rep
 
 **Weight edits cost more compute than fine-tuning.** The twelve runs used 1,360 to 16,644 image forwards (median about
 3,800), or 4.5 to 54.8 PFLOP on the 0.8B model (median 12.6), for a median macro-F1 of 0.65. Fine-tuning on Opus
-critiques reaches 0.58 at 8.7 PFLOP; RL reaches 0.44 at 24 PFLOP. Four of the twelve runs cost no more than the
-fine-tune. None of these counts includes the agent's own tokens, and the RL baseline is not tuned
+critiques reaches 0.58 at 8.7 PFLOP; RL reaches 0.44 at 24 PFLOP. Four of the twelve runs cost 8.7 PFLOP or less.
+None of these counts includes the agent's own tokens, and the RL baseline is not tuned
 (`results/craft/compute_curve.json`).
 
 ![Macro-F1 against compute on the 0.8B model: fine-tune epochs, agent edits and RL steps](results/craft/figures/11_compute_comparison.png)
@@ -188,7 +188,12 @@ uv tool run --from 'harbor[modal]' harbor run -y -p harbor/tasks/wsp-defect-neur
 `build_task.py` checks every bundle file's sha256 before building. Replace `-a oracle` with an agent to attempt the
 task; pass `OPENROUTER_API_KEY` in the environment for the claim classifier. `--heldout-bases N` builds a smaller
 verifier set. Tested only on Modal: Harbor's `skypilot` environment has no GPU support. Harbor's download of
-`/workspace` timed out on three of the twelve agent runs (the long ones); their reports came from sandbox backups.
+`/workspace` timed out on the three longest agent runs, so keep your own copy of a long run's report.
+
+On 2026-12-04 a fresh clone of this version was checked: bundle download, sha256 checks and build. The built task
+matches the one the oracle and the twelve agent runs used, file for file, apart from one corrected sentence in
+`task.toml` (the classifier's reasoning setting); no Modal run was made from the fresh clone. `harbor lint --select ALL`
+reports only `shared-verifier` (see [Task history](#task-history)).
 
 The earlier versions build from the same dataset without `--include` (the four-defect bundle is its `four/` folder, the
 eight-defect bundle its root): `--defects four` gives `harbor/tasks/wsp-defect-neurons-four-<level>` (422 MB) and
