@@ -1,0 +1,337 @@
+{
+ "test_set": "the task's 120 held-out pages: 20 sites, per site the clean original and one page per defect",
+ "metric": "macro-F1 over the five defects plus clean; text-only Claude Opus 5.5 reading of greedy critiques; 95% intervals from resampling sites",
+ "unedited": [
+  0.2394,
+  0.2047,
+  0.2795
+ ],
+ "reference_edit": {
+  "macro_f1": [
+   0.448,
+   0.3679,
+   0.5235
+  ],
+  "minus_unedited": [
+   0.2086,
+   0.1353,
+   0.2875
+  ],
+  "same_neurons_zeroed": [
+   0.2199,
+   0.1967,
+   0.2457
+  ],
+  "named_unedited_edited_of": {
+   "flat_hierarchy": [
+    1,
+    8,
+    20
+   ],
+   "low_contrast": [
+    1,
+    11,
+    20
+   ],
+   "no_whitespace": [
+    0,
+    6,
+    20
+   ],
+   "broken_alignment": [
+    0,
+    1,
+    20
+   ],
+   "clashing_colors": [
+    20,
+    20,
+    20
+   ]
+  }
+ },
+ "fine_tunes": {
+  "sft": {
+   "label": "SFT on Opus 5.5 critiques",
+   "checkpoint": "epoch 6 of 6",
+   "checkpoint_rule": "highest validation macro-F1 (8 validation bases of the fit side, cheap reader), ties to the earliest",
+   "macro_f1": [
+    0.5766,
+    0.5171,
+    0.6338
+   ],
+   "minus_unedited": [
+    0.3372,
+    0.2692,
+    0.4068
+   ],
+   "named": {
+    "flat_hierarchy": [
+     17,
+     20
+    ],
+    "low_contrast": [
+     20,
+     20
+    ],
+    "no_whitespace": [
+     7,
+     20
+    ],
+    "broken_alignment": [
+     12,
+     20
+    ],
+    "clashing_colors": [
+     17,
+     20
+    ]
+   },
+   "clean_pages_given_a_defect": [
+    19,
+    20
+   ],
+   "looping_critiques": [
+    0,
+    240
+   ]
+  },
+  "rl": {
+   "label": "RL",
+   "checkpoint": "step 80 of 120",
+   "checkpoint_rule": "highest validation macro-F1 (8 validation bases of the fit side, cheap reader), ties to the earliest",
+   "macro_f1": [
+    0.4398,
+    0.3817,
+    0.5003
+   ],
+   "minus_unedited": [
+    0.2004,
+    0.1272,
+    0.2743
+   ],
+   "named": {
+    "flat_hierarchy": [
+     5,
+     20
+    ],
+    "low_contrast": [
+     17,
+     20
+    ],
+    "no_whitespace": [
+     4,
+     20
+    ],
+    "broken_alignment": [
+     1,
+     20
+    ],
+    "clashing_colors": [
+     16,
+     20
+    ]
+   },
+   "clean_pages_given_a_defect": [
+    12,
+    20
+   ],
+   "looping_critiques": [
+    45,
+    240
+   ]
+  }
+ },
+ "checkpoints": [
+  {
+   "run": "base",
+   "index": 0,
+   "macro_f1": [
+    0.2394,
+    0.2047,
+    0.2795
+   ],
+   "chosen_on_validation": false
+  },
+  {
+   "run": "rl_v2",
+   "index": 10,
+   "macro_f1": [
+    0.3209,
+    0.2601,
+    0.3848
+   ],
+   "chosen_on_validation": false
+  },
+  {
+   "run": "rl_v2",
+   "index": 20,
+   "macro_f1": [
+    0.202,
+    0.1832,
+    0.2197
+   ],
+   "chosen_on_validation": false
+  },
+  {
+   "run": "rl_v2",
+   "index": 30,
+   "macro_f1": [
+    0.3232,
+    0.2724,
+    0.3772
+   ],
+   "chosen_on_validation": false
+  },
+  {
+   "run": "rl_v2",
+   "index": 40,
+   "macro_f1": [
+    0.2656,
+    0.2299,
+    0.3065
+   ],
+   "chosen_on_validation": false
+  },
+  {
+   "run": "rl_v2",
+   "index": 50,
+   "macro_f1": [
+    0.3513,
+    0.3018,
+    0.3982
+   ],
+   "chosen_on_validation": false
+  },
+  {
+   "run": "rl_v2",
+   "index": 60,
+   "macro_f1": [
+    0.4071,
+    0.3437,
+    0.4765
+   ],
+   "chosen_on_validation": false
+  },
+  {
+   "run": "rl_v2",
+   "index": 70,
+   "macro_f1": [
+    0.4144,
+    0.3664,
+    0.4617
+   ],
+   "chosen_on_validation": false
+  },
+  {
+   "run": "rl_v2",
+   "index": 80,
+   "macro_f1": [
+    0.4398,
+    0.3817,
+    0.5003
+   ],
+   "chosen_on_validation": true
+  },
+  {
+   "run": "rl_v2",
+   "index": 90,
+   "macro_f1": [
+    0.4779,
+    0.4323,
+    0.5203
+   ],
+   "chosen_on_validation": false
+  },
+  {
+   "run": "rl_v2",
+   "index": 100,
+   "macro_f1": [
+    0.497,
+    0.4518,
+    0.5413
+   ],
+   "chosen_on_validation": false
+  },
+  {
+   "run": "rl_v2",
+   "index": 110,
+   "macro_f1": [
+    0.4431,
+    0.3931,
+    0.4939
+   ],
+   "chosen_on_validation": false
+  },
+  {
+   "run": "rl_v2",
+   "index": 120,
+   "macro_f1": [
+    0.4412,
+    0.3778,
+    0.5037
+   ],
+   "chosen_on_validation": false
+  },
+  {
+   "run": "sft_v1",
+   "index": 1,
+   "macro_f1": [
+    0.4258,
+    0.3936,
+    0.4505
+   ],
+   "chosen_on_validation": false
+  },
+  {
+   "run": "sft_v1",
+   "index": 2,
+   "macro_f1": [
+    0.4377,
+    0.3847,
+    0.4869
+   ],
+   "chosen_on_validation": false
+  },
+  {
+   "run": "sft_v1",
+   "index": 3,
+   "macro_f1": [
+    0.4778,
+    0.4142,
+    0.5386
+   ],
+   "chosen_on_validation": false
+  },
+  {
+   "run": "sft_v1",
+   "index": 4,
+   "macro_f1": [
+    0.5886,
+    0.526,
+    0.6417
+   ],
+   "chosen_on_validation": false
+  },
+  {
+   "run": "sft_v1",
+   "index": 5,
+   "macro_f1": [
+    0.4828,
+    0.431,
+    0.5304
+   ],
+   "chosen_on_validation": false
+  },
+  {
+   "run": "sft_v1",
+   "index": 6,
+   "macro_f1": [
+    0.5766,
+    0.5171,
+    0.6338
+   ],
+   "chosen_on_validation": true
+  }
+ ]
+}

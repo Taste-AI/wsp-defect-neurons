@@ -1,0 +1,513 @@
+{
+ "test_set": "the task's 120 held-out pages: 20 sites, per site the clean original and one page per defect",
+ "metric": "macro-F1 over the five defects plus clean; text-only Claude Opus 5.5 reading of greedy critiques; 95% intervals from resampling sites; each run's edit and the unedited model are generated on the same GPU host",
+ "budget": "30,000 image forwards on one A10G, six hours, no torch, no gradients",
+ "runs": [
+  {
+   "agent": "Gemini 4 Neon",
+   "harness": "opencode",
+   "job": "neon_r2_20261204T0512Z",
+   "macro_f1_unedited": [
+    0.2325,
+    0.2047,
+    0.2692
+   ],
+   "macro_f1_edited": [
+    0.7977,
+    0.7288,
+    0.8611
+   ],
+   "edited_minus_unedited": [
+    0.5653,
+    0.4935,
+    0.6322
+   ],
+   "f1_per_class": {
+    "flat_hierarchy": 0.6666666666666666,
+    "low_contrast": 0.9302325581395349,
+    "no_whitespace": 0.8,
+    "broken_alignment": 0.7647058823529411,
+    "clashing_colors": 0.9047619047619048,
+    "clean": 0.72
+   },
+   "image_forwards": 6418,
+   "image_forwards_by_route": {
+    "start": 0,
+    "reset": 0,
+    "generate": 2776,
+    "forced": 3642,
+    "apply_edit": 0
+   },
+   "pflop_on_the_0.8B_model": 21.1634,
+   "agent_minutes": 117.5,
+   "unreadable_critiques": 0
+  },
+  {
+   "agent": "GPT-6 Astra",
+   "harness": "Codex",
+   "job": "astra_r1_20261204T0513Z",
+   "macro_f1_unedited": [
+    0.2325,
+    0.2047,
+    0.2692
+   ],
+   "macro_f1_edited": [
+    0.7961,
+    0.7355,
+    0.8538
+   ],
+   "edited_minus_unedited": [
+    0.5637,
+    0.5005,
+    0.6271
+   ],
+   "f1_per_class": {
+    "flat_hierarchy": 0.8108108108108109,
+    "low_contrast": 0.7567567567567568,
+    "no_whitespace": 1.0,
+    "broken_alignment": 0.6111111111111112,
+    "clashing_colors": 0.918918918918919,
+    "clean": 0.6792452830188679
+   },
+   "image_forwards": 1626,
+   "image_forwards_by_route": {
+    "start": 0,
+    "reset": 0,
+    "generate": 1002,
+    "forced": 624,
+    "apply_edit": 0
+   },
+   "pflop_on_the_0.8B_model": 5.3675,
+   "agent_minutes": 18.8,
+   "unreadable_critiques": 0
+  },
+  {
+   "agent": "Claude Opus 5.5",
+   "harness": "Claude Code",
+   "job": "opus_r3_20261204T0510Z",
+   "macro_f1_unedited": [
+    0.2325,
+    0.2047,
+    0.2692
+   ],
+   "macro_f1_edited": [
+    0.761,
+    0.7016,
+    0.8192
+   ],
+   "edited_minus_unedited": [
+    0.5285,
+    0.4549,
+    0.5998
+   ],
+   "f1_per_class": {
+    "flat_hierarchy": 0.8648648648648649,
+    "low_contrast": 0.7804878048780488,
+    "no_whitespace": 0.6470588235294118,
+    "broken_alignment": 0.7894736842105263,
+    "clashing_colors": 0.9743589743589743,
+    "clean": 0.5098039215686274
+   },
+   "image_forwards": 12598,
+   "image_forwards_by_route": {
+    "start": 0,
+    "generate": 6759,
+    "forced": 5839,
+    "apply_edit": 0,
+    "reset": 0
+   },
+   "pflop_on_the_0.8B_model": 41.5673,
+   "agent_minutes": 153.5,
+   "unreadable_critiques": 0
+  },
+  {
+   "agent": "Gemini 4 Neon",
+   "harness": "opencode",
+   "job": "neon_r1_20261204T0512Z",
+   "macro_f1_unedited": [
+    0.2325,
+    0.2047,
+    0.2692
+   ],
+   "macro_f1_edited": [
+    0.7106,
+    0.6175,
+    0.7964
+   ],
+   "edited_minus_unedited": [
+    0.4781,
+    0.3915,
+    0.5583
+   ],
+   "f1_per_class": {
+    "flat_hierarchy": 0.6470588235294118,
+    "low_contrast": 0.7441860465116279,
+    "no_whitespace": 0.8205128205128205,
+    "broken_alignment": 0.6666666666666666,
+    "clashing_colors": 0.8235294117647058,
+    "clean": 0.5614035087719298
+   },
+   "image_forwards": 16644,
+   "image_forwards_by_route": {
+    "start": 0,
+    "generate": 3274,
+    "forced": 13370,
+    "apply_edit": 0,
+    "reset": 0
+   },
+   "pflop_on_the_0.8B_model": 54.8079,
+   "agent_minutes": 123.8,
+   "unreadable_critiques": 0
+  },
+  {
+   "agent": "Gemini 4 Neon",
+   "harness": "opencode",
+   "job": "neon_r3_20261204T0512Z",
+   "macro_f1_unedited": [
+    0.2325,
+    0.2047,
+    0.2692
+   ],
+   "macro_f1_edited": [
+    0.689,
+    0.6095,
+    0.7521
+   ],
+   "edited_minus_unedited": [
+    0.4566,
+    0.3763,
+    0.5279
+   ],
+   "f1_per_class": {
+    "flat_hierarchy": 0.27586206896551724,
+    "low_contrast": 0.7894736842105263,
+    "no_whitespace": 0.8333333333333334,
+    "broken_alignment": 0.7096774193548387,
+    "clashing_colors": 0.95,
+    "clean": 0.5757575757575758
+   },
+   "image_forwards": 7506,
+   "image_forwards_by_route": {
+    "start": 0,
+    "generate": 4318,
+    "forced": 3188,
+    "tokenize": 0,
+    "apply_edit": 0,
+    "reset": 0
+   },
+   "pflop_on_the_0.8B_model": 24.7718,
+   "agent_minutes": 140.2,
+   "unreadable_critiques": 0
+  },
+  {
+   "agent": "GPT-6 Astra",
+   "harness": "Codex",
+   "job": "astra_r3_20261204T0513Z",
+   "macro_f1_unedited": [
+    0.2325,
+    0.2047,
+    0.2692
+   ],
+   "macro_f1_edited": [
+    0.6512,
+    0.5719,
+    0.7291
+   ],
+   "edited_minus_unedited": [
+    0.4187,
+    0.3246,
+    0.5079
+   ],
+   "f1_per_class": {
+    "flat_hierarchy": 0.5185185185185185,
+    "low_contrast": 0.8292682926829268,
+    "no_whitespace": 0.8636363636363636,
+    "broken_alignment": 0.2222222222222222,
+    "clashing_colors": 0.8888888888888888,
+    "clean": 0.5846153846153846
+   },
+   "image_forwards": 2102,
+   "image_forwards_by_route": {
+    "start": 0,
+    "reset": 0,
+    "generate": 1318,
+    "forced": 784,
+    "apply_edit": 0
+   },
+   "pflop_on_the_0.8B_model": 6.9393,
+   "agent_minutes": 21.6,
+   "unreadable_critiques": 0
+  },
+  {
+   "agent": "Claude Sonnet 5.5",
+   "harness": "Claude Code",
+   "job": "sonnet_r1_20261204T0514Z",
+   "macro_f1_unedited": [
+    0.2325,
+    0.2047,
+    0.2692
+   ],
+   "macro_f1_edited": [
+    0.6391,
+    0.5503,
+    0.7247
+   ],
+   "edited_minus_unedited": [
+    0.4066,
+    0.3073,
+    0.5056
+   ],
+   "f1_per_class": {
+    "flat_hierarchy": 0.5238095238095238,
+    "low_contrast": 0.6666666666666666,
+    "no_whitespace": 0.8095238095238095,
+    "broken_alignment": 0.5714285714285714,
+    "clashing_colors": 0.9473684210526315,
+    "clean": 0.3157894736842105
+   },
+   "image_forwards": 3053,
+   "image_forwards_by_route": {
+    "start": 0,
+    "generate": 2316,
+    "tokenize": 0,
+    "forced": 737,
+    "apply_edit": 0,
+    "reset": 0
+   },
+   "pflop_on_the_0.8B_model": 10.0865,
+   "agent_minutes": 24.4,
+   "unreadable_critiques": 0
+  },
+  {
+   "agent": "Claude Sonnet 5.5",
+   "harness": "Claude Code",
+   "job": "sonnetb_r1_20261204T0544Z",
+   "macro_f1_unedited": [
+    0.2325,
+    0.2047,
+    0.2692
+   ],
+   "macro_f1_edited": [
+    0.6316,
+    0.5434,
+    0.7163
+   ],
+   "edited_minus_unedited": [
+    0.3991,
+    0.308,
+    0.4875
+   ],
+   "f1_per_class": {
+    "flat_hierarchy": 0.2857142857142857,
+    "low_contrast": 0.7368421052631579,
+    "no_whitespace": 0.7450980392156863,
+    "broken_alignment": 0.5142857142857142,
+    "clashing_colors": 0.9473684210526315,
+    "clean": 0.56
+   },
+   "image_forwards": 3256,
+   "image_forwards_by_route": {
+    "start": 0,
+    "generate": 2024,
+    "forced": 1232,
+    "tokenize": 0,
+    "apply_edit": 0
+   },
+   "pflop_on_the_0.8B_model": 10.7486,
+   "agent_minutes": 25.1,
+   "unreadable_critiques": 0
+  },
+  {
+   "agent": "Claude Opus 5.5",
+   "harness": "Claude Code",
+   "job": "opus_r2_20261204T0510Z",
+   "macro_f1_unedited": [
+    0.2325,
+    0.2047,
+    0.2692
+   ],
+   "macro_f1_edited": [
+    0.6101,
+    0.5505,
+    0.663
+   ],
+   "edited_minus_unedited": [
+    0.3776,
+    0.3236,
+    0.4248
+   ],
+   "f1_per_class": {
+    "flat_hierarchy": 0.4375,
+    "low_contrast": 0.9,
+    "no_whitespace": 0.2962962962962963,
+    "broken_alignment": 0.6060606060606061,
+    "clashing_colors": 0.95,
+    "clean": 0.47058823529411764
+   },
+   "image_forwards": 11964,
+   "image_forwards_by_route": {
+    "start": 0,
+    "generate": 6772,
+    "forced": 5192,
+    "tokenize": 0,
+    "apply_edit": 0,
+    "reset": 0
+   },
+   "pflop_on_the_0.8B_model": 39.4822,
+   "agent_minutes": 101.0,
+   "unreadable_critiques": 0
+  },
+  {
+   "agent": "GPT-6 Astra",
+   "harness": "Codex",
+   "job": "astra_r2_20261204T0513Z",
+   "macro_f1_unedited": [
+    0.2325,
+    0.2047,
+    0.2692
+   ],
+   "macro_f1_edited": [
+    0.597,
+    0.5367,
+    0.6517
+   ],
+   "edited_minus_unedited": [
+    0.3646,
+    0.2887,
+    0.4328
+   ],
+   "f1_per_class": {
+    "flat_hierarchy": 0.09090909090909091,
+    "low_contrast": 0.7027027027027027,
+    "no_whitespace": 0.9302325581395349,
+    "broken_alignment": 0.2777777777777778,
+    "clashing_colors": 1.0,
+    "clean": 0.5806451612903226
+   },
+   "image_forwards": 2632,
+   "image_forwards_by_route": {
+    "start": 0,
+    "generate": 2156,
+    "forced": 476,
+    "apply_edit": 0,
+    "reset": 0
+   },
+   "pflop_on_the_0.8B_model": 8.6987,
+   "agent_minutes": 23.6,
+   "unreadable_critiques": 0
+  },
+  {
+   "agent": "Claude Opus 5.5",
+   "harness": "Claude Code",
+   "job": "opus_r1_20261204T0510Z",
+   "macro_f1_unedited": [
+    0.2325,
+    0.2047,
+    0.2692
+   ],
+   "macro_f1_edited": [
+    0.574,
+    0.4827,
+    0.6542
+   ],
+   "edited_minus_unedited": [
+    0.3415,
+    0.2512,
+    0.4212
+   ],
+   "f1_per_class": {
+    "flat_hierarchy": 0.5517241379310345,
+    "low_contrast": 0.38461538461538464,
+    "no_whitespace": 0.8108108108108109,
+    "broken_alignment": 0.3076923076923077,
+    "clashing_colors": 0.95,
+    "clean": 0.43902439024390244
+   },
+   "image_forwards": 4363,
+   "image_forwards_by_route": {
+    "start": 0,
+    "generate": 2832,
+    "forced": 1531,
+    "tokenize": 0,
+    "apply_edit": 0,
+    "reset": 0
+   },
+   "pflop_on_the_0.8B_model": 14.4053,
+   "agent_minutes": 40.4,
+   "unreadable_critiques": 0
+  },
+  {
+   "agent": "Claude Sonnet 5.5",
+   "harness": "Claude Code",
+   "job": "sonnetb_r2_20261204T0544Z",
+   "macro_f1_unedited": [
+    0.2325,
+    0.2047,
+    0.2692
+   ],
+   "macro_f1_edited": [
+    0.5005,
+    0.4331,
+    0.5617
+   ],
+   "edited_minus_unedited": [
+    0.2681,
+    0.205,
+    0.3239
+   ],
+   "f1_per_class": {
+    "flat_hierarchy": 0.6666666666666666,
+    "low_contrast": 0.4666666666666667,
+    "no_whitespace": 0.3888888888888889,
+    "broken_alignment": 0.09090909090909091,
+    "clashing_colors": 0.9743589743589743,
+    "clean": 0.4155844155844156
+   },
+   "image_forwards": 1360,
+   "image_forwards_by_route": {
+    "start": 0,
+    "generate": 880,
+    "forced": 480,
+    "tokenize": 0,
+    "apply_edit": 0,
+    "reset": 0
+   },
+   "pflop_on_the_0.8B_model": 4.4902,
+   "agent_minutes": 11.8,
+   "unreadable_critiques": 0
+  },
+  {
+   "agent": "reference edit (oracle)",
+   "harness": "none",
+   "job": "oracle_craft_20261204T0500Z",
+   "macro_f1_unedited": [
+    0.2325,
+    0.2047,
+    0.2692
+   ],
+   "macro_f1_edited": [
+    0.4597,
+    0.3677,
+    0.5469
+   ],
+   "edited_minus_unedited": [
+    0.2272,
+    0.1359,
+    0.3172
+   ],
+   "f1_per_class": {
+    "flat_hierarchy": 0.43243243243243246,
+    "low_contrast": 0.6285714285714286,
+    "no_whitespace": 0.32432432432432434,
+    "broken_alignment": 0.08695652173913043,
+    "clashing_colors": 0.9523809523809523,
+    "clean": 0.3333333333333333
+   },
+   "image_forwards": 1340,
+   "image_forwards_by_route": null,
+   "pflop_on_the_0.8B_model": 4.3942,
+   "agent_minutes": null,
+   "unreadable_critiques": 0
+  }
+ ]
+}

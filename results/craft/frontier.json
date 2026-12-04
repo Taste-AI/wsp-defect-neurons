@@ -1,0 +1,279 @@
+{
+ "test_set": "the task's 120 held-out pages: 20 sites, per site the clean original and one page per defect",
+ "metric": "macro-F1 over the five defects plus clean; text-only Claude Opus 5.5 reading of greedy critiques; 95% intervals from resampling sites",
+ "models": {
+  "gpt-6-astra": {
+   "label": "GPT-6 Astra",
+   "route": "openai/gpt-6-astra",
+   "macro_f1": [
+    0.975,
+    0.9494,
+    1.0
+   ],
+   "f1": {
+    "flat_hierarchy": 0.9474,
+    "low_contrast": 1.0,
+    "no_whitespace": 1.0,
+    "broken_alignment": 0.9756,
+    "clashing_colors": 1.0,
+    "clean": 0.9268
+   },
+   "named": {
+    "flat_hierarchy": [
+     18,
+     20
+    ],
+    "low_contrast": [
+     20,
+     20
+    ],
+    "no_whitespace": [
+     20,
+     20
+    ],
+    "broken_alignment": [
+     20,
+     20
+    ],
+    "clashing_colors": [
+     20,
+     20
+    ]
+   }
+  },
+  "gpt-5_6-sol": {
+   "label": "GPT-5.6 Sol",
+   "route": "openai/gpt-5.6-sol",
+   "macro_f1": [
+    0.7824,
+    0.7099,
+    0.8517
+   ],
+   "f1": {
+    "flat_hierarchy": 0.4,
+    "low_contrast": 0.9302,
+    "no_whitespace": 0.95,
+    "broken_alignment": 0.8,
+    "clashing_colors": 0.9474,
+    "clean": 0.6667
+   },
+   "named": {
+    "flat_hierarchy": [
+     5,
+     20
+    ],
+    "low_contrast": [
+     20,
+     20
+    ],
+    "no_whitespace": [
+     19,
+     20
+    ],
+    "broken_alignment": [
+     16,
+     20
+    ],
+    "clashing_colors": [
+     18,
+     20
+    ]
+   }
+  },
+  "gemini-4-neon": {
+   "label": "Gemini 4 Neon",
+   "route": "google/gemini-4-neon",
+   "macro_f1": [
+    0.9917,
+    0.9749,
+    1.0
+   ],
+   "f1": {
+    "flat_hierarchy": 0.9744,
+    "low_contrast": 1.0,
+    "no_whitespace": 0.9756,
+    "broken_alignment": 1.0,
+    "clashing_colors": 1.0,
+    "clean": 1.0
+   },
+   "named": {
+    "flat_hierarchy": [
+     19,
+     20
+    ],
+    "low_contrast": [
+     20,
+     20
+    ],
+    "no_whitespace": [
+     20,
+     20
+    ],
+    "broken_alignment": [
+     20,
+     20
+    ],
+    "clashing_colors": [
+     20,
+     20
+    ]
+   }
+  },
+  "gemini-3_1-pro": {
+   "label": "Gemini 3.1 Pro",
+   "route": "google/gemini-3.1-pro-preview",
+   "macro_f1": [
+    0.6696,
+    0.5989,
+    0.7388
+   ],
+   "f1": {
+    "flat_hierarchy": 0.0909,
+    "low_contrast": 0.8511,
+    "no_whitespace": 0.8,
+    "broken_alignment": 0.8293,
+    "clashing_colors": 0.8235,
+    "clean": 0.623
+   },
+   "named": {
+    "flat_hierarchy": [
+     1,
+     20
+    ],
+    "low_contrast": [
+     20,
+     20
+    ],
+    "no_whitespace": [
+     14,
+     20
+    ],
+    "broken_alignment": [
+     17,
+     20
+    ],
+    "clashing_colors": [
+     14,
+     20
+    ]
+   }
+  },
+  "qwen3_5-397b-a17b": {
+   "label": "Qwen3.5-397B-A17B",
+   "route": "qwen/qwen3.5-397b-a17b",
+   "macro_f1": [
+    0.4634,
+    0.3999,
+    0.5268
+   ],
+   "f1": {
+    "flat_hierarchy": 0.3265,
+    "low_contrast": 0.766,
+    "no_whitespace": 0.4615,
+    "broken_alignment": 0.0,
+    "clashing_colors": 0.9474,
+    "clean": 0.2791
+   },
+   "named": {
+    "flat_hierarchy": [
+     8,
+     20
+    ],
+    "low_contrast": [
+     18,
+     20
+    ],
+    "no_whitespace": [
+     9,
+     20
+    ],
+    "broken_alignment": [
+     0,
+     20
+    ],
+    "clashing_colors": [
+     18,
+     20
+    ]
+   }
+  },
+  "qwen3_5-27b": {
+   "label": "Qwen3.5-27B",
+   "route": "qwen/qwen3.5-27b",
+   "macro_f1": [
+    0.4442,
+    0.3493,
+    0.5334
+   ],
+   "f1": {
+    "flat_hierarchy": 0.2174,
+    "low_contrast": 0.6667,
+    "no_whitespace": 0.3846,
+    "broken_alignment": 0.4583,
+    "clashing_colors": 0.7097,
+    "clean": 0.2286
+   },
+   "named": {
+    "flat_hierarchy": [
+     5,
+     20
+    ],
+    "low_contrast": [
+     18,
+     20
+    ],
+    "no_whitespace": [
+     5,
+     20
+    ],
+    "broken_alignment": [
+     11,
+     20
+    ],
+    "clashing_colors": [
+     11,
+     20
+    ]
+   }
+  },
+  "qwen3_5-9b": {
+   "label": "Qwen3.5-9B",
+   "route": "qwen/qwen3.5-9b",
+   "macro_f1": [
+    0.4833,
+    0.4186,
+    0.5385
+   ],
+   "f1": {
+    "flat_hierarchy": 0.1951,
+    "low_contrast": 0.7273,
+    "no_whitespace": 0.3784,
+    "broken_alignment": 0.3125,
+    "clashing_colors": 0.9474,
+    "clean": 0.339
+   },
+   "named": {
+    "flat_hierarchy": [
+     4,
+     20
+    ],
+    "low_contrast": [
+     12,
+     20
+    ],
+    "no_whitespace": [
+     7,
+     20
+    ],
+    "broken_alignment": [
+     5,
+     20
+    ],
+    "clashing_colors": [
+     18,
+     20
+    ]
+   }
+  }
+ }
+}

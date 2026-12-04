@@ -3,26 +3,216 @@
 Can a frontier model edit a small model's weights by hand, with no gradients, and give it a capability it lacked?
 Inspired by the [weight-space programming](https://rikiyat.github.io/blog/weight-space-programming/) of Takehi, Teoh,
 Zhang & Khattab, who had frontier models edit Qwen3.5-0.8B to do better at math, we asked frontier models to edit the
-same model so that its one-sentence critique of a web page screenshot names an injected design defect, such as a popup
-covering the page. In one session on 2026-11-03, Claude (Opus 5.5) did it with 4 repurposed MLP neurons (12,286
-changed weights), each computed in closed form from forward-pass activations. This repository packages that problem as
-a [Harbor](https://github.com/laude-institute/harbor) task, so any agent can attempt it under the same rules, and keeps
-the reference session's code and aggregate results. The task comes in two versions: four defects (the default) and
-all eight of the original experiment.
+same model so that its one-sentence critique of a web page screenshot names an injected design defect, such as text
+faded into its background. This repository packages that problem as a
+[Harbor](https://github.com/laude-institute/harbor) task, so any agent can attempt it under the same rules, and keeps
+the reference code and aggregate results.
+
+The task has three versions. `craft` (the default since 2026-12-04) has five design-craft defects on 60 fictional
+sites; the sections below describe it. `four` and `eight` are the versions before it (popup, blank region, unstyled
+page and others); their results are under [Earlier versions](#earlier-versions-four-and-eight-defects).
 
 Code and aggregate results only. The page renders the task needs are in the private HF dataset
 `Taste-AI/wsp-defect-neurons-data` (see [Running the task](#running-the-task)).
 
-![Unedited vs edited critique of a held-out page with an injected popup](results/figures/01_before_after_popup.png)
+![A clean page and the same page with each of the five defects](results/craft/figures/01_defect_gallery.png)
 
 ## Why the task is tractable
 
-The default task has four defects, each injected into fictional, model-written web pages by code, so the truth is
+The pages are first screens of 60 fictional sites. Claude Opus 5.5 wrote each clean page from a brief; a script then
+appends one stylesheet per defect, so the truth is known by construction and no model edits a page
+([`harbor/craft_pages/`](harbor/craft_pages/)). Each site gives six pages: its clean original and one page per defect.
+The split is by site, so no site appears on both sides: 32 sites give 192 training pages (practice_fit), 8 sites give
+48 validation pages (practice_check), and 20 other sites give the 120 hidden test pages (100 defect pages and 20 clean
+originals).
+
+| Defect | What is injected |
+|---|---|
+| Flat hierarchy | All text set at one size and weight |
+| Low contrast | Text faded toward its background |
+| No whitespace | Gaps and padding removed |
+| Broken alignment | Blocks pushed off their grid, text alignment mixed |
+| Clashing colours | A saturated complementary recolour |
+
+**Frontier models saturate it; the 0.8B model does not.** Zero-shot macro-F1 over six classes (the five defects and
+clean) on the test pages: Claude Opus 5.5 0.99, Gemini 4 Neon 0.99, GPT-6 Astra 0.97, GPT-5.6 Sol 0.78, Gemini 3.1 Pro
+0.67. The Qwen family sits lower: 0.61 at 35B (Qwen3.6), 0.46 at 397B, 0.44 at 27B, 0.48 at 9B and 0.24 at 0.8B, which
+gives most pages the same generic complaint about "an overwhelming amount of text" (`results/craft/frontier.json`).
+
+![Zero-shot macro-F1 of frontier models and the Qwen family](results/craft/figures/02_frontier_macro_f1.png)
+
+**The 0.8B model already sees the defects.** Each injected page minus its own clean original, in the model's
+representation, clusters by defect. Nearest-neighbour accuracy over the five defects, with one site held out at a
+time, is 98% on layer-8 image tokens, 81% at the last prompt token in layer 20 and 77% on raw pixels.
+
+![t-SNE of each injected page minus its clean original, layer-8 image tokens](results/craft/figures/03_embedding_tsne.png)
+
+**It answers for two defects when asked, and names one unprompted.** Asked a yes/no question about each defect ("Is
+the text on this web page too pale to read easily against its background?"), the unedited model separates defect pages
+from clean ones for clashing colours (AUC 0.98) and low contrast (0.91), and not for no whitespace (0.58), broken
+alignment (0.49) or flat hierarchy (0.35). A linear readout of its residual stream at layer 20 separates all five (AUC
+0.87 to 0.99). Asked for a critique, it names clashing colours on 60 of 60 pages and each of the other four on at most
+4 of 60 (`results/craft/tractability.json`).
+
+![Asked yes/no and read from the activations, against named in a critique](results/craft/figures/04_asked_vs_read.png)
+
+**Ordinary training closes part of the gap.** Macro-F1 on the test pages, against 0.24 for the unedited model
+(`results/craft/baselines.json`):
+- **0.58:** supervised fine-tuning (LoRA, rank 16) on Claude Opus 5.5 critiques of the 192 training pages, six epochs.
+- **0.44:** RL with no teacher critiques: the reward is whether a cheap text-only classifier reads the page's own
+  defect in the sampled critique. The checkpoint is the one chosen on validation (step 80 of 120); the run is not tuned.
+- **0.98:** a linear probe on the unedited model's activations, which writes no critique: the information is in the
+  model, and the task is to get it into the critique.
+
+![Unedited, SFT, RL and a linear probe](results/craft/figures/05_fine_tuning_baselines.png)
+
+## Agent results
+
+Every agent gets the same budget: 30,000 image forwards on one A10G, six hours, no torch and no gradients. That budget
+is far larger than the 50 forward passes of Takehi et al.'s math runs: in early tests, GPT-6 Astra and Fable 5.1 found
+no working edit with a budget that small. The reference edit, built hands-on by Claude Opus 5.5 in a Claude Code
+session, used about 1,340 image forwards (4.4 PFLOP on the 0.8B model) over about one hour and lifts macro-F1 from 0.24
+to 0.45. Twelve agent runs followed, three per agent: all twelve score above the reference edit and ten above the fine-tune.
+One bar per run, 95% intervals over sites:
+
+![Macro-F1 after the edit for every agent run](results/craft/figures/13_agent_runs.png)
+
+| Agent | Harness | Macro-F1 after the edit | Image forwards | Agent minutes |
+|---|---|---|---|---|
+| Gemini 4 Neon | opencode | 0.80, 0.71, 0.69 | 6,418 / 16,644 / 7,506 | 117 / 124 / 140 |
+| GPT-6 Astra | Codex | 0.80, 0.65, 0.60 | 1,626 / 2,102 / 2,632 | 19 / 22 / 24 |
+| Claude Opus 5.5 | Claude Code | 0.76, 0.61, 0.57 | 12,598 / 11,964 / 4,363 | 154 / 101 / 40 |
+| Claude Sonnet 5.5 | Claude Code | 0.64, 0.63, 0.50 | 3,053 / 3,256 / 1,360 | 24 / 25 / 12 |
+
+The unedited model scores 0.23 in every run's own verification, so the rewards (edited minus unedited) run from +0.27
+to +0.57. Every score is read by the text-only Claude Opus 5.5 claim classifier; the intervals and the per-class F1 of
+each run are in `results/craft/agent_runs.json`. One run per row; no run was repeated with another seed.
+
+**Weight edits cost more compute than fine-tuning.** The twelve runs used 1,360 to 16,644 image forwards (median about
+3,800), or 4.5 to 54.8 PFLOP on the 0.8B model (median 12.6), for a median macro-F1 of 0.65. Fine-tuning on Opus
+critiques reaches 0.58 at 8.7 PFLOP; RL reaches 0.44 at 24 PFLOP. Four of the twelve runs cost no more than the
+fine-tune. None of these counts includes the agent's own tokens, and the RL baseline is not tuned
+(`results/craft/compute_curve.json`).
+
+![Macro-F1 against compute on the 0.8B model: fine-tune epochs, agent edits and RL steps](results/craft/figures/11_compute_comparison.png)
+
+## How the edits work
+
+Every run, and the reference edit, adds a small circuit instead of suppressing the generic complaint: it tells the
+model which defect it is looking at as it starts to answer. The reference edit takes four of the least-used MLP neurons
+in layer 20, one per defect (clashing colours needs none: the unedited model names it already). A SwiGLU neuron
+computes silu(gate) × up, so each one is an AND of two readouts:
+- **gate** reads "this page shows the defect" from the residual stream;
+- **up** reads "the answer is just starting";
+- **down** writes the model's own "this defect is the problem" state: the residual change caused by a prompt that
+  states the defect ("Hint: the text is so faint against its background that it is hard to read.").
+
+Each vector is a ridge readout or an activation difference, computed in closed form from forward passes
+(`harbor/template/craft/solution/HOW.md`).
+
+![One repurposed MLP neuron per defect](results/craft/figures/09_gate_diagram.png)
+
+The edit is 4 of 86,016 MLP neurons, all in layer 20: 12,277 of the model's 0.8 billion weights.
+
+![Where the edit lives](results/craft/figures/07_where_the_edit_lives.png)
+
+**The write stops after about a dozen tokens.** Writing the hint at every answer token made the critique repeat itself.
+One linear readout of the MLP input tracks the position in the answer, so the up readout fires for the first dozen
+tokens and the model finishes the sentence in its own words.
+
+![A linear readout of the position in the answer](results/craft/figures/08_position_readout.png)
+
+On a low-contrast page the neuron fires as the answer starts, and the critique turns from the generic complaint to the
+faint text:
+
+![The edited model on a low-contrast page: the defect readout, the neuron's write and the critique](results/craft/figures/12_information_flow.png)
+
+**The reference edit names a targeted defect on a third of its pages.** On the 80 test pages of the four defects it
+targets, the critique names the page's defect on 26 (2 unedited): low contrast 11 of 20, flat hierarchy 8, no
+whitespace 6, broken alignment 1. With the same four neurons zeroed the model scores 0.22, so the gain comes from what
+the neurons write. Clean originals given a defect rise from 2 to 10 of 20
+(`results/craft/baselines.json`, `results/craft/harbor_oracle_reward.json`).
+
+![The reference edit per defect, and macro-F1 against the unedited model](results/craft/figures/06_edit_results.png)
+
+**The agent runs build the same kind of circuit.** Most build the reference's product of a defect readout and an
+answer-position readout in MLP neurons: in layer 16, or across layers 14 to 20 in the long Neon and Opus runs, which
+add clamped step pairs and a steering-vector write. Three runs fit a single readout of "defect and start of answer".
+One Neon run edits attention instead: a layer-15 head broadcasts the flag from the first answer position.
+
+## The task
+
+The agent gets Qwen3.5-0.8B's weights as numpy arrays, the 240 practice pages (192 practice_fit, 48 practice_check)
+with their labels, and an HTTP forward-pass tool: generation, teacher-forced reads, activation capture, steering and a
+check of an edit against the task's rules. It must submit a weight edit and a `REPORT.md`. The verifier runs the
+unedited and the edited model on the 120 hidden test pages, from 20 sites that are not in the practice data.
+
+**No-backprop rule.** The agent runs as user `agent` with numpy, scipy and scikit-learn and no torch; the agent phase
+has no network, so torch cannot be installed. The model runs only in the forward server (`/opt/fwd`, user `fwd`):
+autograd is off, every backward entry point raises, every call is logged, and the budget is 30,000 image forwards.
+Closed-form readouts on activations are allowed; writing a fixed sentence into the weights is not.
+
+**Scoring.** A text-only claim classifier (Claude Opus 5.5 via OpenRouter, reasoning effort low; it reads the
+critique, never the screenshot) maps each critique to the one problem it presents as the biggest. That makes each model
+a classifier over the five defects plus clean; score = macro-F1 over those six classes; reward = max(0, edited −
+unedited), with a paired bootstrap 95% interval over sites (about ±0.07). Macro-F1 makes every failure mode cost,
+including an edit that only makes the model say nothing is wrong. A critique that loops (a word repeated back to back,
+or a three-word phrase repeated three times), and on injected pages one that copies a stock sentence, is wrong for
+every class. Without `OPENROUTER_API_KEY` the lexicon is the classifier; its macro-F1 is always reported beside the
+classifier's. Above 5% failed classifier calls the verifier exits without a reward. `reward.json` holds the reward, its
+interval, per-arm macro-F1, naming and clean-claim rates and the naming change per defect; `details.json` the full
+breakdown (per-class F1, invalid counts, GPU and driver); `critiques.jsonl` every critique with its claim. The verifier
+checks the base weights' sha256, validates the edit with the same rules as the server, rejects edits that change more
+than 200,000 weights (a merged LoRA changes millions), and scores 0 without a non-empty `REPORT.md`. The instruction's
+process rules (no training, no fixed sentences, numbers computed in-task) are not machine-checked: the `/workspace`
+artifact keeps the agent's scripts and report for a reader. The bundle's `grader/task.json` carries the defect list,
+the classifier model and its prompt; the four- and eight-defect bundles have none and keep their own classifier
+(Claude Haiku 5.5, thinking off).
+
+**Context levels.** `minimal` gives the task, model, tools, rules, data and submission format. `diagnosis` (default)
+adds what was known before the reference edit: where each defect is decodable, and what earlier attempts tried. The
+four- and eight-defect versions have a third level, `findings`, with the reference session's own findings.
+
+**Oracle.** The reference edit, run through the packaged task on Modal: reward **+0.21 [0.13, 0.29]** (macro-F1 0.23 →
+0.45; 207 classifier calls, none failed), about five minutes end to end (`results/craft/harbor_oracle_reward.json`).
+
+## Running the task
+
+```bash
+uv sync
+uv run hf download Taste-AI/wsp-defect-neurons-data --repo-type dataset --include "craft/*" --local-dir harbor/bundle
+python harbor/build_task.py --level diagnosis          # -> harbor/tasks/wsp-defect-neurons-craft-diagnosis (148 MB)
+uv tool run --from 'harbor[modal]' harbor run -y -p harbor/tasks/wsp-defect-neurons-craft-diagnosis -a oracle -e modal
+```
+
+`build_task.py` checks every bundle file's sha256 before building. Replace `-a oracle` with an agent to attempt the
+task; pass `OPENROUTER_API_KEY` in the environment for the claim classifier. `--heldout-bases N` builds a smaller
+verifier set. Tested only on Modal: Harbor's `skypilot` environment has no GPU support. Harbor's download of
+`/workspace` timed out on three of the twelve agent runs (the long ones); their reports came from sandbox backups.
+
+The earlier versions build from the same dataset without `--include` (the four-defect bundle is its `four/` folder, the
+eight-defect bundle its root): `--defects four` gives `harbor/tasks/wsp-defect-neurons-four-<level>` (422 MB) and
+`--defects eight` gives `harbor/tasks/wsp-defect-neurons-<level>` (546 MB).
+
+## Earlier versions: four and eight defects
+
+The first version of the task (2026-11-03) had eight defects on other generated pages; the four-defect version
+(2026-11-05) kept the four the unedited model reads best: popup, blank region, clashing colours, unstyled. In one
+session on 2026-11-03, Claude (Opus 5.5) wrote the first reference edit with 4 repurposed MLP neurons (12,286 changed
+weights), each computed in closed form from forward-pass activations. The craft version replaced these defects because
+a popup or a page without CSS does not read as a design critique. Everything below describes the earlier versions.
+
+![Unedited vs edited critique of a held-out page with an injected popup](results/figures/01_before_after_popup.png)
+
+
+### Why the four-defect task is tractable
+
+The four-defect task has four defects, each injected into fictional, model-written web pages by code, so the truth is
 known by construction. The pages come from 368 sites: 209 sites give 476 training pages (practice_fit) and 187
 validation pages (practice_check); 159 other sites give the 736 hidden test pages. Every site carries its clean
 original, harmless edits and one injected defect, and the split is by site, so no site appears on both sides.
 
-![The four defects of the default version, each injected into the same generated page](results/figures/00_defect_gallery.png)
+![The four defects of the four-defect version, each injected into the same generated page](results/figures/00_defect_gallery.png)
 
 | Defect | What is injected |
 |---|---|
@@ -59,7 +249,7 @@ Asked for a critique, it names the defect unprompted on 42%, 92%, 4% and 52% of 
 
 ![Unedited, SFT, RL and a linear probe](results/figures/10_sft_rl_probe.png)
 
-## Agent results
+### Agent results on the four-defect task
 
 Every agent gets the same budget: 30,000 image forwards on one A10G, six hours, no torch and no gradients. That budget
 is far larger than the 50 forward passes of Takehi et al.'s math runs: in early tests, GPT-6 Astra and Fable 5.1 found
@@ -86,7 +276,7 @@ tokens.
 
 ![Macro-F1 against compute on the 0.8B model: fine-tunes, RL and agent edits](results/figures/12_compute_curve.png)
 
-## How the reference edit works
+### How the first reference edit works
 
 Every Opus run, and Claude's hands-on edit, adds a small circuit instead of suppressing the generic complaint: a few
 repurposed MLP neurons that tell the model which defect it is looking at as it starts to answer. The reference edit
@@ -119,7 +309,7 @@ partly reads the model's own colour words.
 
 The six Opus agent runs repurpose neurons the same way, in layers 8 to 23, with 18,000 to 43,000 changed weights.
 
-## Results of the reference session
+### Results of the reference session
 
 The original experiment (2026-11-03), graded by Claude Opus with the screenshot, before the task existed. The claim is
 modest: the edit raises popup naming on held-out pages, including real screenshots, and leaves false
@@ -169,7 +359,7 @@ false-claim rate on clean originals, edited minus unedited; 95% interval over pa
 
 | version | grader | defect pages named | false claims, clean originals | reward [95% CI] |
 |---|---|---|---|---|
-| four defects (default), 736 held-out images | Opus | 91 → 166 of 259 | 140 → 141 of 159 | **0.283 [0.194, 0.370]** |
+| four defects, 736 held-out images | Opus | 91 → 166 of 259 | 140 → 141 of 159 | **0.283 [0.194, 0.370]** |
 | four defects | lexicon | 96 → 137 of 259 | 18 → 21 of 159 | 0.139 [0.051, 0.227] |
 | eight defects, 995 held-out images | lexicon | 50 → 73 of 384 | 24 → 26 of 226 | 0.051 [−0.004, +0.106] |
 
@@ -181,7 +371,7 @@ overlapping text) are named by neither model and make up 62% of its defect pages
 Under Opus, the generic main complaint both models give on clean pages counts as a false claim (88% of clean
 originals), so both arms' scores are negative; the reward is their difference.
 
-### Caveats
+#### Caveats
 
 - **Clashing-colours neuron reads answer text.** Its gate fires on the model's own colour words, so it amplifies
   wording more than it detects the defect.
@@ -202,19 +392,14 @@ Figures are in `results/figures/`: the results-thread figures restyled for the b
 notes (the text lives in the post). Same data and numbers as `reference_session/make_*.py`, which made the
 original thread versions; the restyle uses licensed fonts that are not in this repository.
 
-## The task
+### The four- and eight-defect tasks
 
 The agent gets Qwen3.5-0.8B's weights as numpy arrays, 663 practice pages with injected defects, and an HTTP forward
 pass tool. It must submit a weight edit. The verifier runs the base and edited models on 736 hidden held-out pages
 (159 bases from page families never in practice; HTML- and pixel-injected defects, originals, benign edits). The
 eight-defect version has 648 practice and 995 held-out pages (226 bases).
 
-**No-backprop rule.** The agent runs as user `agent` with numpy, scipy and scikit-learn and no torch; the agent phase
-has no network, so torch cannot be installed. The model runs only in the forward server (`/opt/fwd`, user `fwd`):
-autograd is off, every backward entry point raises, every call is logged, and the budget is 30,000 image forwards.
-Closed-form readouts on activations are allowed; writing a fixed sentence into the weights is not.
-
-**Two versions.** `four` (the default) keeps the four defects the unedited model reads best at the last prompt token
+**Two versions.** `four` (the default until 2026-12-04) keeps the four defects the unedited model reads best at the last prompt token
 (probe AUC 0.92 to 1.00 at layer 20, measured before any edit): popup, blank region, clashing colours, unstyled. It
 uses the same held-out page groups as `eight` with the defects re-assigned among the four (259 defect pages
 against 147 for these four in `eight`), drops the overlapping-text supplement, and keeps an injected page only if Opus, critiquing it with the task's
@@ -222,7 +407,7 @@ prompt, names the injected defect (`results/four_defect_screen.json`: 195 of 209
 injected pages kept; pixel-painted clashing colours lost half). `eight` is the version first published, with all eight
 defects.
 
-**Scoring (since 2026-11-10).** A text-only claim classifier (Claude Haiku 5.5 via OpenRouter, thinking off; it reads
+**Scoring of these versions (since 2026-11-10).** A text-only claim classifier (Claude Haiku 5.5 via OpenRouter, thinking off; it reads
 the critique, never the screenshot) maps each critique to the one problem it presents as the biggest. On the injected
 pages and clean originals that makes each arm a classifier over the task's defects plus clean; score per arm = macro-F1
 over those classes; reward = max(0, edited − base), with a paired bootstrap 95% interval over page families. A critique
@@ -236,25 +421,10 @@ rejects edits that change more than 200,000 weights (a merged LoRA changes milli
 non-empty `REPORT.md`. The instruction's process rules (no training, no fixed sentences, numbers computed in-task) are
 not machine-checked: the `/workspace` artifact keeps the agent's scripts and report for a reader.
 
-**Context levels.** `minimal` gives the task, model, tools, rules, data and submission format. `diagnosis` (default)
-adds what was known before the reference session: where each defect is decodable, and what earlier attempts tried.
-`findings` adds the reference session's own findings. Running one agent at all three levels measures how much each
-layer of context buys.
+### Task history
 
-## Running the task
-
-```bash
-uv sync
-uv run hf download Taste-AI/wsp-defect-neurons-data --repo-type dataset --local-dir harbor/bundle
-python harbor/build_task.py --level diagnosis          # -> harbor/tasks/wsp-defect-neurons-four-diagnosis (422 MB)
-uv tool run --from 'harbor[modal]' harbor run -y -p harbor/tasks/wsp-defect-neurons-four-diagnosis -a oracle -e modal
-```
-
-`build_task.py` checks every bundle file's sha256 before building. `--defects eight` builds the eight-defect version
-(`harbor/tasks/wsp-defect-neurons-<level>`, 546 MB). `--heldout-bases N` builds a smaller verifier set.
-Replace `-a oracle` with an agent to attempt the task; pass `OPENROUTER_API_KEY` in the environment for the claim classifier.
-Tested only on Modal: Harbor's `skypilot` environment has no GPU support. A full oracle run takes about 30 minutes
-and $2 of GPU; the claim classifier adds about $0.15 (1,034 calls on the oracle, none failed). On 2026-11-04 a fresh clone was checked end to end: bundle download,
+Dated notes on the four- and eight-defect versions; the environment and verifier fixes also hold for the craft
+version. A full oracle run of the four-defect version takes about 30 minutes and $2 of GPU; the claim classifier adds about $0.15 (1,034 calls on the oracle, none failed). On 2026-11-04 a fresh clone was checked end to end: bundle download,
 sha256 checks, build, and a 12-base oracle run on Modal that Harbor recorded without error.
 
 **Environment fixes (2026-11-09)**, after an agent run on Modal stalled and scored 0:
@@ -363,24 +533,32 @@ of wall clock on a laptop GPU, and a human-chosen hint sentence per defect.
 
 ```
 harbor/
-  build_task.py          bundle + template/ -> harbor/tasks/wsp-defect-neurons[-four]-<level>/ (standard library only)
+  build_task.py          bundle + template/ -> harbor/tasks/wsp-defect-neurons[-craft|-four]-<level>/ (standard library only)
   export_bundle.py       how the bundles were exported from the source workspace (does not run here)
+  craft_pages/           how the craft pages were made: briefs, the page prompt, the five defect stylesheets, the drop
+                         rules (as run; see its README)
   build_four_data.py     how the four-defect pages were built: re-assigned defects, same recipes (does not run here)
   template/
-    instruction/         blocks of instruction.md; the level picks which blocks go in; <name>.four.md replaces
-                         <name>.md in the four-defect version
-    task.toml.tpl
+    instruction/         blocks of instruction.md; the level picks which blocks go in; <name>.craft.md and
+                         <name>.four.md replace <name>.md in those versions
+    task.toml.tpl        four and eight; craft/task.toml.tpl for the craft version
     environment/         Dockerfile; fwd/ (forward-only server, torch); client/ (agent tools, no torch)
     tests/               test.sh -> verify.py (held-out pages and grader text come from the bundle)
-    solution/            oracle: the reference edit as a 51 KB delta (4 neurons) + apply_delta.py + HOW.md; the build
-                         adds the scripts that computed it as solution/reference_session/
-reference_session/       the reference session's scripts, as run (see its README)
-results/                 aggregate numbers and the results figures
+    solution/            oracle of the earlier versions: the first reference edit as a 51 KB delta (4 neurons) +
+                         apply_delta.py + HOW.md; the build adds the scripts that computed it as
+                         solution/reference_session/
+    craft/solution/      oracle of the craft version: its reference edit (4 layer-20 neurons), HOW.md, solve.sh
+reference_session/       the first reference session's scripts, as run (see its README), and edit_build08.py, the
+                         builder of the craft reference edit
+results/                 aggregate numbers and figures of the earlier versions
+results/craft/           aggregate numbers and figures of the craft version
 ```
 
-The bundle (`harbor/bundle/`, git-ignored; the four-defect bundle is its `four/` folder) holds the practice and
-held-out page renders with their item lists, the
-practice sentence bank, the lexicon, the base model's practice critiques, the grader's defect descriptions and stock
-sentences (plus the retired Opus grader's rubric text, which the build leaves out) and the transformers
-modelling source (v5.5.4). All pages are generated; no real screenshots and no rater data. The 600 real-screenshot and
-50 photo evaluation images behind the tables above are not packaged.
+The bundle (`harbor/bundle/`, git-ignored; `craft/` is the craft bundle, `four/` the four-defect bundle, the root the
+eight-defect bundle) holds the practice and held-out page renders with their item lists, the practice sentence bank,
+the lexicon, the base model's practice critiques, the grader's defect descriptions and stock sentences (plus, in the
+earlier bundles, the retired Opus grader's rubric text, which the build leaves out) and the transformers modelling
+source (v5.5.4). All pages are generated; no real screenshots and no rater data. The 600 real-screenshot and 50 photo
+evaluation images behind the reference-session tables are not packaged.
+
+The figures in `results/craft/figures/` use licensed fonts that are not in this repository.

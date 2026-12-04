@@ -38,3 +38,17 @@ Each repurposed neuron (the least-used one in its layer) computes `silu(gate·x)
 
 Neurons: layer 16 #706 (blank region), #3368 (clashing colours), #3528 (popup); layer 20 #1352 (unstyled). The delta is
 `../harbor/template/solution/final_v1_delta.npz`.
+
+## The craft reference edit (f20, 2026-12-03)
+
+`edit_build08.py` builds the reference edit of the craft version of the task. It is the same construction on the craft
+pages: the readouts and the simulation are the functions of `build_v2.py` and `build_edit.py`, imported.
+
+```bash
+python edit_build08.py build out=f20 layer=20 first=1 dense=48      # defaults: K=12 alpha=1.5 beta=8 theta=0.5 vec_pos=5 lam=0.01
+```
+
+Neurons: layer 20 #1352 (flat hierarchy), #457 (low contrast), #222 (no whitespace), #2634 (broken alignment).
+Clashing colours has no neuron: the unedited model names it already. The delta is
+`../harbor/template/craft/solution/craft_f20_delta.npz`; `../harbor/template/craft/solution/HOW.md` gives the
+construction and its held-out score.

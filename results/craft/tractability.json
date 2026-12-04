@@ -1,0 +1,134 @@
+{
+ "pages": "all 60 sites: each defect's 60 injected pages against the clean pages of other sites",
+ "embedding_nearest_neighbour_accuracy_pct": {
+  "definition": "injected page minus its own clean page; 1-nearest-neighbour by cosine over the five defects, one site held out at a time; [point, low, high]",
+  "layer_8_image_tokens": [
+   98.3333,
+   96.6667,
+   99.6667
+  ],
+  "layer_20_last_prompt_token": [
+   80.6667,
+   76.6667,
+   84.3333
+  ],
+  "raw_pixels": [
+   76.6667,
+   71.0,
+   82.0
+  ]
+ },
+ "asked_yes_no_auc": {
+  "flat_hierarchy": {
+   "auc": 0.3538,
+   "ci": [
+    0.2892,
+    0.4158
+   ]
+  },
+  "low_contrast": {
+   "auc": 0.9093,
+   "ci": [
+    0.8621,
+    0.9536
+   ]
+  },
+  "no_whitespace": {
+   "auc": 0.5792,
+   "ci": [
+    0.5119,
+    0.6505
+   ]
+  },
+  "broken_alignment": {
+   "auc": 0.4908,
+   "ci": [
+    0.4403,
+    0.5408
+   ]
+  },
+  "clashing_colors": {
+   "auc": 0.9781,
+   "ci": [
+    0.9532,
+    0.9948
+   ]
+  }
+ },
+ "linear_readout_auc_layer_20_last_prompt_token": {
+  "flat_hierarchy": {
+   "auc": 0.9703,
+   "ci": [
+    0.9448,
+    0.9934
+   ]
+  },
+  "low_contrast": {
+   "auc": 0.8881,
+   "ci": [
+    0.8444,
+    0.9305
+   ]
+  },
+  "no_whitespace": {
+   "auc": 0.9898,
+   "ci": [
+    0.9761,
+    0.9983
+   ]
+  },
+  "broken_alignment": {
+   "auc": 0.8686,
+   "ci": [
+    0.82,
+    0.9152
+   ]
+  },
+  "clashing_colors": {
+   "auc": 0.9833,
+   "ci": [
+    0.9621,
+    0.9954
+   ]
+  }
+ },
+ "named_unprompted_in_critique": {
+  "flat_hierarchy": [
+   4,
+   60
+  ],
+  "low_contrast": [
+   4,
+   60
+  ],
+  "no_whitespace": [
+   2,
+   60
+  ],
+  "broken_alignment": [
+   0,
+   60
+  ],
+  "clashing_colors": [
+   60,
+   60
+  ]
+ },
+ "linear_probe_six_way": {
+  "definition": "multinomial logistic regression on the unedited model's activations, fit on the 240 practice pages, scored on the task's 120 held-out pages: 20 sites, per site the clean original and one page per defect",
+  "representation": "resid_L8__image_mean",
+  "macro_f1": [
+   0.9833,
+   0.9582,
+   1.0
+  ],
+  "f1": {
+   "flat_hierarchy": 0.9744,
+   "low_contrast": 1.0,
+   "no_whitespace": 1.0,
+   "broken_alignment": 0.95,
+   "clashing_colors": 1.0,
+   "clean": 0.9756
+  }
+ }
+}

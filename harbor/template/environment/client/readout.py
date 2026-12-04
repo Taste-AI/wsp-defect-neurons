@@ -8,6 +8,8 @@ DEFECTS = ["blank_region", "squeezed_column", "cut_off_edge", "popup", "broken_i
            "overlapping_text"]
 LEX = json.loads(Path("/task/data/lexicon.json").read_text()) if Path("/task/data/lexicon.json").exists() else {}
 LEX = LEX.get("lexicon", LEX)
+if any(k not in DEFECTS and k != "none" for k in LEX):   # a task version with its own defects: the lexicon's keys, in order
+    DEFECTS = [k for k in LEX if k != "none"]
 
 
 def name_defect(text: str, lexicon: dict = LEX):
