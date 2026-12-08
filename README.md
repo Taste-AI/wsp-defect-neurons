@@ -8,7 +8,7 @@ faded into its background. This repository packages that problem as a
 [Harbor](https://github.com/laude-institute/harbor) task, so any agent can attempt it under the same rules, and keeps
 the reference code and aggregate results.
 
-Code and aggregate results only. The page renders the task needs are in the private HF dataset
+Code and aggregate results only. The page renders the task needs are in the HF dataset
 `Taste-AI/wsp-defect-neurons-data` (see [Running the task](#running-the-task)).
 
 ![A clean page and the same page with each of the five defects](results/craft/figures/01_defect_gallery.png)

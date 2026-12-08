@@ -9,7 +9,7 @@
 The bundle holds everything build_task.py needs besides template/: generated practice and held-out page renders with
 their item lists, the practice sentence bank, the lexicon, the base model's practice critiques, the grader's rubric
 text, and the transformers modelling source. Fictional generated pages only: no real screenshots, no rater data.
-The same bundles are published as the private HF dataset Taste-AI/wsp-defect-neurons-data (four/ is a subfolder).
+The same bundles are published as the HF dataset Taste-AI/wsp-defect-neurons-data (four/ is a subfolder).
 
 eight: pages from data/manifest.jsonl; held-out = the conditions the reference edit was evaluated on
 (results/outputs/conditions.json: heldout_html + heldout_pixel, generated pages, including the overlapping-text

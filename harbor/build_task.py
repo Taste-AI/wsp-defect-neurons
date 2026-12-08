@@ -5,7 +5,7 @@
   -> harbor/tasks/wsp-defect-neurons-four-diagnosis/   (four)
   -> harbor/tasks/wsp-defect-neurons-diagnosis/        (eight)
 
-The bundle is the private HF dataset Taste-AI/wsp-defect-neurons-data (fetch it into harbor/bundle; see README.md).
+The bundle is the HF dataset Taste-AI/wsp-defect-neurons-data (fetch it into harbor/bundle; see README.md).
 Its craft/ folder holds the craft bundle, four/ the four-defect one and its root the eight-defect one. Standard
 library only.
 
