@@ -9,4 +9,4 @@ dependencies = ["huggingface_hub>=1.27"]
 
 [dependency-groups]
 # reference_session/ (as run in the source workspace)
-reference = ["numpy<2.3", "scipy", "scikit-learn", "matplotlib", "pillow", "safetensors", "torch", "transformers==5.5.4"]
+reference = ["numpy<2.3", "scipy", "scikit-learn", "matplotlib", "pillow", "safetensors", "torch", "transformers==5.10.1"]
